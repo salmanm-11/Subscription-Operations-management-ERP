@@ -118,7 +118,7 @@ export const NewRegistrationToast: React.FC<NewRegistrationToastProps> = ({
         {/* Delivery Details */}
         <div className="grid grid-cols-2 gap-2 text-xs bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
           <div className="flex items-center gap-1.5 min-w-0">
-            <Building2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <Building2 className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
             <div className="truncate">
               <p className="text-[10px] text-slate-400 uppercase font-semibold">Location</p>
               <p className="font-bold text-slate-200 truncate" title={`${customer.building_name_cache || customer.building?.name || 'Standard Area'} - Apt ${customer.apartment_cache || 'N/A'}`}>
@@ -145,8 +145,8 @@ export const NewRegistrationToast: React.FC<NewRegistrationToastProps> = ({
 
         {/* Dietary / Allergy Note if present */}
         {customer.dietary_preferences && (
-          <div className="text-[11px] bg-amber-500/10 border border-amber-500/30 text-amber-200 p-2 rounded-lg line-clamp-2">
-            <span className="font-bold text-amber-300">Preferences: </span>
+          <div className="text-[11px] bg-indigo-500/10 border border-indigo-400/30 text-amber-200 p-2 rounded-lg line-clamp-2">
+            <span className="font-bold text-indigo-200">Preferences: </span>
             {customer.dietary_preferences}
           </div>
         )}

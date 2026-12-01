@@ -1073,7 +1073,7 @@ export const App: React.FC = () => {
           </p>
 
           <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 mb-5 text-left text-xs text-slate-300 space-y-1.5">
-            <div className="font-bold text-amber-400 text-xs uppercase tracking-wider mb-1">Reactivation Contact</div>
+            <div className="font-bold text-indigo-300 text-xs uppercase tracking-wider mb-1">Reactivation Contact</div>
             <div>📧 Email: <span className="font-mono text-white">support@karamamess.ae</span></div>
             <div>📞 Direct: <span className="font-mono text-white">+971 50 123 4567</span></div>
             <p className="text-[11px] text-slate-400 pt-1 border-t border-slate-800 mt-2">
@@ -1104,7 +1104,7 @@ export const App: React.FC = () => {
           <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
             <div className="bg-[#131b26] border border-slate-700 rounded-2xl p-6 max-w-sm w-full shadow-2xl">
               <div className="flex items-center gap-2 mb-2">
-                <Lock className="w-4 h-4 text-amber-400" />
+                <Lock className="w-4 h-4 text-indigo-300" />
                 <h3 className="text-sm font-bold text-white">Developer Master Override</h3>
               </div>
               <p className="text-xs text-slate-400 mb-4">Enter developer credentials to unlock full administrative access.</p>
@@ -1125,7 +1125,7 @@ export const App: React.FC = () => {
                     placeholder="Enter developer ID"
                     value={devUser}
                     onChange={(e) => setDevUser(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#0d131f] border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-[#ff8d24]"
+                    className="w-full px-3 py-2 bg-[#0d131f] border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
                 <div>
@@ -1136,7 +1136,7 @@ export const App: React.FC = () => {
                     placeholder="Enter developer password"
                     value={devPass}
                     onChange={(e) => setDevPass(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#0d131f] border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-[#ff8d24]"
+                    className="w-full px-3 py-2 bg-[#0d131f] border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
@@ -1152,7 +1152,7 @@ export const App: React.FC = () => {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/20 cursor-pointer"
+                    className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold text-xs shadow-md shadow-indigo-500/20 cursor-pointer"
                   >
                     Override &amp; Unlock
                   </button>
@@ -1234,7 +1234,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 ml-64 min-w-0 max-w-full flex flex-col min-h-screen bg-[#0d0e11]">
+      <div className="flex-1 ml-64 min-w-0 max-w-full flex flex-col min-h-screen bg-[#08090d] bg-[radial-gradient(ellipse_75%_40%_at_55%_0%,rgba(108,120,224,0.09)_0%,transparent_70%)]">
         <Header
           userName={currentUser.fullName || currentUser.username}
           userRole={currentUser.roleTitle}
@@ -1252,12 +1252,26 @@ export const App: React.FC = () => {
           onViewCustomer={(cust) => setViewingProfileCustomer(cust)}
           latestRegistrant={latestRegistrant}
           onDismissLatestRegistrant={() => setLatestRegistrant(null)}
+          currentTab={currentTab}
         />
 
         <main className="p-6 md:p-8 flex-1 min-w-0 max-w-full overflow-y-auto space-y-6">
           {currentTab === 'dashboard' && (
             <div className="space-y-6">
-              {/* 4 Top KPI Cards matching Orbit Design */}
+              {/* Quantix-style Live Hero Heading */}
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <div className="flex items-center gap-2 text-xs text-[#7d859a] mb-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]" />
+                    <span>Last update: <span className="text-slate-300 font-medium">Live Sync</span></span>
+                  </div>
+                  <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-white leading-tight">
+                    Live Operations <span className="text-[#788095]">Overview</span>
+                  </h1>
+                </div>
+              </div>
+
+              {/* 4 Top KPI Sparkline Cards matching Quantix Design */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <StatCard
                   title="Active Contracts"
@@ -1298,30 +1312,30 @@ export const App: React.FC = () => {
 
               {/* Upcoming Scheduled Cancellations & Exits Notice Widget */}
               {approachingCancellations.length > 0 && (
-                <div className="bg-gradient-to-r from-amber-950/40 via-[#16181d] to-rose-950/30 border border-amber-500/40 rounded-2xl p-5 shadow-xl shadow-black/30">
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+                <div className="bg-[#0e1017] bg-[radial-gradient(ellipse_90%_80%_at_0%_0%,rgba(99,102,241,0.10)_0%,transparent_70%)] border border-indigo-400/25 rounded-2xl p-5 shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-white/[0.06]">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
-                        <CalendarX className="w-5 h-5 text-amber-400" />
+                      <div className="p-2 rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-400/25 shrink-0">
+                        <CalendarX className="w-5 h-5 text-indigo-300" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-base font-black text-white tracking-tight">
+                          <h3 className="text-base font-medium text-white tracking-tight">
                             Approaching Cancellations ({approachingCancellations.length})
                           </h3>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase bg-indigo-500/15 text-indigo-200 border border-indigo-400/30 animate-pulse">
                             Advance Notice Given
                           </span>
                         </div>
-                        <p className="text-xs text-slate-300 mt-0.5">
-                          Customers scheduled to stop mess service within the next 15 days or mid-month cycle
+                        <p className="text-xs text-[#8a92a6] mt-0.5">
+                          Customers scheduled to stop service within the next 15 days or mid-month cycle
                         </p>
                       </div>
                     </div>
 
                     <button
                       onClick={() => setCurrentTab('customers')}
-                      className="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 hover:underline cursor-pointer"
+                      className="text-xs font-medium text-indigo-300 hover:text-indigo-200 flex items-center gap-1 hover:underline cursor-pointer"
                     >
                       <span>Manage All in Directory</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1334,34 +1348,34 @@ export const App: React.FC = () => {
                       <div
                         key={item.customer.id}
                         onClick={() => setViewingProfileCustomer(item.customer)}
-                        className="p-3.5 rounded-xl bg-[#121419]/90 border border-slate-800 hover:border-amber-500/50 hover:bg-slate-800/60 transition-all cursor-pointer group flex flex-col justify-between"
+                        className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-indigo-400/40 hover:bg-white/[0.04] transition-all cursor-pointer group flex flex-col justify-between"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <div className="font-bold text-white text-sm truncate group-hover:text-amber-300 transition-colors">
+                              <div className="font-semibold text-white text-sm truncate group-hover:text-indigo-200 transition-colors">
                                 {item.customer.full_name}
                               </div>
                               <div className="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
-                                <span className="font-mono text-amber-400 font-semibold">#{item.customer.customer_code}</span>
+                                <span className="font-mono text-indigo-300 font-medium">#{item.customer.customer_code}</span>
                                 <span>•</span>
                                 <span className="truncate">{item.customer.building_name_cache || 'Building'}</span>
                                 {item.customer.apartment_cache ? ` (Apt ${item.customer.apartment_cache})` : ''}
                               </div>
                             </div>
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-black shrink-0 border ${item.badge.bg} ${item.badge.textColor} ${item.badge.border}`}>
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 border ${item.badge.bg} ${item.badge.textColor} ${item.badge.border}`}>
                               {item.badge.label}
                             </span>
                           </div>
 
-                          <div className="mt-3 p-2 rounded-lg bg-slate-900/80 border border-slate-800/80 grid grid-cols-2 gap-2 text-[11px]">
+                          <div className="mt-3 p-2 rounded-lg bg-[#08090d]/70 border border-white/[0.06] grid grid-cols-2 gap-2 text-[11px]">
                             <div>
-                              <span className="text-slate-500 block text-[10px]">Exit Date</span>
-                              <span className="font-mono font-bold text-slate-200">{item.targetDateDisplay}</span>
+                              <span className="text-[#6c7488] block text-[10px]">Exit Date</span>
+                              <span className="font-mono font-medium text-slate-200">{item.targetDateDisplay}</span>
                             </div>
                             <div className="text-right">
-                              <span className="text-slate-500 block text-[10px]">Mid-Month Pro-Rata</span>
-                              <span className="font-mono font-bold text-amber-300">{formatAED(item.proRata.proRataAmount)}</span>
+                              <span className="text-[#6c7488] block text-[10px]">Mid-Month Pro-Rata</span>
+                              <span className="font-mono font-medium text-indigo-200">{formatAED(item.proRata.proRataAmount)}</span>
                             </div>
                           </div>
 
@@ -1372,20 +1386,20 @@ export const App: React.FC = () => {
                           )}
                         </div>
 
-                        <div className="mt-3 pt-2.5 border-t border-slate-800/60 flex items-center justify-between gap-2">
+                        <div className="mt-3 pt-2.5 border-t border-white/[0.05] flex items-center justify-between gap-2">
                           <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               sendCancellationWhatsApp(item);
                             }}
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 hover:text-emerald-300 px-2 py-1 rounded bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors"
+                            className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300 hover:text-emerald-200 px-2 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/25 transition-colors"
                           >
                             <MessageSquare className="w-3 h-3" />
                             <span>WhatsApp</span>
                           </button>
 
-                          <span className="text-[11px] text-slate-400 group-hover:text-amber-400 font-semibold flex items-center gap-0.5">
+                          <span className="text-[11px] text-[#7c8499] group-hover:text-indigo-200 font-medium flex items-center gap-0.5">
                             <span>View Profile</span>
                             <ArrowRight className="w-3 h-3" />
                           </span>
@@ -1623,7 +1637,7 @@ export const App: React.FC = () => {
       {/* Modern In-App Logout Confirmation Modal (Never freezes Electron window) */}
       {isLogoutModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#16181d] border border-slate-700/80 rounded-2xl w-full max-w-sm p-6 shadow-2xl shadow-black/80 space-y-4">
+          <div className="bg-[#0e1017] border border-slate-700/80 rounded-2xl w-full max-w-sm p-6 shadow-2xl shadow-black/80 space-y-4">
             <div className="w-12 h-12 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 mx-auto">
               <LogOut className="w-6 h-6" />
             </div>

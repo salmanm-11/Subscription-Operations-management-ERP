@@ -150,7 +150,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
           {!isReadOnly && (
             <button
               onClick={handleOpenAdd}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold shadow-md shadow-amber-500/20 transition-all cursor-pointer active:scale-[0.98]"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs sm:text-sm font-bold shadow-md shadow-indigo-500/20 transition-all cursor-pointer active:scale-[0.98]"
             >
               <Plus className="w-4 h-4 text-slate-950" />
               <span>Add Meal Plan</span>
@@ -174,12 +174,12 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
           return (
             <div
               key={mp.id}
-              className="bg-[#16181d] border border-[#242730] rounded-2xl p-6 shadow-lg shadow-black/20 hover:border-slate-600/60 transition-all flex flex-col justify-between group"
+              className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-6 shadow-lg shadow-black/20 hover:border-slate-600/60 transition-all flex flex-col justify-between group"
             >
               <div>
                 {/* Top Row: Icon, Status, and Action Buttons */}
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shadow-sm">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-400/20 flex items-center justify-center text-indigo-300 shadow-sm">
                     <CalendarDays className="w-5 h-5" />
                   </div>
 
@@ -201,7 +201,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                         <button
                           type="button"
                           onClick={() => handleOpenEdit(mp)}
-                          className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-amber-400 border border-slate-700 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-indigo-300 border border-slate-700 transition-colors cursor-pointer"
                           title={`Edit ${mp.name}`}
                         >
                           <Pencil className="w-3.5 h-3.5" />
@@ -223,7 +223,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                 </div>
 
                 {/* Plan Name & Description */}
-                <h3 className="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-amber-300 transition-colors">
+                <h3 className="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-indigo-200 transition-colors">
                   {mp.name}
                 </h3>
                 <p className="text-xs text-slate-400 mt-1 min-h-[32px]">
@@ -262,14 +262,14 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
               <div className="mt-5 pt-4 border-t border-slate-800 space-y-3">
                 <div className="flex items-center justify-between text-xs text-slate-400">
                   <span className="flex items-center gap-1.5 font-medium">
-                    <Utensils className="w-3.5 h-3.5 text-amber-400" />
+                    <Utensils className="w-3.5 h-3.5 text-indigo-300" />
                     <span>Included Meals:</span>
                   </span>
                   <div className="flex items-center gap-1.5 font-bold text-[10px]">
                     <span
                       className={`px-2 py-0.5 rounded font-mono ${
                         mp.includes_breakfast
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                          ? 'bg-amber-500/20 text-indigo-200 border border-indigo-400/30'
                           : 'bg-slate-800 text-slate-600'
                       }`}
                       title={mp.includes_breakfast ? 'Breakfast Included' : 'No Breakfast'}
@@ -304,7 +304,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                   <button
                     type="button"
                     onClick={() => handleOpenEdit(mp)}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-750 text-amber-400 hover:text-amber-300 border border-slate-700 text-xs font-bold transition-all cursor-pointer"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-750 text-indigo-300 hover:text-indigo-200 border border-slate-700 text-xs font-bold transition-all cursor-pointer"
                   >
                     <Pencil className="w-3 h-3" />
                     <span>Edit Plan</span>
@@ -330,7 +330,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
       {/* Add / Edit Meal Plan Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#16181d] border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-[#0e1017] border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold text-white">
                 {editingPlan ? 'Edit Meal Plan' : 'Add Custom Meal Plan'}
@@ -356,7 +356,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. 2 Time (Lunch & Dinner Only), Weekend Special"
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24] font-medium"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60 font-medium"
                 />
               </div>
 
@@ -367,7 +367,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="e.g. Regular meal service: Afternoon Lunch and Evening Dinner"
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -380,7 +380,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                     required
                     value={monthlyPrice}
                     onChange={(e) => setMonthlyPrice(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold font-mono focus:outline-none focus:border-[#ff8d24]"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold font-mono focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
                 <div>
@@ -390,7 +390,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                     step="0.1"
                     value={perMealPrice}
                     onChange={(e) => setPerMealPrice(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold font-mono focus:outline-none focus:border-[#ff8d24]"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold font-mono focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
               </div>
@@ -440,8 +440,8 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                 </label>
               </div>
 
-              <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-[11px] text-amber-200 flex items-start gap-2">
-                <Sparkles className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="p-3 bg-indigo-500/10 border border-indigo-400/30 rounded-xl text-[11px] text-amber-200 flex items-start gap-2">
+                <Sparkles className="w-4 h-4 text-indigo-300 shrink-0 mt-0.5" />
                 <span>
                   <strong>Automatic Sync:</strong> Updating this price will automatically update the monthly fee for all matching customers across the entire software.
                 </span>
@@ -460,7 +460,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition-all shadow-md shadow-amber-500/20 cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold transition-all shadow-md shadow-indigo-500/20 cursor-pointer"
                 >
                   {editingPlan ? 'Save Changes' : 'Create Plan'}
                 </button>
@@ -473,7 +473,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
       {/* Delete Confirmation Modal */}
       {deletingPlan && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#16181d] border border-rose-500/40 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-[#0e1017] border border-rose-500/40 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-3 text-rose-400">
               <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
                 <AlertTriangle className="w-5 h-5 text-rose-400" />
@@ -490,7 +490,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                 Monthly Rate: <span className="text-white font-mono font-bold">{formatAED(deletingPlan.monthly_price)}</span>
               </div>
               {getSubscribersCount(deletingPlan.id, deletingPlan.name) > 0 && (
-                <div className="pt-2 text-amber-400 font-semibold flex items-center gap-1.5">
+                <div className="pt-2 text-indigo-300 font-semibold flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span>
                     Warning: {getSubscribersCount(deletingPlan.id, deletingPlan.name)} customers currently use this plan.

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { TrendingDown, TrendingUp, Calendar, ChevronDown } from 'lucide-react';
-import { formatAED } from '../../utils/currency';
+import { Clock, ChevronDown, TrendingUp } from 'lucide-react';
 
 interface AccountsChartProps {
   totalCustomers: number;
@@ -13,7 +12,6 @@ export const AccountsChart: React.FC<AccountsChartProps> = ({
   runningAccounts,
   overdueAccounts,
 }) => {
-  // 7-day distribution mimicking Orbit's Revenue Bar Chart
   const [activeDay, setActiveDay] = useState<string>('Thu');
 
   const days = [
@@ -26,39 +24,53 @@ export const AccountsChart: React.FC<AccountsChartProps> = ({
     { label: 'Sun', value: 3600, height: 38 },
   ];
 
+  const selectedDayObj = days.find((d) => d.label === activeDay) || days[3];
   const currentRevenue = 10985.56;
 
   return (
-    <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-6 shadow-xl shadow-black/40 flex flex-col justify-between h-full font-sans">
+    <div className="bg-[#0e1017] bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,rgba(108,120,224,0.09)_0%,transparent_70%)] border border-white/[0.08] rounded-2xl p-6 shadow-[0_18px_40px_rgba(0,0,0,0.55),inset_0_1px_0_0_rgba(255,255,255,0.05)] flex flex-col justify-between h-full font-sans">
       
-      {/* Top Header */}
-      <div>
-        <span className="text-xs font-semibold text-[#8a92a3] tracking-wide uppercase">
-          Revenue
-        </span>
-        <div className="mt-1 flex items-baseline gap-3">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-sans">
-            ${currentRevenue.toLocaleString('en-US', { minimumFractionDigits: 2 })}
-          </h2>
+      {/* Quantix Top Header */}
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-1.5 text-[11px] text-[#7a8298] font-normal mb-1">
+            <Clock className="w-3.5 h-3.5 text-[#7a8298]" />
+            <span>Live Updates</span>
+          </div>
+          <h3 className="text-xl font-medium tracking-tight text-white">
+            Revenue <span className="text-[#7c8499]">Overview</span>
+          </h3>
+          <div className="mt-2.5 flex items-baseline gap-2.5">
+            <span className="text-2xl sm:text-3xl font-normal text-white tracking-tight tabular-nums">
+              AED {Math.floor(currentRevenue).toLocaleString('en-US')}
+              <span className="text-[#6d758a]">.56</span>
+            </span>
+            <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/20 inline-flex items-center gap-1">
+              <TrendingUp className="w-3 h-3" />
+              +4.2%
+            </span>
+          </div>
         </div>
 
-        <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#f87171]">
-          <span>2.5% ↓</span>
-          <span className="text-[#788193] font-normal">vs last week</span>
-        </div>
+        <button
+          type="button"
+          className="px-3 py-1.5 rounded-xl bg-[#1c2033] text-indigo-200 border border-indigo-400/25 text-xs font-medium inline-flex items-center gap-1.5 hover:bg-[#232840] transition-colors cursor-pointer shrink-0"
+        >
+          <span>Weekly</span>
+          <ChevronDown className="w-3.5 h-3.5 text-indigo-300" />
+        </button>
       </div>
 
-      {/* Main Interactive Bar Chart with Orbit Glowing Peak Column */}
-      <div className="mt-8 pt-6 relative border-t border-[#20232a]/60">
-        
-        {/* Horizontal Dashed Guide Line intersecting the peak */}
-        <div className="absolute top-11 left-0 right-0 border-b border-dashed border-[#3a3f4e]/40 z-0 pointer-events-none" />
+      {/* Main Interactive Bar Chart with Quantix Frosted Indigo-Slate Glow */}
+      <div className="mt-8 pt-6 relative border-t border-white/[0.06]">
+        {/* Horizontal Dashed Guide Line */}
+        <div className="absolute top-11 left-0 right-0 border-b border-dashed border-white/[0.08] z-0 pointer-events-none" />
 
-        {/* Floating Tooltip Pill over the active/peak Thu bar */}
-        <div className="absolute top-4 left-[53%] -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#111317] border border-[#2c303c] text-white text-[11px] font-bold shadow-xl shadow-black/80 font-mono">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 ring-4 ring-cyan-500/20 shadow-[0_0_8px_#38bdf8]" />
-            <span>$9,340</span>
+        {/* Floating Tooltip Pill */}
+        <div className="absolute top-3 right-3 z-20 pointer-events-none">
+          <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#12141e] border border-white/[0.12] text-white text-[11px] font-medium shadow-xl font-mono">
+            <span className="w-2 h-2 rounded-full bg-indigo-400 ring-4 ring-indigo-500/20 shadow-[0_0_8px_#818cf8]" />
+            <span>{selectedDayObj.label}: AED {selectedDayObj.value.toLocaleString('en-US')}</span>
           </div>
         </div>
 
@@ -66,7 +78,6 @@ export const AccountsChart: React.FC<AccountsChartProps> = ({
         <div className="h-44 sm:h-48 flex items-end justify-between gap-2 sm:gap-4 px-2 relative z-10">
           {days.map((d) => {
             const isSelected = activeDay === d.label;
-            const isPeak = d.isPeak;
 
             return (
               <div 
@@ -76,17 +87,17 @@ export const AccountsChart: React.FC<AccountsChartProps> = ({
               >
                 {/* Bar */}
                 <div 
-                  className={`w-full max-w-[42px] rounded-t-xl transition-all duration-300 relative ${
-                    isPeak
-                      ? 'bg-gradient-to-t from-[#f55900] via-[#ff7c15] to-[#ffa44e] shadow-[0_0_28px_rgba(255,120,20,0.5)]'
-                      : 'bg-gradient-to-t from-[#1d2026] to-[#2e323b] hover:from-[#242730] hover:to-[#383d47]'
+                  className={`w-full max-w-[40px] rounded-t-xl transition-all duration-300 relative ${
+                    isSelected
+                      ? 'bg-gradient-to-t from-[#3b3f8c] via-[#6366f1] to-[#c7d2fe] shadow-[0_0_26px_rgba(99,102,241,0.45)] border-t border-white/60'
+                      : 'bg-gradient-to-t from-[#12141e] to-[#202436] hover:from-[#191c2b] hover:to-[#2b3047] border-t border-white/[0.08]'
                   }`}
                   style={{ height: `${d.height}%` }}
                 />
 
                 {/* Day Label */}
-                <span className={`text-xs mt-3 font-semibold transition-colors ${
-                  isPeak ? 'text-white font-bold' : 'text-[#707889] group-hover:text-slate-300'
+                <span className={`text-xs mt-3 font-medium transition-colors ${
+                  isSelected ? 'text-white' : 'text-[#6c7488] group-hover:text-slate-300'
                 }`}>
                   {d.label}
                 </span>
@@ -96,17 +107,19 @@ export const AccountsChart: React.FC<AccountsChartProps> = ({
         </div>
       </div>
 
-      {/* Bottom Sub-Widget (Leads by Status / Subscriptions Summary matching screenshot) */}
-      <div className="mt-5 pt-3.5 border-t border-[#20232a] flex items-center justify-between text-xs text-[#8c94a5]">
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-300">Active Pipeline:</span>
-          <span className="text-[#22c55e] font-bold">{runningAccounts} Running Accounts</span>
-          <span>•</span>
-          <span className="text-[#f87171] font-bold">{overdueAccounts} Overdue</span>
-        </div>
-        <div className="flex items-center gap-1 text-[#6a7282] hover:text-white transition-colors cursor-pointer">
-          <span className="text-[11px] font-medium">Weekly View</span>
-          <ChevronDown className="w-3.5 h-3.5" />
+      {/* Bottom Summary Strip */}
+      <div className="mt-5 pt-3.5 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#80889d]">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-[#a8b0c4] font-medium">Portfolio Health:</span>
+          <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/20 text-[11px] font-medium">
+            {runningAccounts} Active
+          </span>
+          <span className="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/20 text-[11px] font-medium">
+            {overdueAccounts} Overdue
+          </span>
+          <span className="text-[#6d7588] font-mono text-[11px]">
+            ({totalCustomers} Total)
+          </span>
         </div>
       </div>
     </div>

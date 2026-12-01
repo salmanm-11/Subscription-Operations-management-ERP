@@ -41,7 +41,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
 
           <button
             onClick={onExportCsv}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/20 transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-bold shadow-md shadow-indigo-500/20 transition-colors"
           >
             <Download className="w-4 h-4 text-slate-950" />
             <span>Export Financial Report</span>
@@ -51,8 +51,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
 
       {/* Summary Stat Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-5">
-          <div className="flex items-center justify-between mb-3 text-amber-400">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-3 text-indigo-300">
             <DollarSign className="w-5 h-5" />
             <span className="text-[10px] uppercase font-bold text-slate-400">CURRENT MONTH</span>
           </div>
@@ -60,7 +60,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
           <div className="text-2xl font-extrabold text-white mt-1">{formatAED(metrics.billedThisMonth)}</div>
         </div>
 
-        <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-5">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3 text-emerald-400">
             <TrendingUp className="w-5 h-5" />
             <span className="text-[10px] uppercase font-bold text-emerald-400/80">COLLECTED</span>
@@ -69,7 +69,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
           <div className="text-2xl font-extrabold text-emerald-400 mt-1">{formatAED(metrics.collectedThisMonth)}</div>
         </div>
 
-        <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-5">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3 text-rose-400">
             <DollarSign className="w-5 h-5" />
             <span className="text-[10px] uppercase font-bold text-rose-400/80">OUTSTANDING</span>
@@ -78,7 +78,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
           <div className="text-2xl font-extrabold text-rose-400 mt-1">{formatAED(metrics.totalOutstandingDues)}</div>
         </div>
 
-        <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-5">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3 text-sky-400">
             <Utensils className="w-5 h-5" />
             <span className="text-[10px] uppercase font-bold text-sky-400/80">DAILY VOLUME</span>
@@ -89,10 +89,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
       </div>
 
       {/* Corporate Accounts Section */}
-      <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-6 shadow-lg">
+      <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-6 shadow-lg">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+            <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-400/20 flex items-center justify-center text-indigo-300">
               <Building2 className="w-4 h-4" />
             </div>
             <div>
@@ -100,7 +100,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
               <p className="text-xs text-slate-400">Multi-person corporate billing groups with itemized staff ledgers</p>
             </div>
           </div>
-          <span className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold">
+          <span className="px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/30 text-indigo-300 text-xs font-bold">
             2 Corporate Accounts
           </span>
         </div>
@@ -110,7 +110,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
             <div key={corp.id} className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-white text-sm">{corp.name}</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-400/10 text-amber-400 border border-amber-400/20">
+                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-400/10 text-indigo-300 border border-amber-400/20">
                   {corp.status}
                 </span>
               </div>
@@ -138,7 +138,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
       </div>
 
       {/* 365-Day Daily Ledger Table */}
-      <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-6 shadow-lg space-y-4">
+      <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-6 shadow-lg space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
@@ -154,7 +154,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
             <select
               value={selectedMonth}
               onChange={e => setSelectedMonth(e.target.value)}
-              className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-[#ff8d24]"
+              className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-400/60"
             >
               <option value="ALL">All Months (2026)</option>
               <option value="2026-10">October 2026</option>
@@ -176,7 +176,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
                 value={ledgerSearch}
                 onChange={e => setLedgerSearch(e.target.value)}
                 placeholder="Search date..."
-                className="bg-slate-900 border border-slate-700 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#ff8d24] w-32 sm:w-40"
+                className="bg-slate-900 border border-slate-700 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60 w-32 sm:w-40"
               />
             </div>
           </div>
@@ -188,7 +188,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
               <tr>
                 <th className="py-2.5 px-3">Date</th>
                 <th className="py-2.5 px-3">Day</th>
-                <th className="py-2.5 px-2 text-center text-amber-400">BF</th>
+                <th className="py-2.5 px-2 text-center text-indigo-300">BF</th>
                 <th className="py-2.5 px-2 text-center text-emerald-400">LN</th>
                 <th className="py-2.5 px-2 text-center text-sky-400">DN</th>
                 <th className="py-2.5 px-3 text-right">Daily Charges</th>
@@ -209,7 +209,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
                   <tr key={idx} className="hover:bg-slate-800/40 transition-colors font-mono">
                     <td className="py-2 px-3 text-slate-200">{row.date}</td>
                     <td className="py-2 px-3 text-slate-400 font-sans">{row.day}</td>
-                    <td className="py-2 px-2 text-center text-amber-300 font-bold">{row.bf_count || '-'}</td>
+                    <td className="py-2 px-2 text-center text-indigo-200 font-bold">{row.bf_count || '-'}</td>
                     <td className="py-2 px-2 text-center text-emerald-300 font-bold">{row.ln_count || '-'}</td>
                     <td className="py-2 px-2 text-center text-sky-300 font-bold">{row.dn_count || '-'}</td>
                     <td className="py-2 px-3 text-right text-slate-100">{row.charges ? formatAED(row.charges) : '-'}</td>
@@ -226,13 +226,13 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
 
       {/* Detailed breakdown cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-6 shadow-lg">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-6 shadow-lg">
           <h3 className="text-base font-bold text-white mb-4">Meal Attendance Breakdown</h3>
           <div className="space-y-4">
             <div>
               <div className="flex justify-between text-xs mb-1.5">
                 <span className="text-slate-300 font-semibold">Breakfast (BF)</span>
-                <span className="text-amber-400 font-bold">{metrics.todayBreakfast}</span>
+                <span className="text-indigo-300 font-bold">{metrics.todayBreakfast}</span>
               </div>
               <div className="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
                 <div
@@ -270,7 +270,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
           </div>
         </div>
 
-        <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-6 shadow-lg">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-6 shadow-lg">
           <h3 className="text-base font-bold text-white mb-4">Customer Status Distribution</h3>
           <div className="space-y-3 text-xs">
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
@@ -279,7 +279,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ metrics, onExportCsv }
             </div>
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
               <span className="text-slate-300 font-medium">Inactive / Paused Accounts</span>
-              <span className="text-amber-400 font-bold text-sm">{metrics.inactiveCustomers}</span>
+              <span className="text-indigo-300 font-bold text-sm">{metrics.inactiveCustomers}</span>
             </div>
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
               <span className="text-slate-300 font-medium">Total Registered Customer Profiles</span>

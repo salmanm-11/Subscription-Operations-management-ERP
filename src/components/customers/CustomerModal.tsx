@@ -313,9 +313,9 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#16181d] border border-slate-700/80 rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/60 custom-scrollbar">
+      <div className="bg-[#0e1017] border border-slate-700/80 rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/60 custom-scrollbar">
         {/* Header */}
-        <div className="p-6 border-b border-slate-800 flex items-center justify-between sticky top-0 bg-[#16181d] z-10">
+        <div className="p-6 border-b border-slate-800 flex items-center justify-between sticky top-0 bg-[#0e1017] z-10">
           <div>
             <h3 className="text-lg font-bold text-white">
               {customer ? 'Edit Customer Profile' : 'Add New Customer'}
@@ -343,7 +343,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Fayas"
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
               />
             </div>
             <div>
@@ -353,7 +353,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. +971 50 123 4567"
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
               />
             </div>
           </div>
@@ -377,7 +377,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
             </div>
             <div>
               <label className="block text-slate-300 font-semibold mb-1.5 flex items-center gap-1.5">
-                <Briefcase className="w-3.5 h-3.5 text-amber-400" />
+                <Briefcase className="w-3.5 h-3.5 text-indigo-300" />
                 <span>Customer Company Name</span>
                 <span className="text-[10px] text-slate-500 font-normal">(Optional)</span>
               </label>
@@ -386,7 +386,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
                 placeholder="e.g. Al Futtaim, Emirates, Freelance, etc."
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
               />
             </div>
           </div>
@@ -398,7 +398,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="e.g. customer@example.ae"
-              className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+              className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
             />
           </div>
 
@@ -420,7 +420,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                   setNewBuildingArea(selectedArea && selectedArea !== 'all' ? selectedArea : 'Karama Central');
                   setIsAddBuildingModalOpen(true);
                 }}
-                className="text-[11px] text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 cursor-pointer hover:underline"
+                className="text-[11px] text-indigo-300 hover:text-indigo-200 font-bold flex items-center gap-1 cursor-pointer hover:underline"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>+ New Building</span>
@@ -432,7 +432,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="text-slate-300 font-semibold text-xs flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-amber-400" />
+                    <MapPin className="w-3.5 h-3.5 text-indigo-300" />
                     <span>1. Which Area? *</span>
                   </label>
                   <button
@@ -441,7 +441,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                       setIsCustomArea(!isCustomArea);
                       if (!isCustomArea) setCustomAreaInput('');
                     }}
-                    className="text-[10px] text-amber-400 hover:text-amber-300 font-bold underline cursor-pointer"
+                    className="text-[10px] text-indigo-300 hover:text-indigo-200 font-bold underline cursor-pointer"
                   >
                     {isCustomArea ? 'Select from list' : '+ New Area'}
                   </button>
@@ -467,7 +467,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                         }
                       }
                     }}
-                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs sm:text-sm focus:outline-none focus:border-[#ff8d24] font-medium"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs sm:text-sm focus:outline-none focus:border-indigo-400/60 font-medium"
                   >
                     <option value="">-- Select Area Cluster First --</option>
                     <option value="all">🌐 All Areas ({availableBuildings.length} buildings)</option>
@@ -476,7 +476,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                         {areaName} ({count})
                       </option>
                     ))}
-                    <option value="__NEW_AREA__" className="text-amber-400 font-bold">
+                    <option value="__NEW_AREA__" className="text-indigo-300 font-bold">
                       ➕ + Add New Area Cluster...
                     </option>
                   </select>
@@ -491,7 +491,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                         setNewBuildingArea(e.target.value);
                       }}
                       placeholder="Type new area name (e.g. Al Satwa)..."
-                      className="w-full px-3 py-2 bg-slate-950 border border-amber-500/60 rounded-xl text-white text-xs font-semibold focus:outline-none focus:border-[#ff8d24]"
+                      className="w-full px-3 py-2 bg-slate-950 border border-amber-500/60 rounded-xl text-white text-xs font-semibold focus:outline-none focus:border-indigo-400/60"
                       autoFocus
                     />
                     <button
@@ -531,7 +531,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                       }
                       value={buildingSearch}
                       onChange={(e) => setBuildingSearch(e.target.value)}
-                      className="w-full pl-9 pr-3 py-1.5 bg-slate-950 border border-slate-700/80 rounded-lg text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-[#ff8d24]"
+                      className="w-full pl-9 pr-3 py-1.5 bg-slate-950 border border-slate-700/80 rounded-lg text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-indigo-400/60"
                     />
                   </div>
 
@@ -552,7 +552,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                         }
                       }
                     }}
-                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs sm:text-sm focus:outline-none focus:border-[#ff8d24] font-medium"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs sm:text-sm focus:outline-none focus:border-indigo-400/60 font-medium"
                   >
                     <option value="">
                       {!selectedArea
@@ -564,7 +564,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                         {b.name} {(!selectedArea || selectedArea === 'all') && b.area ? `(${b.area})` : ''}
                       </option>
                     ))}
-                    <option value="__NEW_BUILDING__" className="text-amber-400 font-bold">
+                    <option value="__NEW_BUILDING__" className="text-indigo-300 font-bold">
                       ➕ + Add New Building in this Area...
                     </option>
                     <option value="custom">✏️ Other / Custom Building (Type Name)...</option>
@@ -576,7 +576,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                       placeholder="Type custom building name..."
                       value={customBuildingName}
                       onChange={(e) => setCustomBuildingName(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-950 border border-amber-500/50 rounded-xl text-white text-xs font-semibold focus:outline-none focus:border-[#ff8d24] animate-fadeIn"
+                      className="w-full px-3 py-2 bg-slate-950 border border-amber-500/50 rounded-xl text-white text-xs font-semibold focus:outline-none focus:border-indigo-400/60 animate-fadeIn"
                       autoFocus
                     />
                   )}
@@ -593,7 +593,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                 value={apartment}
                 onChange={(e) => setApartment(e.target.value)}
                 placeholder="e.g. 211, Flat 104, Room 5B"
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24] font-medium"
+                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60 font-medium"
               />
             </div>
           </div>
@@ -602,7 +602,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="text-slate-300 font-semibold text-xs sm:text-sm">Meal Selection</label>
-              <div className="text-[11px] font-bold text-amber-400">
+              <div className="text-[11px] font-bold text-indigo-300">
                 {hasBreakfast && hasLunch && hasDinner
                   ? '3 Time (Full Package - AED 380/mo)'
                   : ((hasBreakfast ? 1 : 0) + (hasLunch ? 1 : 0) + (hasDinner ? 1 : 0)) === 2
@@ -691,7 +691,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                           }}
                           className={`px-1.5 py-0.5 rounded text-[10px] font-bold border cursor-pointer transition-all ${
                             monthlyRate === p.monthly_price
-                              ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-sm'
+                              ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 border-amber-400 shadow-sm'
                               : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'
                           }`}
                           title={`${p.name}: AED ${p.monthly_price}`}
@@ -711,14 +711,14 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setMonthlyRate(300)}
-                        className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer"
+                        className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-indigo-200 border border-slate-700 cursor-pointer"
                       >
                         300
                       </button>
                       <button
                         type="button"
                         onClick={() => setMonthlyRate(380)}
-                        className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 cursor-pointer"
+                        className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-indigo-200 border border-indigo-400/35 cursor-pointer"
                       >
                         380
                       </button>
@@ -732,7 +732,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                 required
                 value={monthlyRate}
                 onChange={(e) => setMonthlyRate(parseFloat(e.target.value) || 0)}
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-[#ff8d24]"
+                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-indigo-400/60"
               />
             </div>
             <div>
@@ -754,7 +754,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                     setCancellationDate('');
                   }
                 }}
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24] font-medium"
+                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60 font-medium"
               >
                 <option value="active">Active (Running)</option>
                 <option value="cancelling_soon">⚠️ Cancelling Soon (On Notice)</option>
@@ -814,7 +814,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                           d.setDate(d.getDate() + 3);
                           setCancellationDate(d.toISOString().split('T')[0]);
                         }}
-                        className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer"
+                        className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-indigo-200 border border-slate-700 cursor-pointer"
                       >
                         +3 Days
                       </button>
@@ -825,7 +825,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                           d.setDate(d.getDate() + 5);
                           setCancellationDate(d.toISOString().split('T')[0]);
                         }}
-                        className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 cursor-pointer"
+                        className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-indigo-200 border border-indigo-400/35 cursor-pointer"
                       >
                         +5 Days
                       </button>
@@ -905,7 +905,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                         <span className="text-slate-400">Mid-Month Pro-Rata Settlement: </span>
                         <span className="text-[10px] text-slate-500 font-mono">(AED {daily}/day × {activeD}d)</span>
                       </div>
-                      <span className="font-mono font-bold text-amber-300">
+                      <span className="font-mono font-bold text-indigo-200">
                         AED {proRataEst.toFixed(2)}
                       </span>
                     </div>
@@ -919,14 +919,14 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
           <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700/80 shadow-sm">
             <label className="block text-slate-300 font-semibold mb-1.5 text-xs sm:text-sm flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <UserCheck className="w-4 h-4 text-amber-400" />
+                <UserCheck className="w-4 h-4 text-indigo-300" />
                 <span>Who is this customer?</span>
               </span>
             </label>
             <select
               value={managedBy}
               onChange={(e) => setManagedBy(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-medium text-xs sm:text-sm focus:outline-none focus:border-[#ff8d24]"
+              className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-medium text-xs sm:text-sm focus:outline-none focus:border-indigo-400/60"
             >
               <option value="admin">Admin</option>
               <option value="manager">Manager</option>
@@ -943,13 +943,13 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
 
           {!customer ? (
             /* Dedicated New Customer Joining & 30-Day Billing Schedule */
-            <div className="p-4 rounded-xl bg-slate-900/90 border border-amber-500/30 space-y-3">
+            <div className="p-4 rounded-xl bg-slate-900/90 border border-indigo-400/30 space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-amber-400" />
+                  <Calendar className="w-4 h-4 text-indigo-300" />
                   <span>Joining Date (Food Service Start) *</span>
                 </label>
-                <span className="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                <span className="font-mono text-xs font-bold text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-400/20">
                   {formatDateDDMMMYYYY(joiningDate)}
                 </span>
               </div>
@@ -968,7 +968,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                     setPaymentMadeUpTo(val);
                   }
                 }}
-                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-[#ff8d24] text-xs sm:text-sm"
+                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-indigo-400/60 text-xs sm:text-sm"
               />
 
               <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
@@ -1089,7 +1089,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="block text-slate-300 font-semibold text-xs">Billed Up To</label>
-                    <span className="font-mono text-[11px] font-bold text-amber-400">
+                    <span className="font-mono text-[11px] font-bold text-indigo-300">
                       {formatDateDDMMMYYYY(billedUpTo)}
                     </span>
                   </div>
@@ -1097,7 +1097,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                     type="date"
                     value={billedUpTo}
                     onChange={(e) => setBilledUpTo(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-[#ff8d24]"
+                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
               </div>
@@ -1112,7 +1112,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                 value={deliveryTime}
                 onChange={(e) => setDeliveryTime(e.target.value)}
                 placeholder="e.g. 5:45 AM, 6:00 AM, 12:00 PM"
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
               />
             </div>
             <div>
@@ -1122,7 +1122,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                 value={doorPasscode}
                 onChange={(e) => setDoorPasscode(e.target.value)}
                 placeholder="e.g. 4695#, 7580#"
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-[#ff8d24]"
+                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-indigo-400/60"
               />
             </div>
           </div>
@@ -1134,7 +1134,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
               value={dietaryPreferences}
               onChange={(e) => setDietaryPreferences(e.target.value)}
               placeholder="e.g. No chapati, No fish curry, No porota, Barik rice only, Veg only"
-              className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+              className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
             />
           </div>
 
@@ -1145,7 +1145,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Starting from 1 September 2026 ✅"
-              className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+              className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
             />
           </div>
 
@@ -1160,7 +1160,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-md shadow-amber-500/20 transition-colors flex items-center gap-1.5"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold shadow-md shadow-indigo-500/20 transition-colors flex items-center gap-1.5"
             >
               <Check className="w-4 h-4" />
               <span>{customer ? 'Update Profile' : 'Save Customer'}</span>
@@ -1172,10 +1172,10 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
       {/* Quick Add Building Modal */}
       {isAddBuildingModalOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#16181d] border border-amber-500/40 rounded-2xl w-full max-w-md p-5 shadow-2xl space-y-4">
+          <div className="bg-[#0e1017] border border-indigo-400/35 rounded-2xl w-full max-w-md p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <div className="flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-amber-400" />
+                <Building2 className="w-5 h-5 text-indigo-300" />
                 <h4 className="text-base font-bold text-white">Add New Building</h4>
               </div>
               <button
@@ -1198,7 +1198,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                   placeholder="e.g. Falaknaz, Al Wasl R Block"
                   value={newBuildingName}
                   onChange={(e) => setNewBuildingName(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -1210,7 +1210,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsCustomNewBuildingArea(!isCustomNewBuildingArea)}
-                    className="text-[10px] text-amber-400 hover:text-amber-300 font-bold underline cursor-pointer"
+                    className="text-[10px] text-indigo-300 hover:text-indigo-200 font-bold underline cursor-pointer"
                   >
                     {isCustomNewBuildingArea ? 'Select from list' : '+ Type New Area'}
                   </button>
@@ -1225,14 +1225,14 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                         setNewBuildingArea(e.target.value);
                       }
                     }}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-[#ff8d24] font-medium"
+                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60 font-medium"
                   >
                     {availableAreas.map(([areaName, count]) => (
                       <option key={areaName} value={areaName}>
                         {areaName} ({count})
                       </option>
                     ))}
-                    <option value="__TYPE_NEW__" className="text-amber-400 font-bold">
+                    <option value="__TYPE_NEW__" className="text-indigo-300 font-bold">
                       ➕ + Type New Area Cluster...
                     </option>
                   </select>
@@ -1243,7 +1243,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                     placeholder="Type new area name (e.g. Al Satwa)..."
                     value={newBuildingArea}
                     onChange={(e) => setNewBuildingArea(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-950 border border-amber-500/60 rounded-xl text-white text-xs font-semibold focus:outline-none focus:border-[#ff8d24]"
+                    className="w-full px-3 py-2 bg-slate-950 border border-amber-500/60 rounded-xl text-white text-xs font-semibold focus:outline-none focus:border-indigo-400/60"
                     autoFocus
                   />
                 )}
@@ -1258,7 +1258,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                   placeholder="e.g. Near Karama Center, Dubai"
                   value={newBuildingAddress}
                   onChange={(e) => setNewBuildingAddress(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -1273,7 +1273,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSavingNewBuilding}
-                  className="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-md shadow-amber-500/20 transition-all cursor-pointer"
+                  className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-bold shadow-md shadow-indigo-500/20 transition-all cursor-pointer"
                 >
                   {isSavingNewBuilding ? 'Saving...' : 'Save & Select Building'}
                 </button>

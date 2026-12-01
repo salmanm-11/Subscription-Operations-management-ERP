@@ -28,7 +28,7 @@ export const VendorAuditTrail: React.FC<VendorAuditTrailProps> = ({ logs }) => {
       case 'charges_update':
         return <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-500/30 text-[10px] font-bold">RATES &amp; CONFIG</span>;
       case 'daily_entry':
-        return <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[10px] font-bold">DAILY ENTRY</span>;
+        return <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-400/30 text-[10px] font-bold">DAILY ENTRY</span>;
       case 'payment_record':
         return <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">PAYMENT</span>;
       case 'excel_import':
@@ -44,7 +44,7 @@ export const VendorAuditTrail: React.FC<VendorAuditTrailProps> = ({ logs }) => {
   return (
     <div className="space-y-4">
       {/* Top Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#16181d] border border-slate-800 p-4 rounded-2xl shadow-xl">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#0e1017] border border-slate-800 p-4 rounded-2xl shadow-xl">
         <div>
           <h3 className="text-base font-bold text-white flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-emerald-400" />
@@ -63,14 +63,14 @@ export const VendorAuditTrail: React.FC<VendorAuditTrailProps> = ({ logs }) => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search audit trail..."
-              className="w-full pl-9 pr-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-[#ff8d24]"
+              className="w-full pl-9 pr-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
             />
           </div>
 
           <select
             value={actionFilter}
             onChange={(e) => setActionFilter(e.target.value)}
-            className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-[#ff8d24]"
+            className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
           >
             <option value="all">All Actions</option>
             <option value="create_vendor">Vendor Created</option>
@@ -84,11 +84,11 @@ export const VendorAuditTrail: React.FC<VendorAuditTrailProps> = ({ logs }) => {
       </div>
 
       {/* Logs Table */}
-      <div className="bg-[#16181d] border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto custom-scrollbar">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#121419] text-slate-400 border-b border-slate-800 font-bold uppercase text-[10px] tracking-wider">
+              <tr className="bg-[#0a0c12] text-slate-400 border-b border-slate-800 font-bold uppercase text-[10px] tracking-wider">
                 <th className="py-3 px-4">Timestamp</th>
                 <th className="py-3 px-3">Action Type</th>
                 <th className="py-3 px-3">Vendor</th>
@@ -122,8 +122,8 @@ export const VendorAuditTrail: React.FC<VendorAuditTrailProps> = ({ logs }) => {
                       {log.details}
                     </td>
                     <td className="py-3 px-3 whitespace-nowrap text-right">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-amber-300 px-2 py-0.5 rounded bg-slate-900 border border-slate-800">
-                        <User className="w-3 h-3 text-amber-400" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-indigo-200 px-2 py-0.5 rounded bg-slate-900 border border-slate-800">
+                        <User className="w-3 h-3 text-indigo-300" />
                         <span>{log.performed_by}</span>
                       </span>
                     </td>

@@ -24,7 +24,8 @@ import {
   UserPlus,
   Sparkles,
   ShieldCheck,
-  LayoutGrid
+  LayoutGrid,
+  Home
 } from 'lucide-react';
 import { Customer, Invoice } from '../../types';
 import { formatAED } from '../../utils/currency';
@@ -55,7 +56,25 @@ interface HeaderProps {
   onViewCustomer?: (customer: Customer) => void;
   latestRegistrant?: Customer | null;
   onDismissLatestRegistrant?: () => void;
+  currentTab?: string;
 }
+
+const TAB_LABELS: Record<string, string> = {
+  dashboard: 'Dashboard',
+  customers: 'Customers',
+  buildings: 'Buildings',
+  attendance: 'Meal Attendance',
+  'meal-plans': 'Meal Plans',
+  billing: 'Billing & Invoices',
+  payments: 'Payments',
+  'due-dates-leaving': 'Due Dates & Leaving',
+  'vendor-accounts': 'Vendor Accounts',
+  overdue: 'Overdue Accounts',
+  reports: 'Reports',
+  admin: 'Admin & Users',
+  settings: 'Settings',
+  help: 'Help & Support',
+};
 
 export const Header: React.FC<HeaderProps> = ({
   userName = 'admin',
@@ -74,6 +93,7 @@ export const Header: React.FC<HeaderProps> = ({
   onViewCustomer,
   latestRegistrant = null,
   onDismissLatestRegistrant,
+  currentTab = 'dashboard',
 }) => {
   const [isRemindersOpen, setIsRemindersOpen] = useState(false);
   const [isCloudPopoverOpen, setIsCloudPopoverOpen] = useState(false);
@@ -201,25 +221,31 @@ export const Header: React.FC<HeaderProps> = ({
     setReminderDaysSetting(days);
   };
 
-  return (
-    <header className="px-6 py-4 flex items-center justify-between border-b border-[#1e2025]/60 bg-[#121316]/90 backdrop-blur sticky top-0 z-30 w-full min-w-0 font-sans">
-      <div className="min-w-0 pr-4">
-        {/* Orbit Top Breadcrumb / Category Bar */}
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#8e97a8] mb-1">
-          <LayoutGrid className="w-3.5 h-3.5 text-white stroke-[2.2]" />
-          <span className="text-white font-bold">Dashboard</span>
-          <span className="text-[#555d6e]">•</span>
-          <span className="font-mono text-[11px] text-[#788194]">
-            {customers.filter((c) => c.status === 'active').length || 14} Live Projects
-          </span>
-        </div>
+  const currentLabel = TAB_LABELS[currentTab] || 'Dashboard';
+  const activeCount = customers.filter((c) => c.status === 'active').length;
+  const trialCount = customers.filter((c) => c.status === 'trial').length;
+  const totalDue = customers.reduce((sum, c) => sum + (c.total_overdue || 0), 0);
 
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight truncate font-sans">
-          Good morning, <span className="capitalize">{userName}</span>
-        </h2>
+  return (
+    <div className="sticky top-0 z-20 w-full min-w-0 font-sans">
+    <header className="px-6 py-3.5 flex items-center justify-between border-b border-white/[0.06] bg-[#08090d]/85 backdrop-blur-md w-full min-w-0">
+      <div className="min-w-0 pr-4 flex items-center gap-3">
+        {/* Quantix Top Breadcrumb Bar */}
+        <div className="flex items-center gap-2 text-xs font-medium text-[#7b8398]">
+          <Home className="w-3.5 h-3.5 text-[#7b8398] stroke-[1.8]" />
+          <button
+            type="button"
+            onClick={() => onSelectTab?.('dashboard')}
+            className="hover:text-white transition-colors cursor-pointer"
+          >
+            Overview
+          </button>
+          <span className="text-[#4a5163]">/</span>
+          <span className="text-white font-medium">{currentLabel}</span>
+        </div>
       </div>
 
-      <div className="flex items-center gap-3 shrink-0 relative">
+      <div className="flex items-center gap-2.5 shrink-0 relative">
         {/* Real-time Status Bar Pill: Latest Online Registration (Automatically hides if customer is deleted) */}
         {(() => {
           const activeRegistrant =
@@ -278,14 +304,14 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setIsRemindersOpen(!isRemindersOpen)}
             className={`p-2 rounded-xl border transition-all relative flex items-center gap-1.5 cursor-pointer ${
               totalAlertsCount > 0
-                ? 'bg-amber-500/15 border-amber-500/40 text-amber-300 hover:bg-amber-500/25 shadow-md shadow-amber-500/10'
-                : 'bg-slate-800 hover:bg-slate-750 text-slate-400 hover:text-white border-slate-700/60'
+                ? 'bg-[#1a1d2b] border-indigo-400/35 text-indigo-200 hover:bg-[#23273a] shadow-md shadow-indigo-500/10'
+                : 'bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-white border-white/[0.08]'
             }`}
             title={`Active Alerts: ${reminders.length} payment dues, ${approachingCancellations.length} upcoming cancellations within ${reminderDays} days`}
           >
             <Bell className="w-4 h-4" />
             {totalAlertsCount > 0 && (
-              <span className="font-mono text-xs font-black text-amber-300">
+              <span className="font-mono text-xs font-bold text-indigo-200">
                 {totalAlertsCount}
               </span>
             )}
@@ -297,21 +323,21 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Interactive Reminders Dropdown Popover */}
           {isRemindersOpen && (
             <div
-              className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-[#16181d] border border-amber-500/40 shadow-2xl z-50 overflow-hidden animate-fadeIn"
+              className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-[#0e1017] border border-white/[0.12] shadow-2xl z-50 overflow-hidden animate-fadeIn"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="px-4 py-3 bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border-b border-slate-800 flex items-center justify-between">
+              <div className="px-4 py-3 bg-gradient-to-r from-[#171a29] via-[#11131d] to-[#0e1017] border-b border-white/[0.08] flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Bell className="w-4 h-4 text-amber-400" />
-                  <span className="text-xs font-black text-white">Approaching Alerts Hub</span>
-                  <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300">
+                  <Bell className="w-4 h-4 text-indigo-300" />
+                  <span className="text-xs font-semibold text-white">Approaching Alerts Hub</span>
+                  <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-200">
                     {totalAlertsCount} Total
                   </span>
                 </div>
                 <button
                   onClick={() => setIsRemindersOpen(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                  className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.08] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -324,11 +350,11 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => setActiveReminderTab('due')}
                   className={`py-2 px-2 flex items-center justify-center gap-1 transition-colors border-b-2 cursor-pointer ${
                     activeReminderTab === 'due'
-                      ? 'border-amber-400 text-amber-300 bg-slate-800/60'
+                      ? 'border-amber-400 text-indigo-200 bg-slate-800/60'
                       : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
                   }`}
                 >
-                  <Clock className="w-3.5 h-3.5 text-amber-400" />
+                  <Clock className="w-3.5 h-3.5 text-indigo-300" />
                   <span>Dues ({activeReminders.length})</span>
                 </button>
 
@@ -344,7 +370,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <CalendarX className="w-3.5 h-3.5 text-rose-400" />
                   <span>Leaving ({activeCancellations.length})</span>
                   {activeCancellations.some((c) => c.daysRemaining === 1) && (
-                    <span className="font-mono text-[9px] font-black px-1.5 py-0.2 rounded bg-amber-500 text-slate-950 animate-pulse">
+                    <span className="font-mono text-[9px] font-black px-1.5 py-0.2 rounded bg-[#25283d] text-indigo-200 border border-indigo-400/30 animate-pulse">
                       1d
                     </span>
                   )}
@@ -380,7 +406,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onClick={() => handleUpdateReminderDays(d)}
                         className={`px-2 py-0.5 rounded text-[10px] font-bold border transition-all cursor-pointer ${
                           reminderDays === d
-                            ? 'bg-amber-500 text-slate-950 border-amber-400'
+                            ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 border-amber-400'
                             : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-750'
                         }`}
                       >
@@ -396,7 +422,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     type="button"
                     onClick={handleClearCurrentTabAlerts}
-                    className="text-[10px] text-slate-400 hover:text-amber-300 font-bold px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-750 border border-slate-700/80 transition-colors cursor-pointer"
+                    className="text-[10px] text-slate-400 hover:text-indigo-200 font-bold px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-750 border border-slate-700/80 transition-colors cursor-pointer"
                     title="Clear and dismiss all alerts in this tab"
                   >
                     Clear All
@@ -428,7 +454,7 @@ export const Header: React.FC<HeaderProps> = ({
                               <span className="font-bold text-xs text-white truncate">
                                 {c.full_name}
                               </span>
-                              <span className="font-mono text-[10px] text-amber-400 font-bold">
+                              <span className="font-mono text-[10px] text-indigo-300 font-bold">
                                 #{c.customer_code}
                               </span>
                             </div>
@@ -477,7 +503,7 @@ export const Header: React.FC<HeaderProps> = ({
                                   onSelectTab('overdue');
                                 }
                               }}
-                              className="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition-all cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold text-xs shadow-sm transition-all cursor-pointer"
                               title="View / Settle"
                             >
                               <span>Pay</span>
@@ -523,7 +549,7 @@ export const Header: React.FC<HeaderProps> = ({
                               <span className="font-bold text-xs text-white truncate">
                                 {c.full_name}
                               </span>
-                              <span className="font-mono text-[10px] text-amber-400 font-bold">
+                              <span className="font-mono text-[10px] text-indigo-300 font-bold">
                                 #{c.customer_code}
                               </span>
                             </div>
@@ -543,7 +569,7 @@ export const Header: React.FC<HeaderProps> = ({
                               >
                                 {item.badge.label}
                               </span>
-                              <span className="text-[10px] font-mono text-amber-300 font-bold">
+                              <span className="text-[10px] font-mono text-indigo-200 font-bold">
                                 Due: {formatAED(item.proRata.proRataAmount)}
                               </span>
                             </div>
@@ -567,7 +593,7 @@ export const Header: React.FC<HeaderProps> = ({
                                   onSelectTab('customers');
                                 }
                               }}
-                              className="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition-all cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold text-xs shadow-sm transition-all cursor-pointer"
                               title="View Customer Profile"
                             >
                               <span>View</span>
@@ -633,7 +659,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 .join(' + ') || 'Standard Plan'}
                             </span>
                             {c.dietary_preferences && (
-                              <span className="text-[10px] text-amber-300/90 truncate max-w-[150px]" title={c.dietary_preferences}>
+                              <span className="text-[10px] text-indigo-200/90 truncate max-w-[150px]" title={c.dietary_preferences}>
                                 {c.dietary_preferences}
                               </span>
                             )}
@@ -681,7 +707,7 @@ export const Header: React.FC<HeaderProps> = ({
                     setIsRemindersOpen(false);
                     if (onSelectTab) onSelectTab(activeReminderTab === 'due' ? 'overdue' : 'customers');
                   }}
-                  className="text-xs text-amber-400 hover:text-amber-300 font-bold inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-indigo-300 hover:text-indigo-200 font-bold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <span>
                     {activeReminderTab === 'registrations'
@@ -708,7 +734,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : isCheckingCloud || cloudStatus?.status === 'checking'
                 ? 'bg-slate-800/90 border-slate-700 text-slate-300'
                 : cloudStatus?.status === 'tables_missing'
-                ? 'bg-amber-500/15 border-amber-500/40 text-amber-300 hover:bg-amber-500/25 shadow-amber-500/10'
+                ? 'bg-indigo-500/15 border-indigo-400/35 text-indigo-200 hover:bg-indigo-500/25 shadow-amber-500/10'
                 : cloudStatus?.status === 'local'
                 ? 'bg-slate-800/80 border-slate-700/70 text-slate-300 hover:bg-slate-800'
                 : 'bg-rose-500/15 border-rose-500/40 text-rose-300 hover:bg-rose-500/25 shadow-rose-500/10'
@@ -735,9 +761,9 @@ export const Header: React.FC<HeaderProps> = ({
             {cloudStatus?.isLive ? (
               <Cloud className="w-3.5 h-3.5 text-emerald-400" />
             ) : isCheckingCloud || cloudStatus?.status === 'checking' ? (
-              <RefreshCw className="w-3.5 h-3.5 text-amber-400 animate-spin" />
+              <RefreshCw className="w-3.5 h-3.5 text-indigo-300 animate-spin" />
             ) : cloudStatus?.status === 'tables_missing' ? (
-              <Cloud className="w-3.5 h-3.5 text-amber-400" />
+              <Cloud className="w-3.5 h-3.5 text-indigo-300" />
             ) : (
               <CloudOff className="w-3.5 h-3.5 text-rose-400" />
             )}
@@ -748,13 +774,13 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Cloud Diagnostics & Status Dropdown Popover */}
           {isCloudPopoverOpen && (
             <div
-              className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-[#16181d] border border-slate-700/80 shadow-2xl z-50 overflow-hidden animate-fadeIn"
+              className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-[#0e1017] border border-slate-700/80 shadow-2xl z-50 overflow-hidden animate-fadeIn"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Popover Header */}
               <div className="px-4 py-3 bg-gradient-to-r from-slate-900 via-[#182133] to-slate-900 border-b border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Database className="w-4 h-4 text-amber-400" />
+                  <Database className="w-4 h-4 text-indigo-300" />
                   <span className="text-xs font-black text-white">Cloud Database Live Status</span>
                 </div>
                 <button
@@ -772,7 +798,7 @@ export const Header: React.FC<HeaderProps> = ({
                     cloudStatus?.isLive
                       ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
                       : cloudStatus?.status === 'tables_missing'
-                      ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+                      ? 'bg-indigo-500/10 border-indigo-400/30 text-amber-200'
                       : cloudStatus?.status === 'local'
                       ? 'bg-slate-800 border-slate-700 text-slate-200'
                       : 'bg-rose-500/10 border-rose-500/30 text-rose-200'
@@ -832,7 +858,7 @@ export const Header: React.FC<HeaderProps> = ({
                         cloudStatus?.isLive
                           ? 'text-emerald-400'
                           : cloudStatus?.status === 'tables_missing'
-                          ? 'text-amber-400'
+                          ? 'text-indigo-300'
                           : 'text-rose-400'
                       }`}
                     >
@@ -872,7 +898,7 @@ export const Header: React.FC<HeaderProps> = ({
                   >
                     <RefreshCw
                       className={`w-3.5 h-3.5 ${
-                        isCheckingCloud ? 'animate-spin text-amber-400' : 'text-slate-400'
+                        isCheckingCloud ? 'animate-spin text-indigo-300' : 'text-slate-400'
                       }`}
                     />
                     <span>{isCheckingCloud ? 'Testing...' : 'Test Connection'}</span>
@@ -883,7 +909,7 @@ export const Header: React.FC<HeaderProps> = ({
                       setIsCloudPopoverOpen(false);
                       if (onRefresh) onRefresh();
                     }}
-                    className="py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                    className="py-2 px-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-sm cursor-pointer"
                     title="Force sync latest cloud database records"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
@@ -901,11 +927,11 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onRefresh}
             disabled={isRefreshing}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 shadow-sm transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/[0.08] shadow-sm transition-colors cursor-pointer"
             title="Refresh Data"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-amber-400' : ''}`}
+              className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-indigo-300' : ''}`}
             />
           </button>
         )}
@@ -915,32 +941,32 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => AutoBackupService.openBackupFolder()}
-            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-sky-500/30 bg-sky-950/40 hover:bg-sky-900/60 transition-all text-xs font-bold text-sky-300 shadow-sm cursor-pointer"
-            title="Windows Desktop Daily Backup: Saved to Documents\Karama Mess Backups. Click to open folder."
+            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-400/25 bg-indigo-500/10 hover:bg-indigo-500/20 transition-all text-xs font-medium text-indigo-200 shadow-sm cursor-pointer"
+            title="Windows Desktop Daily Backup: Saved locally. Click to open folder."
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-indigo-300" />
             <span>Backup: {backupDisplayTime || 'Active'}</span>
           </button>
         )}
 
         {/* Date Pill */}
-        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-200 text-xs font-bold shadow-sm">
-          <Calendar className="w-3.5 h-3.5 text-amber-400" />
+        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-200 text-xs font-medium shadow-sm">
+          <Calendar className="w-3.5 h-3.5 text-indigo-300" />
           <span>{today}</span>
         </div>
 
         {/* User Pill & Logout */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2.5 pl-2 pr-3.5 py-1 rounded-xl bg-slate-800/80 border border-slate-700/60 shadow-sm">
+          <div className="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-xl bg-white/[0.04] border border-white/[0.08] shadow-sm">
             <div className={`w-7 h-7 rounded-full flex items-center justify-center border font-bold text-xs ${
               isViewer 
                 ? 'bg-purple-500/20 text-purple-300 border-purple-500/30' 
-                : 'bg-slate-700 text-amber-400 border-slate-600'
+                : 'bg-indigo-500/20 text-indigo-200 border-indigo-400/30'
             }`}>
               {isViewer ? '👁️' : <User className="w-3.5 h-3.5" />}
             </div>
             <div className="text-left">
-              <div className="text-xs font-bold text-white capitalize leading-tight flex items-center gap-1.5">
+              <div className="text-xs font-semibold text-white capitalize leading-tight flex items-center gap-1.5">
                 <span>{userName}</span>
                 {isViewer && (
                   <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-purple-500/20 text-purple-300 border border-purple-500/30">
@@ -948,7 +974,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </span>
                 )}
               </div>
-              <div className="text-[10px] text-slate-400 leading-tight font-medium">
+              <div className="text-[10px] text-[#7a8296] leading-tight font-normal">
                 {userRole}
               </div>
             </div>
@@ -957,7 +983,7 @@ export const Header: React.FC<HeaderProps> = ({
           {onLogout && (
             <button
               onClick={onLogout}
-              className="p-2 rounded-xl bg-slate-800/80 hover:bg-rose-500/15 border border-slate-700/60 hover:border-rose-500/30 text-slate-400 hover:text-rose-400 transition-colors shadow-sm"
+              className="p-2 rounded-xl bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.08] hover:border-rose-500/30 text-slate-400 hover:text-rose-400 transition-colors shadow-sm"
               title="Logout / Switch User"
             >
               <LogOut className="w-4 h-4" />
@@ -966,5 +992,33 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
     </header>
+
+    {/* Subtle Quantix-style Live Telemetry Strip */}
+    <div className="px-6 py-2 border-b border-white/[0.05] bg-[#0a0b10]/85 backdrop-blur-sm flex items-center gap-6 overflow-x-auto text-[11px] text-[#7c859a] whitespace-nowrap custom-scrollbar">
+      <div className="flex items-center gap-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+        <span className="text-[#9ea7bb] font-medium">ACTIVE ACCOUNTS</span>
+        <span className="font-mono text-white font-medium">{activeCount}</span>
+      </div>
+      <span className="text-white/10">|</span>
+      <div className="flex items-center gap-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+        <span className="text-[#9ea7bb] font-medium">TRIAL USERS</span>
+        <span className="font-mono text-white font-medium">{trialCount}</span>
+      </div>
+      <span className="text-white/10">|</span>
+      <div className="flex items-center gap-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+        <span className="text-[#9ea7bb] font-medium">LIVE ROSTER</span>
+        <span className="font-mono text-white font-medium">{customers.length}</span>
+      </div>
+      <span className="text-white/10">|</span>
+      <div className="flex items-center gap-2">
+        <span className={`w-1.5 h-1.5 rounded-full ${totalDue > 0 ? 'bg-rose-400' : 'bg-emerald-400'}`} />
+        <span className="text-[#9ea7bb] font-medium">OUTSTANDING BALANCE</span>
+        <span className="font-mono text-white font-medium">{formatAED(totalDue)}</span>
+      </div>
+    </div>
+    </div>
   );
 };

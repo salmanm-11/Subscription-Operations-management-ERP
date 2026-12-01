@@ -34,17 +34,19 @@ export const StatusOverviewCard: React.FC<StatusOverviewCardProps> = ({
   const inactivePct = Math.max(0, 100 - activePct - trialPct - pausedPct);
 
   return (
-    <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-6 shadow-xl shadow-black/40 flex flex-col justify-between h-full font-sans">
+    <div className="bg-[#0e1017] bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,rgba(108,120,224,0.08)_0%,transparent_70%)] border border-white/[0.08] rounded-2xl p-6 shadow-[0_18px_40px_rgba(0,0,0,0.55),inset_0_1px_0_0_rgba(255,255,255,0.05)] flex flex-col justify-between h-full font-sans">
       {/* Header */}
       <div>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-base font-bold text-white tracking-tight">Account Status Breakdown</h3>
-            <p className="text-xs text-slate-400 mt-0.5">Live distribution across subscription tiers</p>
+            <h3 className="text-lg font-medium text-white tracking-tight">
+              Account Status <span className="text-[#7c8499]">Breakdown</span>
+            </h3>
+            <p className="text-xs text-[#798298] mt-0.5">Live distribution across subscription tiers</p>
           </div>
 
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs font-semibold text-slate-300">
-            <Users className="w-3.5 h-3.5 text-amber-400" />
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-slate-300">
+            <Users className="w-3.5 h-3.5 text-indigo-300" />
             <span>{total} Total</span>
           </div>
         </div>
@@ -75,13 +77,13 @@ export const StatusOverviewCard: React.FC<StatusOverviewCardProps> = ({
           </div>
 
           {/* Paused */}
-          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
+          <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-400/20">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">Paused</span>
-              <PauseCircle className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Paused</span>
+              <PauseCircle className="w-3.5 h-3.5 text-indigo-300" />
             </div>
             <div className="text-xl font-black text-white">{pausedCount}</div>
-            <div className="text-[11px] text-amber-300/80 font-medium">On Hold</div>
+            <div className="text-[11px] text-indigo-200/80 font-medium">On Hold</div>
           </div>
 
           {/* Cancelled / Stopped */}
@@ -135,11 +137,11 @@ export const StatusOverviewCard: React.FC<StatusOverviewCardProps> = ({
 
         {/* Cancellation Notice Alert Pill */}
         {approachingCancellations.length > 0 && (
-          <div className="mb-4 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-2 shadow-sm">
+          <div className="mb-4 p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-400/30 flex items-center justify-between gap-2 shadow-sm">
             <div className="flex items-center gap-2 min-w-0">
-              <CalendarX className="w-4 h-4 text-amber-400 shrink-0" />
+              <CalendarX className="w-4 h-4 text-indigo-300 shrink-0" />
               <div className="text-xs truncate">
-                <span className="font-bold text-amber-300">
+                <span className="font-bold text-indigo-200">
                   {approachingCancellations.length} Customer{approachingCancellations.length > 1 ? 's' : ''} on Cancellation Notice
                 </span>
                 <span className="text-[11px] text-slate-400 ml-1.5 hidden sm:inline">
@@ -151,7 +153,7 @@ export const StatusOverviewCard: React.FC<StatusOverviewCardProps> = ({
               <button
                 type="button"
                 onClick={onViewAll}
-                className="text-[11px] font-bold text-amber-400 hover:text-amber-300 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/30 shrink-0 transition-colors cursor-pointer"
+                className="text-[11px] font-bold text-indigo-300 hover:text-indigo-200 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-indigo-400/30 shrink-0 transition-colors cursor-pointer"
               >
                 Review
               </button>
@@ -161,10 +163,10 @@ export const StatusOverviewCard: React.FC<StatusOverviewCardProps> = ({
       </div>
 
       {/* Bottom Kitchen & Meal Volume */}
-      <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+      <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
         <div className="flex items-center gap-3 text-xs">
           <div className="flex items-center gap-1.5 text-slate-300 font-medium">
-            <Utensils className="w-3.5 h-3.5 text-amber-400" />
+            <Utensils className="w-3.5 h-3.5 text-indigo-300" />
             <span>Today's Meals:</span>
           </div>
           <div className="flex items-center gap-2 text-slate-400">
@@ -179,7 +181,7 @@ export const StatusOverviewCard: React.FC<StatusOverviewCardProps> = ({
         {onViewAll && (
           <button
             onClick={onViewAll}
-            className="text-xs text-amber-400 hover:text-amber-300 font-semibold hover:underline transition-colors"
+            className="text-xs text-indigo-300 hover:text-indigo-200 font-medium hover:underline transition-colors"
           >
             Manage Accounts &gt;
           </button>

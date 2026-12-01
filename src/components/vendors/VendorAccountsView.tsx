@@ -257,7 +257,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
           onClick={() => setActiveTab('dashboard')}
           className={`py-3.5 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all whitespace-nowrap ${
             activeTab === 'dashboard'
-              ? 'border-amber-500 text-amber-400 font-black'
+              ? 'border-amber-500 text-indigo-300 font-black'
               : 'border-transparent text-slate-400 hover:text-slate-200'
           }`}
         >
@@ -269,7 +269,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
           onClick={() => setActiveTab('vendors')}
           className={`py-3.5 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all whitespace-nowrap ${
             activeTab === 'vendors'
-              ? 'border-amber-500 text-amber-400 font-black'
+              ? 'border-amber-500 text-indigo-300 font-black'
               : 'border-transparent text-slate-400 hover:text-slate-200'
           }`}
         >
@@ -281,7 +281,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
           onClick={() => setActiveTab('daily')}
           className={`py-3.5 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all whitespace-nowrap ${
             activeTab === 'daily'
-              ? 'border-amber-500 text-amber-400 font-black'
+              ? 'border-amber-500 text-indigo-300 font-black'
               : 'border-transparent text-slate-400 hover:text-slate-200'
           }`}
         >
@@ -293,7 +293,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
           onClick={() => setActiveTab('payments')}
           className={`py-3.5 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all whitespace-nowrap ${
             activeTab === 'payments'
-              ? 'border-amber-500 text-amber-400 font-black'
+              ? 'border-amber-500 text-indigo-300 font-black'
               : 'border-transparent text-slate-400 hover:text-slate-200'
           }`}
         >
@@ -305,7 +305,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
           onClick={() => setActiveTab('statement')}
           className={`py-3.5 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all whitespace-nowrap ${
             activeTab === 'statement'
-              ? 'border-amber-500 text-amber-400 font-black'
+              ? 'border-amber-500 text-indigo-300 font-black'
               : 'border-transparent text-slate-400 hover:text-slate-200'
           }`}
         >
@@ -327,7 +327,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
           onClick={() => setActiveTab('audit')}
           className={`py-3.5 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all whitespace-nowrap ${
             activeTab === 'audit'
-              ? 'border-amber-500 text-amber-400 font-black'
+              ? 'border-amber-500 text-indigo-300 font-black'
               : 'border-transparent text-slate-400 hover:text-slate-200'
           }`}
         >
@@ -367,7 +367,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
       {/* TAB 2: VENDORS DIRECTORY */}
       {activeTab === 'vendors' && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#16181d] border border-slate-800 p-4 rounded-2xl shadow-xl">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#0e1017] border border-slate-800 p-4 rounded-2xl shadow-xl">
             <div>
               <h3 className="text-lg font-black text-white">Registered Vendors &amp; Kitchen Partners</h3>
               <p className="text-xs text-slate-400 mt-0.5">Supplier rates, charge configurations &amp; contact profiles</p>
@@ -381,7 +381,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
                   value={vendorSearch}
                   onChange={(e) => setVendorSearch(e.target.value)}
                   placeholder="Search vendor name, code..."
-                  className="w-full pl-9 pr-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full pl-9 pr-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -389,7 +389,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
                 onClick={() => exportVendorsListToExcel(vendors, 'xlsx')}
                 className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 flex items-center gap-1.5"
               >
-                <Download className="w-3.5 h-3.5 text-amber-400" />
+                <Download className="w-3.5 h-3.5 text-indigo-300" />
                 <span>Export</span>
               </button>
 
@@ -399,7 +399,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
                     setEditingVendor(null);
                     setIsVendorModalOpen(true);
                   }}
-                  className="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-md shadow-amber-500/20 flex items-center gap-1.5"
+                  className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-black shadow-md shadow-indigo-500/20 flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Vendor</span>
@@ -408,11 +408,11 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
             </div>
           </div>
 
-          <div className="bg-[#16181d] border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
+          <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="bg-[#121419] text-slate-300 border-b border-slate-800 font-bold uppercase text-[10px] tracking-wider">
+                  <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-800 font-bold uppercase text-[10px] tracking-wider">
                     <th className="py-3 px-3">Code</th>
                     <th className="py-3 px-3">Vendor Name</th>
                     <th className="py-3 px-3">Category</th>
@@ -426,7 +426,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
                 <tbody className="divide-y divide-slate-800/70 font-medium">
                   {filteredVendors.map((v) => (
                     <tr key={v.id} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="py-3 px-3 font-mono font-bold text-amber-400 whitespace-nowrap">
+                      <td className="py-3 px-3 font-mono font-bold text-indigo-300 whitespace-nowrap">
                         {v.vendor_code}
                       </td>
                       <td className="py-3 px-3">
@@ -443,7 +443,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
                       <td className="py-3 px-3 font-mono text-[11px] whitespace-nowrap">
                         {v.category === 'Meal Catering / Kitchen' || v.breakfast_rate > 0 || v.lunch_rate > 0 ? (
                           <span className="text-slate-200">
-                            BF: <strong className="text-amber-300">{v.breakfast_rate}</strong> | LN: <strong className="text-emerald-300">{v.lunch_rate}</strong> | DN: <strong className="text-sky-300">{v.dinner_rate}</strong>
+                            BF: <strong className="text-indigo-200">{v.breakfast_rate}</strong> | LN: <strong className="text-emerald-300">{v.lunch_rate}</strong> | DN: <strong className="text-sky-300">{v.dinner_rate}</strong>
                           </span>
                         ) : (
                           <span className="text-slate-500">General Supplier</span>
@@ -480,7 +480,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
                                   setEditingVendor(v);
                                   setIsVendorModalOpen(true);
                                 }}
-                                className="p-1.5 rounded-lg bg-amber-500/10 text-amber-400 hover:bg-amber-500/20"
+                                className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-300 hover:bg-amber-500/20"
                                 title="Edit Vendor & Charges"
                               >
                                 <Edit className="w-3.5 h-3.5" />
@@ -508,7 +508,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
       {/* TAB 3: DAILY ACCOUNTS LIST */}
       {activeTab === 'daily' && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#16181d] border border-slate-800 p-4 rounded-2xl shadow-xl">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#0e1017] border border-slate-800 p-4 rounded-2xl shadow-xl">
             <div>
               <h3 className="text-lg font-black text-white">Daily Vendor Accounts &amp; Ledger</h3>
               <p className="text-xs text-slate-400 mt-0.5">Daily meal supply quantities, contract charges &amp; closing balances</p>
@@ -540,7 +540,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
                     setEditingTransaction(null);
                     setIsDailyEntryModalOpen(true);
                   }}
-                  className="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-md shadow-amber-500/20 flex items-center gap-1.5"
+                  className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-black shadow-md shadow-indigo-500/20 flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   <span>New Daily Entry</span>
@@ -549,11 +549,11 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
             </div>
           </div>
 
-          <div className="bg-[#16181d] border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
+          <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="bg-[#121419] text-slate-300 border-b border-slate-800 font-bold uppercase text-[10px] tracking-wider">
+                  <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-800 font-bold uppercase text-[10px] tracking-wider">
                     <th className="py-3 px-3">Date</th>
                     <th className="py-3 px-2">Day</th>
                     <th className="py-3 px-3">Vendor</th>
@@ -580,7 +580,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
                       <td className="py-2.5 px-2 text-center font-mono text-[11px] whitespace-nowrap text-slate-300">
                         {t.transaction_type === 'daily_meal_entry' ? `${t.breakfast_qty}/${t.lunch_qty}/${t.dinner_qty}` : '-'}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-amber-400">
+                      <td className="py-2.5 px-3 text-right font-mono font-bold text-indigo-300">
                         {formatVendorAED(t.total_charges)}
                       </td>
                       <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-400">
@@ -602,7 +602,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
                                 setEditingTransaction(t);
                                 setIsDailyEntryModalOpen(true);
                               }}
-                              className="p-1 rounded bg-amber-500/10 text-amber-400 hover:bg-amber-500/20"
+                              className="p-1 rounded bg-indigo-500/10 text-indigo-300 hover:bg-amber-500/20"
                               title="Edit Entry"
                             >
                               <Edit className="w-3.5 h-3.5" />
@@ -625,7 +625,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
               </table>
             </div>
             {filteredTransactions.length > 50 && (
-              <div className="p-3 text-center text-xs text-slate-500 bg-[#121419] border-t border-slate-800">
+              <div className="p-3 text-center text-xs text-slate-500 bg-[#0a0c12] border-t border-slate-800">
                 Showing top 50 of {filteredTransactions.length} daily entries. Use date filter to view specific period or Account Statement for full printable ledger.
               </div>
             )}
@@ -636,7 +636,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
       {/* TAB 4: VENDOR PAYMENTS LIST */}
       {activeTab === 'payments' && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#16181d] border border-slate-800 p-4 rounded-2xl shadow-xl">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#0e1017] border border-slate-800 p-4 rounded-2xl shadow-xl">
             <div>
               <h3 className="text-lg font-black text-white">Vendor Payment Records</h3>
               <p className="text-xs text-slate-400 mt-0.5">Disbursements, bank transfers &amp; partial settlement history</p>
@@ -656,11 +656,11 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
             )}
           </div>
 
-          <div className="bg-[#16181d] border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
+          <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="bg-[#121419] text-slate-300 border-b border-slate-800 font-bold uppercase text-[10px] tracking-wider">
+                  <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-800 font-bold uppercase text-[10px] tracking-wider">
                     <th className="py-3 px-3">Receipt / Ref</th>
                     <th className="py-3 px-3">Payment Date</th>
                     <th className="py-3 px-3">Vendor</th>
@@ -680,7 +680,7 @@ export const VendorAccountsView: React.FC<VendorAccountsViewProps> = ({ currentU
                   ) : (
                     payments.map((p) => (
                       <tr key={p.id} className="hover:bg-slate-800/40 transition-colors">
-                        <td className="py-3 px-3 font-mono font-bold text-amber-400">
+                        <td className="py-3 px-3 font-mono font-bold text-indigo-300">
                           {p.payment_number}
                           {p.reference_number && <span className="block text-[10px] text-slate-500">{p.reference_number}</span>}
                         </td>

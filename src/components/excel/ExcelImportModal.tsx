@@ -70,9 +70,9 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#16181d] border border-slate-700/80 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div className="bg-[#0e1017] border border-slate-700/80 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#121419]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#0a0c12]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
               <FileSpreadsheet className="w-5 h-5" />
@@ -114,7 +114,7 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
                 onChange={(e) => e.target.files?.[0] && handleFileSelect(e.target.files[0])}
               />
               <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 mx-auto mb-3">
-                <Upload className="w-6 h-6 text-amber-400" />
+                <Upload className="w-6 h-6 text-indigo-300" />
               </div>
               <h4 className="text-sm font-semibold text-white mb-1">Click to browse or drag and drop spreadsheet</h4>
               <p className="text-xs text-slate-400 mb-4">Supports Microsoft Excel (.xlsx, .xls) and CSV (.csv)</p>
@@ -126,7 +126,7 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
                     e.stopPropagation();
                     downloadCustomerTemplate('xlsx');
                   }}
-                  className="flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 underline font-medium"
+                  className="flex items-center gap-1.5 text-xs text-indigo-300 hover:text-indigo-200 underline font-medium"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Sample Excel Template</span>
@@ -178,7 +178,7 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
                     onClick={() => setImportMode('merge')}
                     className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
                       importMode === 'merge'
-                        ? 'bg-amber-500/10 border-amber-500/40 text-amber-200'
+                        ? 'bg-indigo-500/10 border-indigo-400/35 text-amber-200'
                         : 'bg-slate-900 border-slate-800 text-slate-400'
                     }`}
                   >
@@ -246,7 +246,7 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
                           </td>
                           <td className="py-2 px-2 text-center">
                             <span className="inline-flex gap-1 text-[9px] font-bold">
-                              {row.has_breakfast && <span className="text-amber-400">BF</span>}
+                              {row.has_breakfast && <span className="text-indigo-300">BF</span>}
                               {row.has_lunch && <span className="text-emerald-400">LN</span>}
                               {row.has_dinner && <span className="text-sky-400">DN</span>}
                             </span>
@@ -271,11 +271,11 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-slate-800 bg-[#121419]">
+        <div className="flex items-center justify-between px-6 py-4 border-t border-slate-800 bg-[#0a0c12]">
           <button
             type="button"
             onClick={() => downloadCustomerTemplate('xlsx')}
-            className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-amber-400 transition-colors"
+            className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-indigo-300 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download Blank Template</span>
@@ -296,7 +296,7 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
               onClick={handleConfirmImport}
               className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold shadow-lg transition-colors ${
                 parsedRows.length > 0
-                  ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20'
+                  ? 'bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 shadow-indigo-500/20'
                   : 'bg-slate-800 text-slate-500 cursor-not-allowed'
               }`}
             >

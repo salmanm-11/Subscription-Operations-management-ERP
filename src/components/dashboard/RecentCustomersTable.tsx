@@ -48,22 +48,24 @@ export const RecentCustomersTable: React.FC<RecentCustomersTableProps> = ({
   }, [filterTab, sortedNewest]);
 
   return (
-    <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-6 shadow-xl shadow-black/40 flex flex-col h-full font-sans">
+    <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-6 shadow-[0_18px_40px_rgba(0,0,0,0.55),inset_0_1px_0_0_rgba(255,255,255,0.05)] flex flex-col h-full font-sans">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <UserPlus className="w-4 h-4 text-amber-400" />
-            <h3 className="text-base font-bold text-white tracking-tight">Recent New Customers</h3>
+            <UserPlus className="w-4 h-4 text-indigo-300" />
+            <h3 className="text-lg font-medium text-white tracking-tight">
+              Recent <span className="text-[#7c8499]">Customers</span>
+            </h3>
           </div>
           {/* Filter Tabs */}
-          <div className="flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-700/60">
+          <div className="flex items-center gap-1 bg-white/[0.03] p-1 rounded-xl border border-white/[0.07]">
             <button
               type="button"
               onClick={() => setFilterTab('all')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 filterTab === 'all'
-                  ? 'bg-amber-500 text-slate-950 shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/25 shadow-sm'
+                  : 'text-[#8c94a7] hover:text-white'
               }`}
             >
               All Recent
@@ -71,10 +73,10 @@ export const RecentCustomersTable: React.FC<RecentCustomersTableProps> = ({
             <button
               type="button"
               onClick={() => setFilterTab('active')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 filterTab === 'active'
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 shadow-sm'
+                  : 'text-[#8c94a7] hover:text-white'
               }`}
             >
               Active ({activeCount})
@@ -82,10 +84,10 @@ export const RecentCustomersTable: React.FC<RecentCustomersTableProps> = ({
             <button
               type="button"
               onClick={() => setFilterTab('cancelled')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 filterTab === 'cancelled'
-                  ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-rose-500/20 text-rose-300 border border-rose-500/35 shadow-sm'
+                  : 'text-[#8c94a7] hover:text-white'
               }`}
             >
               Cancelled ({cancelledCount})
@@ -95,7 +97,7 @@ export const RecentCustomersTable: React.FC<RecentCustomersTableProps> = ({
 
         <button
           onClick={onViewAll}
-          className="px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-750 text-amber-400 hover:text-amber-300 text-xs font-semibold border border-slate-700/60 transition-colors self-start sm:self-auto cursor-pointer"
+          className="px-3 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-indigo-300 hover:text-indigo-200 text-xs font-medium border border-white/[0.08] transition-colors self-start sm:self-auto cursor-pointer"
         >
           View All &gt;
         </button>
@@ -104,7 +106,7 @@ export const RecentCustomersTable: React.FC<RecentCustomersTableProps> = ({
       <div className="overflow-x-auto flex-1">
         <table className="w-full text-left">
           <thead>
-            <tr className="text-slate-300 border-b border-slate-700/80 text-xs uppercase tracking-wider font-bold">
+            <tr className="text-[#788095] border-b border-white/[0.07] text-[11px] uppercase tracking-wider font-medium">
               <th className="py-3 px-4">Customer Name</th>
               <th className="py-3 px-4">Building &amp; Apartment</th>
               <th className="py-3 px-4">Status</th>
@@ -112,7 +114,7 @@ export const RecentCustomersTable: React.FC<RecentCustomersTableProps> = ({
               <th className="py-3 px-4">Start Date</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/80 text-sm">
+          <tbody className="divide-y divide-white/[0.05] text-sm">
             {displayedCustomers.length === 0 ? (
               <tr>
                 <td colSpan={5} className="py-10 text-center text-slate-400">
@@ -126,14 +128,14 @@ export const RecentCustomersTable: React.FC<RecentCustomersTableProps> = ({
                 <tr
                   key={c.id}
                   onClick={() => onSelectCustomer && onSelectCustomer(c)}
-                  className="hover:bg-slate-800/50 transition-colors cursor-pointer group"
+                  className="hover:bg-white/[0.03] transition-colors cursor-pointer group"
                   title="Click to view full customer details"
                 >
-                  <td className="py-3.5 px-4 font-extrabold text-white text-base tracking-tight group-hover:text-amber-300 transition-colors">
+                  <td className="py-3.5 px-4 font-semibold text-white text-sm tracking-tight group-hover:text-indigo-300 transition-colors">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span>{c.full_name}</span>
                       {idx < 2 && (
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-black uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-400/30 text-[9px] font-bold uppercase tracking-wider">
                           <Sparkles className="w-2.5 h-2.5" />
                           <span>NEW</span>
                         </span>
@@ -162,7 +164,7 @@ export const RecentCustomersTable: React.FC<RecentCustomersTableProps> = ({
                           : c.status === 'trial'
                           ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
                           : c.status === 'paused'
-                          ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                          ? 'bg-indigo-500/15 text-indigo-200 border-indigo-400/30'
                           : (c.status === 'left' || c.status === 'cancelled')
                           ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
                           : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -173,7 +175,7 @@ export const RecentCustomersTable: React.FC<RecentCustomersTableProps> = ({
                   </td>
                   <td className="py-3.5 px-4 text-slate-200 text-xs sm:text-sm">
                     <div className="flex items-center gap-1.5">
-                      <Utensils className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <Utensils className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
                       <span className="truncate max-w-[200px]">
                         {c.dietary_preferences || 'Standard Plan'}
                       </span>

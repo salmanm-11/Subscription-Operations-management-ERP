@@ -410,7 +410,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
           <p className="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">
             Manage customer profiles, subscriptions, and accommodation
             <span className="text-slate-500 mx-1.5">•</span>
-            <span className="text-amber-400 font-bold">{filtered.length}</span> of {customers.length} customers
+            <span className="text-indigo-300 font-bold">{filtered.length}</span> of {customers.length} customers
           </p>
         </div>
 
@@ -419,9 +419,9 @@ export const CustomerList: React.FC<CustomerListProps> = ({
           {!isReadOnly && (
             <button
               onClick={() => setIsImportModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1c1f26] hover:bg-[#252932] text-slate-200 text-xs font-bold border border-[#2c313d] transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 text-xs font-bold border border-white/[0.09] transition-colors shadow-sm"
             >
-              <Upload className="w-3.5 h-3.5 text-[#ff8d24]" />
+              <Upload className="w-3.5 h-3.5 text-indigo-300" />
               <span>Import</span>
             </button>
           )}
@@ -430,16 +430,16 @@ export const CustomerList: React.FC<CustomerListProps> = ({
           <div className="relative">
             <button
               onClick={() => setIsExportMenuOpen(!isExportMenuOpen)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1c1f26] hover:bg-[#252932] text-slate-200 text-xs font-bold border border-[#2c313d] transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 text-xs font-bold border border-white/[0.09] transition-colors"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-[#ff8d24]" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-indigo-300" />
               <span>Export</span>
               <ChevronDown className="w-3 h-3 text-slate-400 ml-0.5" />
             </button>
 
             {isExportMenuOpen && (
               <div
-                className="absolute right-0 mt-2 w-56 rounded-xl bg-[#16181d] border border-slate-700 shadow-xl z-30 py-1.5 animate-fadeIn"
+                className="absolute right-0 mt-2 w-56 rounded-xl bg-[#0e1017] border border-slate-700 shadow-xl z-30 py-1.5 animate-fadeIn"
                 onClick={() => setIsExportMenuOpen(false)}
               >
                 <button
@@ -478,7 +478,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                     <div className="h-px bg-slate-800 my-1" />
                     <button
                       onClick={() => downloadCustomerTemplate('xlsx')}
-                      className="w-full text-left px-4 py-2 text-xs text-amber-400 hover:bg-slate-800 font-semibold flex items-center gap-2"
+                      className="w-full text-left px-4 py-2 text-xs text-indigo-300 hover:bg-slate-800 font-semibold flex items-center gap-2"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Download Blank Template</span>
@@ -505,7 +505,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
           {!isReadOnly && (
             <button
               onClick={() => setIsShareLinkModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1c1f26] hover:bg-[#252932] text-emerald-400 border border-emerald-500/30 text-xs font-bold transition-all shadow-sm cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-emerald-400 border border-emerald-500/30 text-xs font-bold transition-all shadow-sm cursor-pointer"
               title="Customer Registration Link (Send to customers on WhatsApp)"
             >
               <Share2 className="w-3.5 h-3.5" />
@@ -518,7 +518,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
             <button
               onClick={handleSyncCustomerFees}
               disabled={isSyncingFees}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1c1f26] hover:bg-[#252932] text-[#ff8d24] border border-orange-500/30 text-xs font-bold transition-all shadow-sm cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-indigo-300 border border-indigo-400/30 text-xs font-bold transition-all shadow-sm cursor-pointer disabled:opacity-50"
               title="Automatically update all customer monthly rates to match active meal plans"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncingFees ? 'animate-spin' : ''}`} />
@@ -529,7 +529,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
           {!isReadOnly && (
             <button
               onClick={onAddCustomer}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#ff8d24] to-[#f95900] hover:from-[#ff9c3a] hover:to-[#ff6810] text-slate-950 text-xs font-black shadow-md shadow-orange-500/20 transition-all active:scale-[0.98]"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-black shadow-md shadow-indigo-500/20 transition-all active:scale-[0.98]"
             >
               <Plus className="w-3.5 h-3.5 text-slate-950 stroke-[2.5]" />
               <span>Add Customer</span>
@@ -546,19 +546,19 @@ export const CustomerList: React.FC<CustomerListProps> = ({
       )}
 
       {/* Filter toolbar */}
-      <div className="bg-[#16181d] border border-[#242730] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-md shadow-black/10">
+      <div className="bg-[#0e1017] border border-white/[0.08] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-md shadow-black/10">
         <div
           onClick={() => searchInputRef.current?.focus()}
           className="relative flex-1 min-w-[200px] cursor-text group"
         >
-          <Search className="w-4 h-4 text-slate-400 group-focus-within:text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors" />
+          <Search className="w-4 h-4 text-slate-400 group-focus-within:text-indigo-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors" />
           <input
             ref={searchInputRef}
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search name, code, phone, room, building, notes... (Press '/' to focus)"
-            className="w-full pl-9 pr-9 py-2 bg-[#111317] border border-[#242730] rounded-xl text-xs text-white placeholder-[#687284] focus:outline-none focus:border-[#ff8d24] transition-colors cursor-text pointer-events-auto"
+            className="w-full pl-9 pr-9 py-2 bg-[#0a0c12] border border-white/[0.08] rounded-xl text-xs text-white placeholder-[#687284] focus:outline-none focus:border-indigo-400/60 transition-colors cursor-text pointer-events-auto"
           />
           {searchTerm && (
             <button
@@ -580,7 +580,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[#111317] border border-[#242730] rounded-xl px-2.5 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#ff8d24] font-semibold"
+            className="bg-[#0a0c12] border border-white/[0.08] rounded-xl px-2.5 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-400/60 font-semibold"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active (Running)</option>
@@ -598,10 +598,10 @@ export const CustomerList: React.FC<CustomerListProps> = ({
               setAreaFilter(e.target.value);
               setBuildingFilter('all');
             }}
-            className={`bg-[#111317] border rounded-xl px-2.5 py-2 text-xs font-semibold focus:outline-none transition-colors ${
+            className={`bg-[#0a0c12] border rounded-xl px-2.5 py-2 text-xs font-semibold focus:outline-none transition-colors ${
               areaFilter !== 'all'
-                ? 'border-[#ff8d24] text-orange-400 bg-orange-500/10'
-                : 'border-[#242730] text-slate-200 focus:border-[#ff8d24]'
+                ? 'border-indigo-400/60 text-indigo-300 bg-indigo-500/10'
+                : 'border-white/[0.08] text-slate-200 focus:border-indigo-400/60'
             }`}
             title="Filter by Which Area / Delivery Cluster"
           >
@@ -623,15 +623,15 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                   setBuildingSearchQuery('');
                 }
               }}
-              className={`flex items-center justify-between gap-1.5 bg-[#111317] border rounded-xl px-2.5 py-2 text-xs transition-all cursor-pointer min-w-[170px] max-w-[240px] ${
+              className={`flex items-center justify-between gap-1.5 bg-[#0a0c12] border rounded-xl px-2.5 py-2 text-xs transition-all cursor-pointer min-w-[170px] max-w-[240px] ${
                 buildingFilter !== 'all'
-                  ? 'border-[#ff8d24] text-orange-400 bg-orange-500/10 font-semibold shadow-sm'
-                  : 'border-[#242730] text-slate-200 hover:border-[#383e4e]'
+                  ? 'border-indigo-400/60 text-indigo-300 bg-indigo-500/10 font-semibold shadow-sm'
+                  : 'border-white/[0.08] text-slate-200 hover:border-[#383e4e]'
               }`}
               title="Filter by Building (Click to open search box)"
             >
               <div className="flex items-center gap-1.5 truncate">
-                <Building2 className={`w-3.5 h-3.5 shrink-0 ${buildingFilter !== 'all' ? 'text-amber-400' : 'text-slate-400'}`} />
+                <Building2 className={`w-3.5 h-3.5 shrink-0 ${buildingFilter !== 'all' ? 'text-indigo-300' : 'text-slate-400'}`} />
                 <span className="truncate">
                   {selectedBuildingObj
                     ? selectedBuildingObj.name
@@ -648,7 +648,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                     setBuildingFilter('all');
                     setBuildingSearchQuery('');
                   }}
-                  className="p-0.5 hover:bg-amber-500/20 rounded text-amber-400 hover:text-white transition-colors"
+                  className="p-0.5 hover:bg-amber-500/20 rounded text-indigo-300 hover:text-white transition-colors"
                   title="Clear building filter"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -670,7 +670,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                       value={buildingSearchQuery}
                       onChange={(e) => setBuildingSearchQuery(e.target.value)}
                       placeholder={`Search ${filteredBuildings.length} buildings...`}
-                      className="w-full pl-8 pr-7 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#ff8d24] font-medium"
+                      className="w-full pl-8 pr-7 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400/60 font-medium"
                       onKeyDown={(e) => {
                         if (e.key === 'Escape') {
                           setIsBuildingDropdownOpen(false);
@@ -700,7 +700,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                       Showing {searchFilteredBuildings.length} of {filteredBuildings.length}
                     </span>
                     {areaFilter !== 'all' && (
-                      <span className="text-amber-400 font-semibold truncate max-w-[130px]">
+                      <span className="text-indigo-300 font-semibold truncate max-w-[130px]">
                         {areaFilter}
                       </span>
                     )}
@@ -719,7 +719,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                     }}
                     className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors cursor-pointer ${
                       buildingFilter === 'all'
-                        ? 'bg-amber-500/15 text-amber-300 font-bold'
+                        ? 'bg-indigo-500/15 text-indigo-200 font-bold'
                         : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
                     }`}
                   >
@@ -731,7 +731,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                           : `All in ${areaFilter} (${filteredBuildings.length})`}
                       </span>
                     </span>
-                    {buildingFilter === 'all' && <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
+                    {buildingFilter === 'all' && <Check className="w-3.5 h-3.5 text-indigo-300 shrink-0" />}
                   </button>
 
                   {/* Filtered Buildings List */}
@@ -752,7 +752,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                         }}
                         className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-amber-500/20 text-amber-300 font-bold'
+                            ? 'bg-amber-500/20 text-indigo-200 font-bold'
                             : 'text-slate-200 hover:bg-slate-800/80 hover:text-white'
                         }`}
                       >
@@ -768,7 +768,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                               {residentCount}
                             </span>
                           )}
-                          {isSelected && <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
+                          {isSelected && <Check className="w-3.5 h-3.5 text-indigo-300 shrink-0" />}
                         </div>
                       </button>
                     );
@@ -791,7 +791,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
           <select
             value={handlerFilter}
             onChange={(e) => setHandlerFilter(e.target.value)}
-            className="bg-[#111317] border border-[#242730] rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-300 focus:outline-none focus:border-[#ff8d24]"
+            className="bg-[#0a0c12] border border-white/[0.08] rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-300 focus:outline-none focus:border-indigo-400/60"
             title="Filter by customer account type"
           >
             <option value="all">All Customer Types</option>
@@ -810,7 +810,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                 setBuildingSearchQuery('');
                 setHandlerFilter('all');
               }}
-              className="text-xs text-amber-400 hover:text-amber-300 font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-colors"
+              className="text-xs text-indigo-300 hover:text-indigo-200 font-bold px-2.5 py-1.5 rounded-lg bg-indigo-500/10 hover:bg-amber-500/20 border border-indigo-400/30 transition-colors"
               title="Reset all filters"
             >
               Reset
@@ -820,11 +820,11 @@ export const CustomerList: React.FC<CustomerListProps> = ({
       </div>
 
       {/* Customers Table */}
-      <div className="bg-[#16181d] border border-[#242730] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+      <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
         <div className="overflow-x-auto w-full custom-scrollbar">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-[#121419] text-slate-300 border-b border-slate-700/80 text-[11px] uppercase tracking-wider font-bold">
+              <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-700/80 text-[11px] uppercase tracking-wider font-bold">
                 <th className="py-2.5 px-2 text-center whitespace-nowrap w-24">Status</th>
                 <th className="py-2.5 px-2 whitespace-nowrap w-20">Code</th>
                 <th className="py-2.5 px-2.5 whitespace-nowrap min-w-[130px]">Customer</th>
@@ -861,11 +861,11 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                             c.status === 'active'
                               ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
                               : c.status === 'cancelling_soon'
-                              ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 font-black'
+                              ? 'bg-amber-500/20 text-indigo-200 border-indigo-400/35 font-black'
                               : c.status === 'trial'
                               ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
                               : c.status === 'paused'
-                              ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                              ? 'bg-indigo-500/15 text-indigo-200 border-indigo-400/30'
                               : (c.status === 'left' || c.status === 'cancelled')
                               ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
                               : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -894,15 +894,15 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                       </td>
 
                       {/* 2. Customer Code */}
-                      <td className="py-2.5 px-2 font-mono text-amber-400 font-bold whitespace-nowrap">
-                        <span className="flex items-center gap-1 text-amber-300 group-hover:underline">
+                      <td className="py-2.5 px-2 font-mono text-indigo-300 font-bold whitespace-nowrap">
+                        <span className="flex items-center gap-1 text-indigo-200 group-hover:underline">
                           {c.customer_code}
                         </span>
                       </td>
 
                       {/* 3. Customer Name & Info */}
                       <td className="py-2.5 px-2.5 min-w-[130px]">
-                        <div className="font-bold text-white text-xs sm:text-sm tracking-tight group-hover:text-amber-300 transition-colors flex items-center gap-1.5 flex-wrap">
+                        <div className="font-bold text-white text-xs sm:text-sm tracking-tight group-hover:text-indigo-200 transition-colors flex items-center gap-1.5 flex-wrap">
                           <span>{c.full_name}</span>
                           {c.managed_by === 'online_self_service' && (
                             <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" title="Registered via online link">
@@ -918,7 +918,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                         )}
                         {c.phone && (
                           <div className="flex items-center gap-1 text-[11px] text-slate-400 font-medium mt-0.5">
-                            <Phone className="w-3 h-3 text-amber-400/80 shrink-0" />
+                            <Phone className="w-3 h-3 text-indigo-300/80 shrink-0" />
                             <span>{c.phone}</span>
                           </div>
                         )}
@@ -963,7 +963,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                       {/* 5. Meals */}
                       <td className="py-2.5 px-1 whitespace-nowrap text-center">
                         <div className="inline-flex items-center gap-1">
-                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${c.has_breakfast ? 'bg-amber-500/25 text-amber-300 border border-amber-500/40' : 'bg-slate-800/60 text-slate-600'}`}>BF</span>
+                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${c.has_breakfast ? 'bg-amber-500/25 text-indigo-200 border border-indigo-400/35' : 'bg-slate-800/60 text-slate-600'}`}>BF</span>
                           <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${c.has_lunch ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800/60 text-slate-600'}`}>LN</span>
                           <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${c.has_dinner ? 'bg-blue-500/25 text-blue-300 border border-blue-500/40' : 'bg-slate-800/60 text-slate-600'}`}>DN</span>
                         </div>
@@ -981,7 +981,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                           )}
                           {c.delivery_time && (
                             <div className="text-[11px] text-slate-300 font-semibold flex items-center gap-1 mt-0.5">
-                              <Clock className="w-3 h-3 text-amber-400 shrink-0" />
+                              <Clock className="w-3 h-3 text-indigo-300 shrink-0" />
                               <span>Time: {c.delivery_time}</span>
                             </div>
                           )}
@@ -1071,7 +1071,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
       {/* Confirmation Modal for Delete All Customers */}
       {isDeleteAllModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#16181d] border border-rose-500/40 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-[#0e1017] border border-rose-500/40 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
                 <AlertTriangle className="w-6 h-6 stroke-[2.2]" />
@@ -1125,7 +1125,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
       {/* Customer Registration Link Modal */}
       {isShareLinkModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#16181d] border border-emerald-500/30 rounded-3xl w-full max-w-md p-6 shadow-2xl text-white space-y-5">
+          <div className="bg-[#0e1017] border border-emerald-500/30 rounded-3xl w-full max-w-md p-6 shadow-2xl text-white space-y-5">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
@@ -1152,9 +1152,9 @@ export const CustomerList: React.FC<CustomerListProps> = ({
               {/* Editable Registration Portal Link */}
               {isEditingUrl ? (
                 <div className="space-y-2 p-3 bg-slate-900 border border-amber-500/50 rounded-2xl animate-fadeIn">
-                  <div className="flex items-center justify-between text-xs font-bold text-amber-300">
+                  <div className="flex items-center justify-between text-xs font-bold text-indigo-200">
                     <span className="flex items-center gap-1.5">
-                      <Globe className="w-3.5 h-3.5 text-amber-400" />
+                      <Globe className="w-3.5 h-3.5 text-indigo-300" />
                       Public Registration Web URL
                     </span>
                     <button
@@ -1172,7 +1172,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                     value={urlInputValue}
                     onChange={(e) => setUrlInputValue(e.target.value)}
                     placeholder="https://customer-self-registration.vercel.app"
-                    className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-[#ff8d24]"
+                    className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-indigo-400/60"
                     autoFocus
                   />
                   <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
@@ -1202,7 +1202,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                     <button
                       type="button"
                       onClick={handleSaveCustomUrl}
-                      className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 shadow cursor-pointer"
                     >
                       Save URL
                     </button>
@@ -1211,7 +1211,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
               ) : (
                 <div className="space-y-1.5">
                   <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs text-amber-300 truncate select-all" title={getRegistrationLink()}>
+                    <span className="font-mono text-xs text-indigo-200 truncate select-all" title={getRegistrationLink()}>
                       {getRegistrationLink()}
                     </span>
                     <button
@@ -1240,7 +1240,7 @@ export const CustomerList: React.FC<CustomerListProps> = ({
                     <button
                       type="button"
                       onClick={handleStartEditingUrl}
-                      className="text-amber-400 hover:text-amber-300 font-bold inline-flex items-center gap-1 cursor-pointer hover:underline"
+                      className="text-indigo-300 hover:text-indigo-200 font-bold inline-flex items-center gap-1 cursor-pointer hover:underline"
                     >
                       <Edit2 className="w-3 h-3" />
                       <span>Change Link</span>

@@ -57,7 +57,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={onOpenNewDailyEntry}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-black transition-all shadow-lg shadow-indigo-500/20"
           >
             <Plus className="w-4 h-4" />
             <span>Daily Account Entry</span>
@@ -76,7 +76,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors"
             title="Import Mom's Account spreadsheet"
           >
-            <FileSpreadsheet className="w-4 h-4 text-amber-400" />
+            <FileSpreadsheet className="w-4 h-4 text-indigo-300" />
             <span>Import Moms Account</span>
           </button>
         </div>
@@ -85,7 +85,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
       {/* 4 Top KPI Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Vendors */}
-        <div className="bg-[#16181d] border border-slate-800/80 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl p-5 shadow-lg relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Vendors</span>
             <div className="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
@@ -100,7 +100,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
         </div>
 
         {/* Card 2: Active Vendors */}
-        <div className="bg-[#16181d] border border-slate-800/80 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl p-5 shadow-lg relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Active Suppliers</span>
             <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
@@ -115,15 +115,15 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
         </div>
 
         {/* Card 3: Total Vendor Charges This Month */}
-        <div className="bg-[#16181d] border border-slate-800/80 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl p-5 shadow-lg relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Charges (Month)</span>
-            <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+            <div className="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-400/20 flex items-center justify-center text-indigo-300">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
-            <span className="text-xl sm:text-2xl font-black text-amber-400">
+            <span className="text-xl sm:text-2xl font-black text-indigo-300">
               {formatVendorAED(metrics.totalChargesThisMonth)}
             </span>
           </div>
@@ -131,7 +131,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
         </div>
 
         {/* Card 4: Outstanding Payables */}
-        <div className="bg-[#16181d] border border-slate-800/80 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl p-5 shadow-lg relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Outstanding Payables</span>
             <div className="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
@@ -150,11 +150,11 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
       {/* Grid: Monthly Expense Chart & Vendors With Balances */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Monthly Expense Chart */}
-        <div className="lg:col-span-2 bg-[#16181d] border border-slate-800/80 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+        <div className="lg:col-span-2 bg-[#0e1017] border border-slate-800/80 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Receipt className="w-4 h-4 text-amber-400" />
+                <Receipt className="w-4 h-4 text-indigo-300" />
                 <span>Monthly Vendor Expenses &amp; Payments</span>
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">Historical breakdown of total charges vs amounts paid (AED)</p>
@@ -181,7 +181,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
                 <div key={idx} className="flex-1 flex flex-col items-center h-full justify-end group relative">
                   {/* Tooltip */}
                   <div className="absolute -top-12 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 border border-slate-700 text-white text-[10px] rounded-lg px-2.5 py-1 pointer-events-none shadow-xl z-20 whitespace-nowrap">
-                    <div className="font-bold text-amber-400">{m.label}</div>
+                    <div className="font-bold text-indigo-300">{m.label}</div>
                     <div>Charges: {formatVendorAED(m.charges)}</div>
                     <div>Paid: {formatVendorAED(m.payments)}</div>
                   </div>
@@ -209,16 +209,16 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
 
           <div className="flex items-center justify-between text-xs text-slate-400 pt-3">
             <span>Formula: Closing Balance = Opening Balance + Total Charges - Total Payments</span>
-            <span className="font-mono text-[11px] text-amber-400/90 font-bold">AED Dubai Standard</span>
+            <span className="font-mono text-[11px] text-indigo-300/90 font-bold">AED Dubai Standard</span>
           </div>
         </div>
 
         {/* Vendors with Outstanding Balances */}
-        <div className="bg-[#16181d] border border-slate-800/80 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+        <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-400" />
+                <AlertTriangle className="w-4 h-4 text-indigo-300" />
                 <span>Vendor Balances</span>
               </h3>
               <span className="text-xs text-slate-400">{metrics.vendorsWithBalances.length} Registered</span>
@@ -239,7 +239,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
                       <div className="font-bold text-xs sm:text-sm text-white truncate flex items-center gap-1.5">
                         <span>{item.vendor.name}</span>
                         {item.vendor.id === 'vend-moms-food' && (
-                          <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                          <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-amber-500/20 text-indigo-200 border border-indigo-400/30">
                             CATERING
                           </span>
                         )}
@@ -275,7 +275,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
             onClick={onOpenAddVendor}
             className="w-full mt-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 transition-colors flex items-center justify-center gap-1.5"
           >
-            <Plus className="w-3.5 h-3.5 text-amber-400" />
+            <Plus className="w-3.5 h-3.5 text-indigo-300" />
             <span>Add New Vendor</span>
           </button>
         </div>
@@ -284,7 +284,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
       {/* Bottom Section: Recent Transactions & Upcoming Payments */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Transactions Table */}
-        <div className="lg:col-span-2 bg-[#16181d] border border-slate-800/80 rounded-2xl p-5 shadow-xl">
+        <div className="lg:col-span-2 bg-[#0e1017] border border-slate-800/80 rounded-2xl p-5 shadow-xl">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -295,7 +295,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
             </div>
             <button
               onClick={onViewAllTransactions}
-              className="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1"
+              className="text-xs font-semibold text-indigo-300 hover:text-indigo-200 flex items-center gap-1"
             >
               <span>View All</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -341,7 +341,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
                           <span className="text-slate-500">-</span>
                         )}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-amber-400">
+                      <td className="py-2.5 px-3 text-right font-mono font-bold text-indigo-300">
                         {formatVendorAED(tx.total_charges)}
                       </td>
                       <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-400">
@@ -361,7 +361,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
         </div>
 
         {/* Upcoming Vendor Payments */}
-        <div className="bg-[#16181d] border border-slate-800/80 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+        <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -402,7 +402,7 @@ export const VendorDashboard: React.FC<VendorDashboardProps> = ({
             </div>
           </div>
 
-          <div className="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200/90 text-xs">
+          <div className="mt-4 p-3 rounded-xl bg-indigo-500/10 border border-indigo-400/20 text-amber-200/90 text-xs">
             <span className="font-bold block mb-0.5">Notice:</span>
             Payments recorded update running balances immediately and preserve the accounting formula without double-counting.
           </div>

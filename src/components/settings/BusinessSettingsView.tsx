@@ -222,7 +222,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
           <button
             onClick={() => setActiveTab('profile')}
             className={`px-3.5 py-1.5 rounded-lg font-bold transition-colors cursor-pointer ${
-              activeTab === 'profile' ? 'bg-amber-500 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
+              activeTab === 'profile' ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 font-black' : 'text-slate-400 hover:text-white'
             }`}
           >
             Business Profile
@@ -230,7 +230,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
           <button
             onClick={() => setActiveTab('backups')}
             className={`px-3.5 py-1.5 rounded-lg font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
-              activeTab === 'backups' ? 'bg-amber-500 text-slate-950 font-black shadow-md shadow-amber-500/20' : 'text-slate-400 hover:text-white'
+              activeTab === 'backups' ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 font-black shadow-md shadow-indigo-500/20' : 'text-slate-400 hover:text-white'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -239,7 +239,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
           <button
             onClick={() => setActiveTab('logs')}
             className={`px-3.5 py-1.5 rounded-lg font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
-              activeTab === 'logs' ? 'bg-amber-500 text-slate-950 font-black shadow-md shadow-amber-500/20' : 'text-slate-400 hover:text-white'
+              activeTab === 'logs' ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 font-black shadow-md shadow-indigo-500/20' : 'text-slate-400 hover:text-white'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -249,7 +249,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
       </div>
 
       {activeTab === 'profile' && (
-        <div className="bg-[#16181d] border border-[#242730] rounded-2xl p-6 shadow-lg max-w-2xl">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-6 shadow-lg max-w-2xl">
           <form onSubmit={handleSaveProfile} className="space-y-4 text-xs">
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -258,7 +258,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                   type="text"
                   disabled
                   value="AED (United Arab Emirates Dirham)"
-                  className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-amber-400 font-bold"
+                  className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-indigo-300 font-bold"
                 />
               </div>
               <div>
@@ -279,7 +279,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
               <div>
@@ -288,7 +288,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
             </div>
@@ -299,7 +299,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
               />
             </div>
 
@@ -331,7 +331,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                   type="text"
                   value={invoicePrefix}
                   onChange={(e) => setInvoicePrefix(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
               <div>
@@ -340,7 +340,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                   type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
             </div>
@@ -348,7 +348,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
             {/* Approaching Due Reminder Settings */}
             <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-3 mt-4">
               <div className="flex items-center gap-2">
-                <Bell className="w-4 h-4 text-amber-400" />
+                <Bell className="w-4 h-4 text-indigo-300" />
                 <span className="text-sm font-bold text-white">Approaching Due Date Reminders</span>
               </div>
               <p className="text-xs text-slate-300">
@@ -366,7 +366,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                       onClick={() => setDueReminderDays(d)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                         dueReminderDays === d
-                          ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/20'
+                          ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 border-amber-400 shadow-md shadow-indigo-500/20'
                           : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-600'
                       }`}
                     >
@@ -381,7 +381,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                       max="60"
                       value={dueReminderDays}
                       onChange={(e) => setDueReminderDays(Math.max(1, parseInt(e.target.value) || 1))}
-                      className="w-16 px-2 py-1 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono text-xs font-bold text-center focus:outline-none focus:border-[#ff8d24]"
+                      className="w-16 px-2 py-1 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono text-xs font-bold text-center focus:outline-none focus:border-indigo-400/60"
                     />
                     <span className="text-xs text-slate-400">days</span>
                   </div>
@@ -392,7 +392,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
             <div className="pt-3">
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-md shadow-amber-500/20 transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold shadow-md shadow-indigo-500/20 transition-colors cursor-pointer"
               >
                 Save Business Settings
               </button>
@@ -427,7 +427,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
       {/* Local Daily Backups Tab (PC / Desktop Focused) */}
       {activeTab === 'backups' && (
         <div className="space-y-6 max-w-3xl">
-          <div className="bg-[#16181d] border border-sky-500/30 rounded-2xl p-6 shadow-xl space-y-5">
+          <div className="bg-[#0e1017] border border-sky-500/30 rounded-2xl p-6 shadow-xl space-y-5">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
@@ -463,7 +463,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-1">
                   <span className="text-slate-400 font-semibold block">Last Daily Backup:</span>
-                  <span className="text-amber-400 font-bold font-mono text-sm block">
+                  <span className="text-indigo-300 font-bold font-mono text-sm block">
                     {lastBackupTime || 'Saved on launch today'}
                   </span>
                   <span className="text-[11px] text-slate-500">
@@ -495,7 +495,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
 
                 <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-1">
                   <span className="text-slate-400 font-semibold block">Automatic PC Hard Drive Backups:</span>
-                  <span className="text-amber-400 font-bold text-xs block">
+                  <span className="text-indigo-300 font-bold text-xs block">
                     Available in Windows Desktop (.exe)
                   </span>
                   <span className="text-[11px] text-slate-500">
@@ -527,7 +527,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                     type="button"
                     onClick={handleManualBackup}
                     disabled={isBackingUp}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold text-xs shadow-md shadow-indigo-500/20 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isBackingUp ? 'animate-spin' : ''}`} />
                     <span>{isBackingUp ? 'Saving Backup...' : 'Backup Now'}</span>
@@ -556,7 +556,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                   <button
                     type="button"
                     onClick={handleDownloadWebBackupJson}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer active:scale-95"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold text-xs shadow-md shadow-indigo-500/20 transition-all cursor-pointer active:scale-95"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download Snapshot (.json)</span>
@@ -581,10 +581,10 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
 
           {/* Backup Files List on Local Hard Drive */}
           {isDesktop && backupFiles.length > 0 && (
-            <div className="bg-[#16181d] border border-slate-800 rounded-2xl p-5 shadow-lg space-y-3">
+            <div className="bg-[#0e1017] border border-slate-800 rounded-2xl p-5 shadow-lg space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-bold text-white flex items-center gap-2">
-                  <FolderOpen className="w-4 h-4 text-amber-400" />
+                  <FolderOpen className="w-4 h-4 text-indigo-300" />
                   <span>Existing Backup Files on This PC ({backupFiles.length} files)</span>
                 </h4>
                 <button
@@ -604,7 +604,7 @@ export const BusinessSettingsView: React.FC<BusinessSettingsViewProps> = ({
                       {f.name.endsWith('.xlsx') ? (
                         <FileSpreadsheet className="w-4 h-4 text-emerald-400 shrink-0" />
                       ) : (
-                        <FileCode className="w-4 h-4 text-amber-400 shrink-0" />
+                        <FileCode className="w-4 h-4 text-indigo-300 shrink-0" />
                       )}
                       <span className="font-mono text-slate-200 font-medium truncate" title={f.name}>
                         {f.name}

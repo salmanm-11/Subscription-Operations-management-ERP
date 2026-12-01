@@ -215,7 +215,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
       {/* Aesthetic Ambient Glowing Orbs */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-amber-500/15 via-emerald-500/10 to-transparent blur-[120px] pointer-events-none" />
       <div className="absolute top-1/3 -right-40 w-[400px] h-[400px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 -left-40 w-[450px] h-[450px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 -left-40 w-[450px] h-[450px] bg-indigo-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Top Header & Brand Bar */}
       <header className="relative z-10 px-4 py-6 border-b border-slate-800/80 bg-[#0d131f]/80 backdrop-blur-xl">
@@ -224,18 +224,18 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
             <img 
               src={appIcon} 
               alt="Karama Mess" 
-              className="w-11 h-11 rounded-2xl shadow-lg shadow-amber-500/10 object-cover border border-amber-500/30"
+              className="w-11 h-11 rounded-2xl shadow-lg shadow-amber-500/10 object-cover border border-indigo-400/30"
             />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-white font-black text-lg tracking-wider">
                   KARAMA MESS
                 </h1>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/20 text-indigo-200 border border-indigo-400/30">
                   Dubai • UAE
                 </span>
               </div>
-              <p className="text-[11px] text-amber-400 font-bold tracking-widest uppercase mt-0.5">
+              <p className="text-[11px] text-indigo-300 font-bold tracking-widest uppercase mt-0.5">
                 Good Food. Happy People.
               </p>
             </div>
@@ -265,9 +265,9 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
             </div>
 
             {/* Generated Customer Code Badge */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-slate-900 to-amber-500/10 border border-amber-500/30 max-w-sm mx-auto">
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-slate-900 to-amber-500/10 border border-indigo-400/30 max-w-sm mx-auto">
               <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">Your Customer Account Code</span>
-              <span className="text-2xl sm:text-3xl font-mono font-black text-amber-400 tracking-wider">
+              <span className="text-2xl sm:text-3xl font-mono font-black text-indigo-300 tracking-wider">
                 #{submittedCustomer.customer_code}
               </span>
             </div>
@@ -304,7 +304,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
               </div>
               <div className="flex justify-between items-center py-1 border-b border-slate-800">
                 <span className="text-slate-400 font-semibold">Monthly Rate:</span>
-                <span className="font-mono font-black text-amber-400 text-sm">{formatAED(submittedCustomer.monthly_rate)} / month</span>
+                <span className="font-mono font-black text-indigo-300 text-sm">{formatAED(submittedCustomer.monthly_rate)} / month</span>
               </div>
               <div className="flex justify-between items-center py-1">
                 <span className="text-slate-400 font-semibold">First Meal Starting:</span>
@@ -343,7 +343,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
           /* REGISTRATION FORM */
           <div className="bg-[#111726]/90 border border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/60 backdrop-blur-xl animate-fadeIn space-y-6">
             <div className="border-b border-slate-800/80 pb-5">
-              <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider mb-1">
+              <div className="flex items-center gap-2 text-indigo-300 font-bold text-xs uppercase tracking-wider mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Self-Service Onboarding</span>
               </div>
@@ -366,7 +366,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
               {/* SECTION 1: Personal Details */}
               <div className="space-y-3.5">
                 <div className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-amber-400" />
+                  <User className="w-3.5 h-3.5 text-indigo-300" />
                   <span>1. Personal Information</span>
                 </div>
 
@@ -380,7 +380,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                     placeholder="e.g. Mohammed Salman"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-[#ff8d24] transition-colors"
+                    className="w-full px-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-indigo-400/60 transition-colors"
                   />
                 </div>
 
@@ -390,7 +390,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                       WhatsApp Mobile Number <span className="text-rose-400">*</span>
                     </label>
                     <div className="relative">
-                      <div className="absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5 pointer-events-none text-xs font-bold text-amber-400">
+                      <div className="absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5 pointer-events-none text-xs font-bold text-indigo-300">
                         <span>🇦🇪</span>
                         <span>+971</span>
                       </div>
@@ -400,7 +400,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                         placeholder="50 123 4567"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full pl-20 pr-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-[#ff8d24] font-mono transition-colors"
+                        className="w-full pl-20 pr-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-indigo-400/60 font-mono transition-colors"
                       />
                     </div>
                   </div>
@@ -419,7 +419,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                         placeholder="50 987 6543 (Roommate / Friend)"
                         value={emergencyContact}
                         onChange={(e) => setEmergencyContact(e.target.value)}
-                        className="w-full pl-20 pr-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-[#ff8d24] font-mono transition-colors"
+                        className="w-full pl-20 pr-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-indigo-400/60 font-mono transition-colors"
                       />
                     </div>
                   </div>
@@ -444,14 +444,14 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                     <select
                       value={selectedArea}
                       onChange={(e) => setSelectedArea(e.target.value)}
-                      className="w-full px-3 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-[#ff8d24] transition-colors"
+                      className="w-full px-3 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60 transition-colors"
                     >
                       {DELIVERY_AREAS.map((area) => (
                         <option key={area} value={area}>
                           {area}
                         </option>
                       ))}
-                      <option value="other" className="text-amber-400 font-bold">
+                      <option value="other" className="text-indigo-300 font-bold">
                         ➕ + Add New Area / Other Building...
                       </option>
                     </select>
@@ -468,7 +468,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                         placeholder="e.g. Al Wasl Tower"
                         value={customAreaName}
                         onChange={(e) => setCustomAreaName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-[#ff8d24] transition-colors"
+                        className="w-full px-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60 transition-colors"
                       />
                     </div>
                   )}
@@ -483,7 +483,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                       placeholder="e.g. Apt 204, Room B"
                       value={apartment}
                       onChange={(e) => setApartment(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-[#ff8d24] transition-colors"
+                      className="w-full px-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60 transition-colors"
                     />
                   </div>
                 </div>
@@ -493,10 +493,10 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
               <div className="space-y-3.5 pt-4 border-t border-slate-800">
                 <div className="flex items-center justify-between">
                   <div className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                    <ChefHat className="w-3.5 h-3.5 text-amber-400" />
+                    <ChefHat className="w-3.5 h-3.5 text-indigo-300" />
                     <span>3. Choose Your Meal Plan</span>
                   </div>
-                  <span className="text-[11px] text-amber-400 font-bold">Standard Dubai Mess Rates</span>
+                  <span className="text-[11px] text-indigo-300 font-bold">Standard Dubai Mess Rates</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -505,7 +505,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                     onClick={() => handleSelectPlan('1-time')}
                     className={`p-3.5 rounded-2xl border transition-all cursor-pointer relative flex flex-col justify-between ${
                       selectedPlanType === '1-time'
-                        ? 'bg-amber-500/10 border-amber-500 shadow-md shadow-amber-500/10'
+                        ? 'bg-indigo-500/10 border-amber-500 shadow-md shadow-amber-500/10'
                         : 'bg-[#090d16] border-slate-800 hover:border-slate-700'
                     }`}
                   >
@@ -524,7 +524,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                     onClick={() => handleSelectPlan('2-time')}
                     className={`p-3.5 rounded-2xl border transition-all cursor-pointer relative flex flex-col justify-between ${
                       selectedPlanType === '2-time'
-                        ? 'bg-amber-500/10 border-amber-500 shadow-md shadow-amber-500/10'
+                        ? 'bg-indigo-500/10 border-amber-500 shadow-md shadow-amber-500/10'
                         : 'bg-[#090d16] border-slate-800 hover:border-slate-700'
                     }`}
                   >
@@ -543,18 +543,18 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                     onClick={() => handleSelectPlan('3-time')}
                     className={`p-3.5 rounded-2xl border transition-all cursor-pointer relative flex flex-col justify-between ${
                       selectedPlanType === '3-time'
-                        ? 'bg-gradient-to-b from-amber-500/20 to-amber-950/20 border-amber-400 shadow-lg shadow-amber-500/20'
+                        ? 'bg-gradient-to-b from-amber-500/20 to-amber-950/20 border-amber-400 shadow-lg shadow-indigo-500/20'
                         : 'bg-[#090d16] border-slate-800 hover:border-slate-700'
                     }`}
                   >
-                    <span className="absolute -top-2.5 right-3 px-2 py-0.2 rounded-full text-[9px] font-black uppercase bg-amber-500 text-slate-950">
+                    <span className="absolute -top-2.5 right-3 px-2 py-0.2 rounded-full text-[9px] font-black uppercase bg-[#25283d] text-indigo-200 border border-indigo-400/30">
                       Popular
                     </span>
                     <div>
                       <div className="text-xs font-bold text-white flex items-center gap-1">
                         <span>Full Day (3 Times)</span>
                       </div>
-                      <div className="text-lg font-black text-amber-400 mt-1">AED 380</div>
+                      <div className="text-lg font-black text-indigo-300 mt-1">AED 380</div>
                       <div className="text-[10px] text-amber-200/80">~12.67 AED / day</div>
                     </div>
                     <div className="mt-2 text-[10px] text-slate-300">
@@ -574,13 +574,13 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                       onClick={() => setHasBreakfast(!hasBreakfast)}
                       className={`py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         hasBreakfast
-                          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 shadow-sm'
+                          ? 'bg-amber-500/20 text-indigo-200 border-indigo-400/35 shadow-sm'
                           : 'bg-slate-900 text-slate-500 border-slate-800 hover:text-slate-300'
                       }`}
                     >
                       <Coffee className="w-3.5 h-3.5" />
                       <span>Breakfast</span>
-                      {hasBreakfast && <Check className="w-3 h-3 text-amber-400" />}
+                      {hasBreakfast && <Check className="w-3 h-3 text-indigo-300" />}
                     </button>
 
                     <button
@@ -617,7 +617,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
               {/* SECTION 4: Food Preference, Allergies & Notes */}
               <div className="space-y-4 pt-4 border-t border-slate-800">
                 <div className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                  <UtensilsCrossed className="w-3.5 h-3.5 text-amber-400" />
+                  <UtensilsCrossed className="w-3.5 h-3.5 text-indigo-300" />
                   <span>4. Food Preference &amp; Special Requests</span>
                 </div>
 
@@ -632,19 +632,19 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                       onClick={() => setFoodType('all')}
                       className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center gap-3 ${
                         foodType === 'all'
-                          ? 'bg-amber-500/15 border-amber-500 shadow-md shadow-amber-500/10'
+                          ? 'bg-indigo-500/15 border-amber-500 shadow-md shadow-amber-500/10'
                           : 'bg-[#090d16] border-slate-800 hover:border-slate-700'
                       }`}
                     >
                       <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 ${
-                        foodType === 'all' ? 'bg-amber-500 text-slate-950 font-black shadow-sm shadow-amber-500/20' : 'bg-slate-800 text-slate-400'
+                        foodType === 'all' ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 font-black shadow-sm shadow-indigo-500/20' : 'bg-slate-800 text-slate-400'
                       }`}>
                         🍖
                       </div>
                       <div>
                         <div className="text-xs font-bold text-white flex items-center gap-1">
                           <span>Non-Veg &amp; Veg</span>
-                          {foodType === 'all' && <Check className="w-3.5 h-3.5 text-amber-400" />}
+                          {foodType === 'all' && <Check className="w-3.5 h-3.5 text-indigo-300" />}
                         </div>
                         <div className="text-[10px] text-slate-400">Regular mess menu</div>
                       </div>
@@ -679,7 +679,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                 <div className="p-3.5 rounded-2xl bg-[#090d16] border border-slate-800/80 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
-                      <AlertCircle className="w-3.5 h-3.5 text-amber-400" />
+                      <AlertCircle className="w-3.5 h-3.5 text-indigo-300" />
                       <span>Do you have any food allergies?</span>
                     </label>
                     <div className="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
@@ -738,7 +738,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                     placeholder="e.g. No fish curry, prefer barik rice, less spicy, leave tiffin outside room door, etc."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-[#ff8d24] transition-colors resize-none"
+                    className="w-full px-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-indigo-400/60 transition-colors resize-none"
                   />
                 </div>
 
@@ -754,7 +754,7 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
                       required
                       value={joiningDate}
                       onChange={(e) => setJoiningDate(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-[#ff8d24] font-mono transition-colors"
+                      className="w-full pl-10 pr-3.5 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60 font-mono transition-colors"
                     />
                   </div>
                 </div>
@@ -762,13 +762,13 @@ export const CustomerOnboardingView: React.FC<CustomerOnboardingViewProps> = ({ 
 
               {/* RATE SUMMARY & SUBMIT */}
               <div className="pt-4 border-t border-slate-800 space-y-4">
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-amber-950/20 border border-amber-500/40 flex items-center justify-between">
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-amber-950/20 border border-indigo-400/35 flex items-center justify-between">
                   <div>
                     <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Total Monthly Subscription</span>
-                    <span className="text-xs text-amber-300">Billed monthly in AED</span>
+                    <span className="text-xs text-indigo-200">Billed monthly in AED</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-2xl sm:text-3xl font-mono font-black text-amber-400">
+                    <span className="text-2xl sm:text-3xl font-mono font-black text-indigo-300">
                       {formatAED(getMonthlyRate())}
                     </span>
                     <span className="block text-[10px] text-slate-400">/ month</span>

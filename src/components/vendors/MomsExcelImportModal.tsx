@@ -116,11 +116,11 @@ export const MomsExcelImportModal: React.FC<MomsExcelImportModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#16181d] border border-slate-700/80 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl shadow-black/95 overflow-hidden">
+      <div className="bg-[#0e1017] border border-slate-700/80 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl shadow-black/95 overflow-hidden">
         {/* Header */}
         <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-[#111827]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
@@ -147,7 +147,7 @@ export const MomsExcelImportModal: React.FC<MomsExcelImportModalProps> = ({
               <Upload className="w-8 h-8 text-slate-400 mb-2" />
               <div className="font-bold text-white text-sm mb-1">Choose Moms_Account.xlsx or .csv</div>
               <p className="text-slate-400 text-xs mb-3">Drag and drop file here or click to browse</p>
-              <label className="cursor-pointer px-4 py-2 bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold rounded-xl border border-slate-700 transition-colors">
+              <label className="cursor-pointer px-4 py-2 bg-slate-800 hover:bg-slate-700 text-indigo-300 font-bold rounded-xl border border-slate-700 transition-colors">
                 <span>Browse Local File</span>
                 <input
                   type="file"
@@ -165,17 +165,17 @@ export const MomsExcelImportModal: React.FC<MomsExcelImportModalProps> = ({
             </div>
 
             {/* Box 2: Quick Bundled Dataset Button */}
-            <div className="p-5 border border-slate-800 rounded-2xl bg-[#121419] flex flex-col justify-between">
+            <div className="p-5 border border-slate-800 rounded-2xl bg-[#0a0c12] flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <FileCheck className="w-5 h-5 text-amber-400" />
+                  <FileCheck className="w-5 h-5 text-indigo-300" />
                   <span className="font-bold text-white text-sm">Official Mom's Account 2026</span>
                 </div>
                 <p className="text-slate-400 text-xs leading-relaxed mb-3">
                   Pre-configured with all 365 daily ledger records for 2026, including:
                 </p>
                 <ul className="list-disc list-inside space-y-1 text-slate-300 text-xs mb-4">
-                  <li>Opening Balance: <strong className="text-amber-400 font-mono">-946.66 AED</strong> (Advance/Credit)</li>
+                  <li>Opening Balance: <strong className="text-indigo-300 font-mono">-946.66 AED</strong> (Advance/Credit)</li>
                   <li>Contract Rates: <span className="font-mono text-slate-200">BF: 3.27, LN: 4.385, DN: 4.27</span></li>
                   <li>365 daily meal entries &amp; 125 payments</li>
                   <li>100% mathematical match with historical closing balances</li>
@@ -185,7 +185,7 @@ export const MomsExcelImportModal: React.FC<MomsExcelImportModalProps> = ({
               <button
                 type="button"
                 onClick={handleLoadOfficialMomsDataset}
-                className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition-colors shadow-lg shadow-amber-500/10 flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-black transition-colors shadow-lg shadow-amber-500/10 flex items-center justify-center gap-2"
               >
                 <span>Load Official 365-Day Dataset</span>
                 <ArrowRight className="w-4 h-4" />
@@ -196,7 +196,7 @@ export const MomsExcelImportModal: React.FC<MomsExcelImportModalProps> = ({
           {/* Parsing Spinner */}
           {isParsing && (
             <div className="py-12 text-center text-slate-400 flex flex-col items-center justify-center gap-3">
-              <RefreshCw className="w-6 h-6 animate-spin text-amber-400" />
+              <RefreshCw className="w-6 h-6 animate-spin text-indigo-300" />
               <span>Parsing spreadsheet &amp; verifying daily calculations...</span>
             </div>
           )}
@@ -230,7 +230,7 @@ export const MomsExcelImportModal: React.FC<MomsExcelImportModalProps> = ({
 
                 <div>
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Total Billed Charges</span>
-                  <span className="text-lg font-black text-amber-400 font-mono">
+                  <span className="text-lg font-black text-indigo-300 font-mono">
                     {formatVendorAED(parseResult.totalCharges)}
                   </span>
                   <span className="text-[10px] text-slate-400 block mt-0.5">Paid: {formatVendorAED(parseResult.totalPayments)}</span>
@@ -245,7 +245,7 @@ export const MomsExcelImportModal: React.FC<MomsExcelImportModalProps> = ({
                         <span>100% Math Match</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-amber-400 font-bold text-xs bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                      <span className="inline-flex items-center gap-1 text-indigo-300 font-bold text-xs bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-400/20">
                         <AlertTriangle className="w-3.5 h-3.5" />
                         <span>{parseResult.balanceDiscrepanciesCount} Discrepancies</span>
                       </span>
@@ -292,7 +292,7 @@ export const MomsExcelImportModal: React.FC<MomsExcelImportModalProps> = ({
 
               {/* Preview Table (First 15 Rows) */}
               <div className="border border-slate-800 rounded-xl overflow-hidden shadow-inner">
-                <div className="p-3 bg-[#121419] border-b border-slate-800 flex items-center justify-between">
+                <div className="p-3 bg-[#0a0c12] border-b border-slate-800 flex items-center justify-between">
                   <span className="font-bold text-slate-300 text-xs">Spreadsheet Data Preview (Showing first 15 records)</span>
                   <span className="text-[10px] text-slate-500 font-mono">Total {parseResult.validRows.length} rows loaded</span>
                 </div>
@@ -318,10 +318,10 @@ export const MomsExcelImportModal: React.FC<MomsExcelImportModalProps> = ({
                         <tr key={idx} className="hover:bg-slate-800/30">
                           <td className="py-2 px-3 text-slate-300 font-mono">{formatDateDDMMMYYYY(row.date)}</td>
                           <td className="py-2 px-2 text-slate-400 font-sans">{row.day_name}</td>
-                          <td className="py-2 px-2 text-center text-amber-300">{row.breakfast_qty || '-'}</td>
+                          <td className="py-2 px-2 text-center text-indigo-200">{row.breakfast_qty || '-'}</td>
                           <td className="py-2 px-2 text-center text-emerald-300">{row.lunch_qty || '-'}</td>
                           <td className="py-2 px-2 text-center text-sky-300">{row.dinner_qty || '-'}</td>
-                          <td className="py-2 px-3 text-right text-amber-400 font-bold">{formatVendorAED(row.daily_total_charges)}</td>
+                          <td className="py-2 px-3 text-right text-indigo-300 font-bold">{formatVendorAED(row.daily_total_charges)}</td>
                           <td className="py-2 px-3 text-right text-emerald-400 font-bold">{row.amount_paid > 0 ? formatVendorAED(row.amount_paid) : '-'}</td>
                           <td className="py-2 px-3 text-right font-bold text-white">{formatVendorAED(row.calculated_balance)}</td>
                           <td className="py-2 px-3 text-right text-slate-400">{formatVendorAED(row.reported_balance)}</td>
@@ -356,7 +356,7 @@ export const MomsExcelImportModal: React.FC<MomsExcelImportModalProps> = ({
             type="button"
             disabled={!parseResult || !parseResult.success}
             onClick={handleConfirmImport}
-            className="px-6 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 font-black shadow-lg shadow-amber-500/20 transition-colors flex items-center gap-2"
+            className="px-6 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 font-black shadow-lg shadow-indigo-500/20 transition-colors flex items-center gap-2"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Import {parseResult?.validRows.length || 0} Records into Mom's Account</span>

@@ -231,7 +231,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
 
         <button
           onClick={handleOpenAddUserModal}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold shadow-md shadow-amber-500/20 transition-all active:scale-[0.98]"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs sm:text-sm font-bold shadow-md shadow-indigo-500/20 transition-all active:scale-[0.98]"
         >
           <Plus className="w-4 h-4 text-slate-950" />
           <span>Add New User</span>
@@ -239,10 +239,10 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
       </div>
 
       {/* Permission & Access Information Banner */}
-      <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex items-start gap-3 shadow-md shadow-black/10">
-        <Info className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+      <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-400/30 text-amber-200 text-xs flex items-start gap-3 shadow-md shadow-black/10">
+        <Info className="w-5 h-5 text-indigo-300 shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <div className="font-bold text-amber-300 text-sm">Full System Access Active for Both Accounts</div>
+          <div className="font-bold text-indigo-200 text-sm">Full System Access Active for Both Accounts</div>
           <p className="leading-relaxed">
             As requested, both the <strong>admin</strong> and <strong>manager</strong> accounts currently have complete, unrestricted access to all modules (Customers, Buildings, Meal Plans, Attendance, Invoices, Receipts, Overdue Accounts, and Reports). You can change or restrict permissions later whenever needed.
           </p>
@@ -252,28 +252,28 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
       {/* Summary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Users */}
-        <div className="bg-[#16181d] border border-[#242730] rounded-xl p-4 shadow-md shadow-black/20">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-xl p-4 shadow-md shadow-black/20">
           <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Users</div>
           <div className="text-2xl font-black text-white mt-1">{users.length} Accounts</div>
           <div className="text-[11px] text-emerald-400 font-semibold mt-1">Ready for Desktop Access</div>
         </div>
 
         {/* Primary Admin */}
-        <div className="bg-[#16181d] border border-amber-500/30 rounded-xl p-4 shadow-md shadow-black/20">
-          <div className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">Primary Admin</div>
+        <div className="bg-[#0e1017] border border-indigo-400/30 rounded-xl p-4 shadow-md shadow-black/20">
+          <div className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">Primary Admin</div>
           <div className="text-xl font-black text-white mt-1">👑 admin</div>
           <div className="text-[11px] text-slate-400 mt-1">Full System Authority</div>
         </div>
 
         {/* Operations Manager */}
-        <div className="bg-[#16181d] border border-sky-500/30 rounded-xl p-4 shadow-md shadow-black/20">
+        <div className="bg-[#0e1017] border border-sky-500/30 rounded-xl p-4 shadow-md shadow-black/20">
           <div className="text-[11px] font-bold text-sky-400 uppercase tracking-wider">Operations Manager</div>
           <div className="text-xl font-black text-white mt-1">💼 manager</div>
           <div className="text-[11px] text-slate-400 mt-1">Mess Operations &amp; Billing</div>
         </div>
 
         {/* Master Recovery Code */}
-        <div className="bg-[#16181d] border border-emerald-500/30 rounded-xl p-4 shadow-md shadow-black/20">
+        <div className="bg-[#0e1017] border border-emerald-500/30 rounded-xl p-4 shadow-md shadow-black/20">
           <div className="flex items-center justify-between">
             <div className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">Forgot Password Key</div>
             <button
@@ -293,10 +293,10 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
       </div>
 
       {/* User Accounts Table */}
-      <div className="bg-[#16181d] border border-[#242730] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+      <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
         <div className="p-4 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-amber-400" />
+            <ShieldCheck className="w-5 h-5 text-indigo-300" />
             <h3 className="font-bold text-white text-base">Authorized Software Accounts</h3>
           </div>
           <span className="text-xs text-slate-400 font-medium">Click "Change Password" to customize any account's password</span>
@@ -305,7 +305,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
         <div className="overflow-x-auto w-full custom-scrollbar">
           <table className="w-full text-left min-w-[960px]">
             <thead>
-              <tr className="bg-[#121419] text-slate-300 border-b border-slate-700/80 text-xs uppercase tracking-wider font-bold">
+              <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-700/80 text-xs uppercase tracking-wider font-bold">
                 <th className="py-3 px-4 whitespace-nowrap min-w-[180px]">User</th>
                 <th className="py-3 px-4 whitespace-nowrap min-w-[130px]">Assigned Role</th>
                 <th className="py-3 px-4 whitespace-nowrap min-w-[130px]">Access Level</th>
@@ -327,7 +327,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                       <div className="flex items-center gap-3">
                         <div className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm border ${
                           u.role === 'admin'
-                            ? 'bg-amber-500/15 border-amber-500/30 text-amber-300'
+                            ? 'bg-indigo-500/15 border-indigo-400/30 text-indigo-200'
                             : u.role === 'viewer'
                             ? 'bg-purple-500/15 border-purple-500/30 text-purple-300'
                             : 'bg-sky-500/15 border-sky-500/30 text-sky-300'
@@ -343,7 +343,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                               </span>
                             )}
                           </div>
-                          <div className="font-mono text-xs text-amber-400 font-semibold mt-0.5">
+                          <div className="font-mono text-xs text-indigo-300 font-semibold mt-0.5">
                             @{u.username}
                           </div>
                         </div>
@@ -354,7 +354,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <span className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border shadow-sm ${
                         u.role === 'admin'
-                          ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                          ? 'bg-indigo-500/15 text-indigo-200 border-indigo-400/30'
                           : u.role === 'viewer'
                           ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
                           : 'bg-sky-500/15 text-sky-300 border-sky-500/30'
@@ -383,7 +383,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                         <span className="text-slate-400">••••••••</span>
                         <button
                           onClick={() => handleOpenPasswordModal(u)}
-                          className="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 transition-colors"
+                          className="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 transition-colors"
                         >
                           Change
                         </button>
@@ -411,7 +411,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                           className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white transition-colors border border-slate-700/60 shadow-sm"
                           title="Edit Profile"
                         >
-                          <Edit className="w-3.5 h-3.5 text-amber-400" />
+                          <Edit className="w-3.5 h-3.5 text-indigo-300" />
                         </button>
 
                         {u.username !== 'admin' && (
@@ -434,10 +434,10 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
       </div>
 
       {/* Master Recovery Code Settings Card */}
-      <div className="bg-[#16181d] border border-slate-800 rounded-2xl p-5 shadow-lg space-y-3">
+      <div className="bg-[#0e1017] border border-slate-800 rounded-2xl p-5 shadow-lg space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-amber-400" />
+            <KeyRound className="w-5 h-5 text-indigo-300" />
             <h3 className="font-bold text-white text-base">Forgot Password - Master Recovery Key</h3>
           </div>
           {!isEditingRecovery && (
@@ -476,7 +476,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
             </button>
             <button
               onClick={handleSaveRecoveryCode}
-              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold"
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-bold"
             >
               Save Key
             </button>
@@ -506,11 +506,11 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
       {/* CHANGE PASSWORD MODAL */}
       {isPasswordModalOpen && selectedUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#16181d] border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
+          <div className="bg-[#0e1017] border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <h3 className="text-base font-bold text-white">Change Password</h3>
-                <p className="text-xs text-amber-400 font-semibold mt-0.5">
+                <p className="text-xs text-indigo-300 font-semibold mt-0.5">
                   User: @{selectedUser.username} ({selectedUser.fullName})
                 </p>
               </div>
@@ -547,7 +547,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Enter new password (min 4 chars)"
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -561,7 +561,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter new password"
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -575,7 +575,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/20"
+                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold text-xs shadow-md shadow-indigo-500/20"
                 >
                   Update Password
                 </button>
@@ -588,11 +588,11 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
       {/* EDIT USER MODAL */}
       {isEditUserModalOpen && selectedUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#16181d] border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
+          <div className="bg-[#0e1017] border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <h3 className="text-base font-bold text-white">Edit User Account</h3>
-                <p className="text-xs text-amber-400 font-semibold mt-0.5">@{selectedUser.username}</p>
+                <p className="text-xs text-indigo-300 font-semibold mt-0.5">@{selectedUser.username}</p>
               </div>
               <button
                 onClick={() => setIsEditUserModalOpen(false)}
@@ -610,7 +610,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                   required
                   value={formFullName}
                   onChange={(e) => setFormFullName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -619,7 +619,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                 <select
                   value={formRole}
                   onChange={(e) => setFormRole(e.target.value as 'admin' | 'manager' | 'viewer')}
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 >
                   <option value="viewer">Viewer (Read-Only - No Adding or Editing)</option>
                   <option value="manager">Operations Manager (Full Access)</option>
@@ -634,7 +634,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                   value={formEmail}
                   onChange={(e) => setFormEmail(e.target.value)}
                   placeholder="user@karamamess.ae"
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -645,7 +645,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                   value={formPhone}
                   onChange={(e) => setFormPhone(e.target.value)}
                   placeholder="+971 50 123 4567"
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -659,7 +659,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs"
+                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold text-xs"
                 >
                   Save Profile
                 </button>
@@ -672,7 +672,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
       {/* ADD NEW USER MODAL */}
       {isAddUserModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#16181d] border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
+          <div className="bg-[#0e1017] border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold text-white">Add New User Account</h3>
               <button
@@ -699,7 +699,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                   value={formFullName}
                   onChange={(e) => setFormFullName(e.target.value)}
                   placeholder="e.g. Anand Kumar"
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -711,7 +711,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                   value={formUsername}
                   onChange={(e) => setFormUsername(e.target.value)}
                   placeholder="e.g. supervisor1"
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -720,7 +720,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                 <select
                   value={formRole}
                   onChange={(e) => setFormRole(e.target.value as 'admin' | 'manager' | 'viewer')}
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 >
                   <option value="viewer">Viewer (Read-Only - No Adding or Editing)</option>
                   <option value="manager">Operations Manager (Full Access)</option>
@@ -736,7 +736,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                   value={formPassword}
                   onChange={(e) => setFormPassword(e.target.value)}
                   placeholder="Enter initial password"
-                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-[#ff8d24]"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -750,7 +750,7 @@ export const AdminView: React.FC<AdminViewProps> = ({ currentUser, onUserSession
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs"
+                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold text-xs"
                 >
                   Create User
                 </button>
