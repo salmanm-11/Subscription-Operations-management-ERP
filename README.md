@@ -1,4 +1,4 @@
-# 🛰️ Orbit ERP — Enterprise Subscription & Operations Platform
+#   ERP — Enterprise Subscription & Operations Platform
 
 > **Engineered by Hiro Axis Technologies**  
 > A high-performance, local-first enterprise ERP and recurring subscription management platform built with React 18, TypeScript, Vite, Tailwind CSS, and Supabase Realtime synchronization.
@@ -7,7 +7,7 @@
 
 ## 🌟 Executive Overview
 
-**Orbit ERP** is a modern mission-critical operational system designed to automate recurring client subscriptions, automated pro-rata invoicing, multi-driver dispatch runs, daily meal/service fulfillment tracking, and real-time vendor ledger accounting.
+** ERP** is a modern mission-critical operational system designed to automate recurring client subscriptions, automated pro-rata invoicing, multi-driver dispatch runs, daily meal/service fulfillment tracking, and real-time vendor ledger accounting.
 
 Featuring an **offline-first local cache architecture**, Orbit operates with zero downtime — performing instant sub-millisecond local reads/writes while synchronizing seamlessly with cloud infrastructure across multiple client devices.
 
