@@ -1,4 +1,4 @@
-# 📖 Orbit ERP — Setup & Deployment Guide
+# 📖 Hiro Axis ERP — Setup & Deployment Guide
 
 This guide provides instructions for setting up the central Supabase PostgreSQL cloud database, configuring multi-tenant Row Level Security (RLS), deploying to multiple desktop PCs, and managing data backups.
 
@@ -9,7 +9,7 @@ This guide provides instructions for setting up the central Supabase PostgreSQL 
 ### Step 1: Create a Supabase Project
 1. Log in to [Supabase](https://supabase.com).
 2. Click **New Project**.
-3. Choose a project name (e.g. `orbit-erp-central`), database password, and select your preferred region for lowest latency.
+3. Choose a project name (e.g. `hiro-axis-erp-central`), database password, and select your preferred region for lowest latency.
 4. Note your **Project URL** (`https://<project-ref>.supabase.co`) and **anon public key** from **Project Settings > API**.
 
 ### Step 2: Apply Database Schema & RLS Migrations
@@ -29,7 +29,7 @@ This guide provides instructions for setting up the central Supabase PostgreSQL 
 To connect multiple computers (e.g. Counter PC, Operations Tablet, Admin Laptop) to the same live database:
 
 1. On **Computer 1**:
-   - Open **Orbit ERP**.
+   - Open **Hiro Axis ERP**.
    - Navigate to **Settings > Cloud Synchronization**.
    - Paste your **Supabase URL** and **Anon Key**.
    - Click **Save Cloud Configuration**.

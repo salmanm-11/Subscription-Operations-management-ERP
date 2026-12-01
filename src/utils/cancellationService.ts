@@ -346,15 +346,15 @@ export function sendCancellationWhatsApp(item: ApproachingCancellation): void {
   const greetingName = c.full_name || 'Valued Customer';
 
   const message = `Hello ${greetingName},\n\n` +
-    `This is Orbit Operations confirming your scheduled cancellation request for *${item.targetDateDisplay}*.\n\n` +
+    `This is Hiro Axis Operations confirming your scheduled cancellation request for *${item.targetDateDisplay}*.\n\n` +
     `📋 *Cancellation Summary:*\n` +
     `• Customer Code: #${c.customer_code}\n` +
     `• Final Delivery Day: ${item.targetDateDisplay}\n` +
     `• Active Days in Cycle: ${item.proRata.activeDays} days\n` +
     `• Mid-Month Settlement Amount: AED ${item.proRata.proRataAmount.toFixed(2)}\n` +
     (item.reason ? `• Notes: ${item.reason}\n` : '') +
-    `\nThank you for choosing Orbit Operations! If your plans change and you would like to continue your subscription, please let us know anytime.\n\n` +
-    `Best regards,\nOrbit Operations Team\n📞 +971 50 123 4567`;
+    `\nThank you for choosing Hiro Axis Operations! If your plans change and you would like to continue your subscription, please let us know anytime.\n\n` +
+    `Best regards,\nHiro Axis Operations Team\n📞 +971 50 123 4567`;
 
   const encoded = encodeURIComponent(message);
   const url = `https://wa.me/${cleanPhone}?text=${encoded}`;

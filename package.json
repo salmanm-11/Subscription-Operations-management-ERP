@@ -1,7 +1,7 @@
 {
-  "name": "orbit-enterprise-erp",
+  "name": "hiro-axis-erp",
   "version": "1.0.4",
-  "description": "Orbit ERP - Enterprise Subscription & Operations Management Platform",
+  "description": "Hiro Axis ERP - Enterprise Subscription & Operations Management Platform",
   "main": "electron/dist/main.cjs",
   "scripts": {
     "dev": "vite",
@@ -39,7 +39,7 @@
     "vitest": "^2.1.1"
   },
   "keywords": [
-    "orbit-erp",
+    "hiro-axis-erp",
     "saas",
     "subscription-management",
     "react",

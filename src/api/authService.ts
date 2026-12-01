@@ -1,4 +1,4 @@
-// Local and Desktop Authentication Service for Orbit ERP
+// Local and Desktop Authentication Service for Hiro Axis ERP
 // Manages application users, cryptographic SHA-256 verification, sessions, and recovery.
 
 import { hashPassword } from '../utils/crypto';
@@ -18,9 +18,9 @@ export interface AppUser {
 }
 
 const STORAGE_KEYS = {
-  USERS: 'orbit_auth_users',
-  SESSION: 'orbit_auth_session',
-  RECOVERY_CODE: 'orbit_master_recovery_code',
+  USERS: 'hiro_axis_auth_users',
+  SESSION: 'hiro_axis_auth_session',
+  RECOVERY_CODE: 'hiro_axis_master_recovery_code',
 };
 
 // SHA-256 Hashes:
@@ -167,7 +167,7 @@ export class AuthService {
     }
 
     // Force logout active session when credentials rotate so user lands on login page immediately upon refresh
-    const CREDENTIAL_VERSION_KEY = 'orbit_auth_credential_version';
+    const CREDENTIAL_VERSION_KEY = 'hiro_axis_auth_credential_version';
     const CURRENT_CREDENTIAL_VERSION = '2026-11-27-hiro-v4';
 
     if (localStorage.getItem(CREDENTIAL_VERSION_KEY) !== CURRENT_CREDENTIAL_VERSION) {
