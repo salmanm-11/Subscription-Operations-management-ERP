@@ -49,3 +49,10 @@ android/capacitor-cordova-android-plugins/build
 *.sln
 *.sw?
 Thumbs.db
+
+# Client spreadsheets, images, and audit PDFs (never push to GitHub)
+*.xlsx
+WhatsApp Image*
+Technical_Audit_Report_Karama_Mess.pdf
+Karama_Mess_Software_Proposal.pdf
+scratch/

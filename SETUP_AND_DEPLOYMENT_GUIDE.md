@@ -1,4 +1,4 @@
-# 📖 Karama Mess Management Software — Setup & Deployment Guide
+# 📖 Orbit ERP — Setup & Deployment Guide
 
 This guide provides instructions for setting up the central Supabase PostgreSQL cloud database, configuring multi-tenant Row Level Security (RLS), deploying to multiple desktop PCs, and managing data backups.
 
@@ -9,12 +9,12 @@ This guide provides instructions for setting up the central Supabase PostgreSQL 
 ### Step 1: Create a Supabase Project
 1. Log in to [Supabase](https://supabase.com).
 2. Click **New Project**.
-3. Choose a project name (e.g. `karama-mess-central`), database password, and select region **Middle East (UAE / Bahrain)** or Europe for lowest latency from Dubai.
+3. Choose a project name (e.g. `orbit-erp-central`), database password, and select your preferred region for lowest latency.
 4. Note your **Project URL** (`https://<project-ref>.supabase.co`) and **anon public key** from **Project Settings > API**.
 
 ### Step 2: Apply Database Schema & RLS Migrations
 1. In your Supabase dashboard, go to the **SQL Editor**.
-2. Open the file [`supabase/migrations/20261025000000_karama_mess_schema.sql`](./supabase/migrations/20261025000000_karama_mess_schema.sql).
+2. Open the schema migration files in [`supabase/migrations/`](./supabase/migrations/).
 3. Copy the entire SQL content and paste it into the SQL Editor.
 4. Click **Run**.
 5. This creates:
@@ -26,14 +26,14 @@ This guide provides instructions for setting up the central Supabase PostgreSQL 
 
 ## 2. Multi-PC Cloud Synchronization
 
-To connect multiple computers (e.g. Counter PC, Kitchen Tablet, Owner Laptop) to the same live database:
+To connect multiple computers (e.g. Counter PC, Operations Tablet, Admin Laptop) to the same live database:
 
-1. On **Computer 1** (e.g. Counter):
-   - Open **Karama Mess Management Software**.
+1. On **Computer 1**:
+   - Open **Orbit ERP**.
    - Navigate to **Settings > Cloud Synchronization**.
    - Paste your **Supabase URL** and **Anon Key**.
    - Click **Save Cloud Configuration**.
-2. On **Computer 2** (e.g. Kitchen or Owner Laptop):
+2. On **Computer 2**:
    - Open the software.
    - Enter the identical **Supabase URL** and **Anon Key**.
    - Click **Save Cloud Configuration**.

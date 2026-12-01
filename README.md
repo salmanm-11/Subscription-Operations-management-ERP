@@ -68,8 +68,8 @@ Featuring an **offline-first local cache architecture**, Orbit operates with zer
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/salmanm-11/karama-mess-web.git
-   cd karama-mess-web
+   git clone https://github.com/salmanm-11/Subscription-Operations-management-ERP.git
+   cd Subscription-Operations-management-ERP
    ```
 
 2. **Install dependencies:**
