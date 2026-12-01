@@ -7,7 +7,7 @@
 
 ## 🌟 Executive Overview
 
-** ERP** is a modern mission-critical operational system designed to automate recurring client subscriptions, automated pro-rata invoicing, multi-driver dispatch runs, daily meal/service fulfillment tracking, and real-time vendor ledger accounting.
+* ERP* is a modern mission-critical operational system designed to automate recurring client subscriptions, automated pro-rata invoicing, multi-driver dispatch runs, daily meal/service fulfillment tracking, and real-time vendor ledger accounting.
 
 Featuring an **offline-first local cache architecture**, Orbit operates with zero downtime — performing instant sub-millisecond local reads/writes while synchronizing seamlessly with cloud infrastructure across multiple client devices.
 
