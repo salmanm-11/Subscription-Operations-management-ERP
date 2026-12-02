@@ -10,16 +10,16 @@ export const HelpView: React.FC = () => {
       </div>
 
       {/* Official Developer & Technical Support Card */}
-      <div className="bg-[#18181b] border border-blue-500/30 rounded-2xl p-6 shadow-lg space-y-4">
+      <div className="bg-[#0e1017] border border-indigo-400/35 rounded-2xl p-6 shadow-lg space-y-4">
         <div>
           <div className="text-xs text-slate-400 font-medium">Developer</div>
-          <div className="text-lg font-bold text-blue-400 mt-0.5 tracking-wide">
+          <div className="text-lg font-bold text-indigo-300 mt-0.5 tracking-wide">
             Hiro Axis Technologies
           </div>
         </div>
 
-        <div className="flex items-center gap-3.5 pt-3 border-t border-zinc-800">
-          <div className="w-11 h-11 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 shrink-0 shadow-md shadow-none">
+        <div className="flex items-center gap-3.5 pt-3 border-t border-slate-800">
+          <div className="w-11 h-11 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 shrink-0 shadow-md shadow-indigo-500/20">
             <Mail className="w-6 h-6 stroke-[2.2]" />
           </div>
           <div>
@@ -28,7 +28,7 @@ export const HelpView: React.FC = () => {
             </div>
             <a 
               href="mailto:hiroaxistechnologies@gmail.com" 
-              className="text-white hover:text-blue-400 font-bold text-sm sm:text-base tracking-wide transition-colors select-text"
+              className="text-white hover:text-indigo-300 font-bold text-sm sm:text-base tracking-wide transition-colors select-text"
             >
               hiroaxistechnologies@gmail.com
             </a>
@@ -36,13 +36,13 @@ export const HelpView: React.FC = () => {
         </div>
       </div>
 
-      <div className="bg-[#18181b] border border-zinc-800 rounded-2xl p-6 shadow-lg space-y-4 text-xs text-slate-300">
+      <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-6 shadow-lg space-y-4 text-xs text-slate-300">
         <h3 className="text-sm font-bold text-white flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-blue-400" />
+          <CheckCircle2 className="w-4 h-4 text-indigo-300" />
           <span>Core Daily Workflow</span>
         </h3>
 
-        <div className="space-y-2.5 pl-6 border-l border-zinc-800">
+        <div className="space-y-2.5 pl-6 border-l border-slate-700/60">
           <div>
             <div className="font-bold text-white">1. Register New Customers</div>
             <p className="text-slate-400 mt-0.5">

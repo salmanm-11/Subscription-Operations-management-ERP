@@ -172,11 +172,11 @@ export const VendorModal: React.FC<VendorModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#18181b] border border-zinc-800 rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl shadow-black/80 overflow-hidden">
+      <div className="bg-[#0e1017] border border-slate-700/80 rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl shadow-black/80 overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-zinc-800 flex items-center justify-between bg-[#111827]">
+        <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-[#111827]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
               <Truck className="w-5 h-5" />
             </div>
             <div>
@@ -190,20 +190,20 @@ export const VendorModal: React.FC<VendorModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-zinc-800 bg-[#111113] px-4 gap-2 overflow-x-auto custom-scrollbar">
+        <div className="flex border-b border-slate-800 bg-[#0a0c12] px-4 gap-2 overflow-x-auto custom-scrollbar">
           <button
             type="button"
             onClick={() => setActiveTab('general')}
             className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors whitespace-nowrap ${
               activeTab === 'general'
-                ? 'border-amber-500 text-blue-400'
+                ? 'border-amber-500 text-indigo-300'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -215,7 +215,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
             onClick={() => setActiveTab('rates')}
             className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors whitespace-nowrap ${
               activeTab === 'rates'
-                ? 'border-amber-500 text-blue-400'
+                ? 'border-amber-500 text-indigo-300'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -227,7 +227,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
             onClick={() => setActiveTab('charges')}
             className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors whitespace-nowrap ${
               activeTab === 'charges'
-                ? 'border-amber-500 text-blue-400'
+                ? 'border-amber-500 text-indigo-300'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -239,7 +239,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
             onClick={() => setActiveTab('financial')}
             className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors whitespace-nowrap ${
               activeTab === 'financial'
-                ? 'border-amber-500 text-blue-400'
+                ? 'border-amber-500 text-indigo-300'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -260,7 +260,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                     value={vendorCode}
                     onChange={(e) => setVendorCode(e.target.value)}
                     placeholder="e.g. VEND-001"
-                    className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-blue-400 font-mono font-bold focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-indigo-300 font-mono font-bold focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
 
@@ -272,7 +272,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Mom's Food Kitchen"
-                    className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
               </div>
@@ -285,7 +285,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                     value={contactPerson}
                     onChange={(e) => setContactPerson(e.target.value)}
                     placeholder="e.g. Chef Fatima / Manager"
-                    className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
 
@@ -296,7 +296,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="e.g. +971 50 123 4567"
-                    className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
               </div>
@@ -307,7 +307,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as VendorCategory)}
-                    className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -320,7 +320,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                   <select
                     value={paymentTerms}
                     onChange={(e) => setPaymentTerms(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                   >
                     {termsList.map((t) => (
                       <option key={t} value={t}>{t}</option>
@@ -336,7 +336,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="e.g. Ras Al Khor Industrial Kitchen 2, Dubai"
-                  className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -346,7 +346,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as VendorStatus)}
-                    className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                   >
                     <option value="active">Active (Available for daily accounts)</option>
                     <option value="inactive">Inactive / Deactivated</option>
@@ -360,7 +360,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="e.g. Primary catering supplier"
-                    className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
               </div>
@@ -370,13 +370,13 @@ export const VendorModal: React.FC<VendorModalProps> = ({
           {/* TAB 2: Meal Rates */}
           {activeTab === 'rates' && (
             <div className="space-y-4 animate-fadeIn">
-              <div className="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-slate-200">
-                <span className="font-bold text-blue-400 block mb-0.5">Meal Pricing Configuration</span>
+              <div className="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-400/20 text-slate-200">
+                <span className="font-bold text-indigo-300 block mb-0.5">Meal Pricing Configuration</span>
                 Specify the contract rate per meal box in AED. Mom's Food standard rates are BF: 3.27, LN: 4.385, DN: 4.27.
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 rounded-xl bg-[#111113] border border-zinc-800">
+                <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
                   <label className="block text-slate-300 font-bold mb-2">Breakfast Rate (AED)</label>
                   <input
                     type="number"
@@ -385,12 +385,12 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                     value={breakfastRate}
                     onChange={(e) => setBreakfastRate(e.target.value)}
                     placeholder="3.27"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-blue-400 font-mono text-base font-bold focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-indigo-300 font-mono text-base font-bold focus:outline-none focus:border-indigo-400/60"
                   />
                   <p className="text-[10px] text-slate-400 mt-1.5">Per breakfast delivered</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#111113] border border-zinc-800">
+                <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
                   <label className="block text-slate-300 font-bold mb-2">Lunch Rate (AED)</label>
                   <input
                     type="number"
@@ -399,12 +399,12 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                     value={lunchRate}
                     onChange={(e) => setLunchRate(e.target.value)}
                     placeholder="4.385"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-blue-400 font-mono text-base font-bold focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-indigo-300 font-mono text-base font-bold focus:outline-none focus:border-indigo-400/60"
                   />
                   <p className="text-[10px] text-slate-400 mt-1.5">Per lunch delivered</p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#111113] border border-zinc-800">
+                <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
                   <label className="block text-slate-300 font-bold mb-2">Dinner Rate (AED)</label>
                   <input
                     type="number"
@@ -413,13 +413,13 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                     value={dinnerRate}
                     onChange={(e) => setDinnerRate(e.target.value)}
                     placeholder="4.27"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-blue-400 font-mono text-base font-bold focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-indigo-300 font-mono text-base font-bold focus:outline-none focus:border-indigo-400/60"
                   />
                   <p className="text-[10px] text-slate-400 mt-1.5">Per dinner delivered</p>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#111113]/60 border border-zinc-800 text-[11px] text-slate-400">
+              <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-[11px] text-slate-400">
                 <span className="font-semibold text-white block mb-1">Historical Immutability Guarantee:</span>
                 Updating these rates only applies to future daily entries. Historical records freeze their original applied rate and never alter previous accounting balances.
               </div>
@@ -429,16 +429,16 @@ export const VendorModal: React.FC<VendorModalProps> = ({
           {/* TAB 3: Charges & Pricing */}
           {activeTab === 'charges' && (
             <div className="space-y-4 animate-fadeIn">
-              <div className="p-3 rounded-xl bg-[#111113] border border-zinc-800 text-slate-300 flex items-center justify-between">
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 flex items-center justify-between">
                 <div>
                   <span className="font-bold text-white block">Additional Vendor Charges</span>
                   <span className="text-[11px] text-slate-400">Configure fixed or percentage charges, effective dates, and toggles.</span>
                 </div>
-                <Settings className="w-5 h-5 text-blue-400" />
+                <Settings className="w-5 h-5 text-indigo-300" />
               </div>
 
               {/* Service Charge */}
-              <div className="p-4 rounded-xl bg-[#111113]/90 border border-zinc-800 space-y-3">
+              <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <input
@@ -452,7 +452,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                       Service Charge
                     </label>
                   </div>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${serviceCharge.is_enabled ? 'bg-emerald-500/20 text-emerald-400' : 'bg-zinc-800 text-slate-500'}`}>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${serviceCharge.is_enabled ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-500'}`}>
                     {serviceCharge.is_enabled ? 'ENABLED' : 'DISABLED'}
                   </span>
                 </div>
@@ -495,7 +495,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
               </div>
 
               {/* Delivery Charge */}
-              <div className="p-4 rounded-xl bg-[#111113]/90 border border-zinc-800 space-y-3">
+              <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <input
@@ -509,7 +509,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                       Delivery Charge
                     </label>
                   </div>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${deliveryCharge.is_enabled ? 'bg-emerald-500/20 text-emerald-400' : 'bg-zinc-800 text-slate-500'}`}>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${deliveryCharge.is_enabled ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-500'}`}>
                     {deliveryCharge.is_enabled ? 'ENABLED' : 'DISABLED'}
                   </span>
                 </div>
@@ -552,7 +552,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
               </div>
 
               {/* Packing Charge */}
-              <div className="p-4 rounded-xl bg-[#111113]/90 border border-zinc-800 space-y-3">
+              <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <input
@@ -566,7 +566,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                       Packing Charge
                     </label>
                   </div>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${packingCharge.is_enabled ? 'bg-emerald-500/20 text-emerald-400' : 'bg-zinc-800 text-slate-500'}`}>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${packingCharge.is_enabled ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-500'}`}>
                     {packingCharge.is_enabled ? 'ENABLED' : 'DISABLED'}
                   </span>
                 </div>
@@ -609,7 +609,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
               </div>
 
               {/* Other Charges */}
-              <div className="p-4 rounded-xl bg-[#111113]/90 border border-zinc-800 space-y-3">
+              <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <input
@@ -623,7 +623,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                       Other Charges (Handling / Wastage / Custom)
                     </label>
                   </div>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${otherCharges.is_enabled ? 'bg-emerald-500/20 text-emerald-400' : 'bg-zinc-800 text-slate-500'}`}>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${otherCharges.is_enabled ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-500'}`}>
                     {otherCharges.is_enabled ? 'ENABLED' : 'DISABLED'}
                   </span>
                 </div>
@@ -670,7 +670,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
           {/* TAB 4: Financial Setup */}
           {activeTab === 'financial' && (
             <div className="space-y-4 animate-fadeIn">
-              <div className="p-4 rounded-xl bg-[#111113] border border-zinc-800 space-y-3">
+              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
                 <label className="block text-slate-200 font-bold">Opening Balance (AED)</label>
                 <div className="relative">
                   <input
@@ -679,7 +679,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                     value={openingBalance}
                     onChange={(e) => setOpeningBalance(e.target.value)}
                     placeholder="-946.66"
-                    className="w-full px-3.5 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white font-mono text-base font-bold focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white font-mono text-base font-bold focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
 
@@ -693,7 +693,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                           <strong className="text-rose-400">Positive Balance (&gt; 0)</strong>: Karama Mess owes the vendor money (Payable liability).
                         </li>
                         <li>
-                          <strong className="text-sky-400">Negative Balance (&lt; 0)</strong>: Karama Mess has paid advance or holds credit with the vendor (e.g. <span className="font-mono text-blue-300">-946.66 AED</span> for Mom's Food).
+                          <strong className="text-sky-400">Negative Balance (&lt; 0)</strong>: Karama Mess has paid advance or holds credit with the vendor (e.g. <span className="font-mono text-indigo-200">-946.66 AED</span> for Mom's Food).
                         </li>
                         <li>
                           <strong className="text-emerald-400">Zero Balance (= 0)</strong>: Fully settled account.
@@ -712,11 +712,11 @@ export const VendorModal: React.FC<VendorModalProps> = ({
           )}
 
           {/* Footer buttons */}
-          <div className="pt-4 border-t border-zinc-800 flex items-center justify-between">
+          <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-slate-400 hover:text-white rounded-xl hover:bg-zinc-800 font-semibold"
+              className="px-4 py-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 font-semibold"
             >
               Cancel
             </button>
@@ -730,7 +730,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
                     else if (activeTab === 'rates') setActiveTab('charges');
                     else if (activeTab === 'charges') setActiveTab('financial');
                   }}
-                  className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-white font-bold transition-colors"
+                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-white font-bold transition-colors"
                 >
                   Next Tab &rarr;
                 </button>
@@ -738,7 +738,7 @@ export const VendorModal: React.FC<VendorModalProps> = ({
 
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black shadow-lg shadow-none transition-colors"
+                className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-black shadow-lg shadow-indigo-500/20 transition-colors"
               >
                 {vendor ? 'Save Vendor Changes' : 'Register Vendor'}
               </button>

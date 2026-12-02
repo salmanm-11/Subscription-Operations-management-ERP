@@ -471,7 +471,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
           <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
             {mode === 'due-dates-leaving' ? (
               <>
-                <CalendarClock className="w-6 h-6 text-blue-400 shrink-0" />
+                <CalendarClock className="w-6 h-6 text-indigo-300 shrink-0" />
                 <span>Due Dates &amp; Leaving Hub</span>
               </>
             ) : (
@@ -488,13 +488,13 @@ export const OverdueList: React.FC<OverdueListProps> = ({
         {/* Top KPI Cards */}
         <div className="flex items-center gap-2.5 flex-wrap shrink-0">
           {/* Due Soon KPI */}
-          <div className="bg-blue-500/10 border border-amber-500/35 px-3.5 py-2 rounded-xl flex items-center gap-2.5 shadow-md shadow-black/20">
-            <Clock className="w-4 h-4 text-blue-400 shrink-0" />
+          <div className="bg-indigo-500/15 border border-amber-500/35 px-3.5 py-2 rounded-xl flex items-center gap-2.5 shadow-md shadow-black/20">
+            <Clock className="w-4 h-4 text-indigo-300 shrink-0" />
             <div>
-              <div className="text-[10px] uppercase font-extrabold text-blue-300 tracking-wider">
+              <div className="text-[10px] uppercase font-extrabold text-indigo-200 tracking-wider">
                 Approaching Due ({reminderDays}d)
               </div>
-              <div className="text-base sm:text-lg font-black text-blue-400 font-mono">
+              <div className="text-base sm:text-lg font-black text-indigo-300 font-mono">
                 {allReminders.length} <span className="text-xs font-medium text-slate-400">({formatAED(totalApproachingAmount)})</span>
               </div>
             </div>
@@ -527,7 +527,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
           </div>
 
           {/* Total Overdue KPI */}
-          <div className="bg-zinc-900 border border-zinc-800 px-3.5 py-2 rounded-xl flex items-center gap-2.5 shadow-md shadow-black/20">
+          <div className="bg-slate-800/80 border border-slate-700/80 px-3.5 py-2 rounded-xl flex items-center gap-2.5 shadow-md shadow-black/20">
             <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
             <div>
               <div className="text-[10px] uppercase font-extrabold text-slate-400 tracking-wider">
@@ -579,19 +579,19 @@ export const OverdueList: React.FC<OverdueListProps> = ({
       )}
 
       {/* Primary Tab Navigation */}
-      <div className="flex items-center gap-2 border-b border-zinc-800 pb-2 overflow-x-auto custom-scrollbar">
+      <div className="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto custom-scrollbar">
         {mode === 'overdue' && (
           <button
             onClick={() => setActiveTab('overdue')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer ${
               activeTab === 'overdue'
                 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-rose-500/10'
-                : 'bg-zinc-800/60 text-slate-400 hover:text-white border border-zinc-800'
+                : 'bg-slate-800/60 text-slate-400 hover:text-white border border-slate-700/60'
             }`}
           >
             <AlertCircle className="w-3.5 h-3.5 text-rose-400" />
             <span>Overdue Balances</span>
-            <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-800 text-rose-300 border border-rose-500/30">
+            <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-rose-300 border border-rose-500/30">
               {allDebtors.length}
             </span>
           </button>
@@ -601,13 +601,13 @@ export const OverdueList: React.FC<OverdueListProps> = ({
           onClick={() => setActiveTab('reminders')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer ${
             activeTab === 'reminders'
-              ? 'bg-amber-500/20 text-blue-300 border border-blue-500/30 shadow-amber-500/10'
-              : 'bg-zinc-800/60 text-slate-400 hover:text-white border border-zinc-800'
+              ? 'bg-amber-500/20 text-indigo-200 border border-indigo-400/35 shadow-amber-500/10'
+              : 'bg-slate-800/60 text-slate-400 hover:text-white border border-slate-700/60'
           }`}
         >
-          <Bell className="w-3.5 h-3.5 text-blue-400" />
+          <Bell className="w-3.5 h-3.5 text-indigo-300" />
           <span>Approaching Due Reminders</span>
-          <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-800 text-blue-300 border border-blue-500/30">
+          <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-indigo-200 border border-indigo-400/30">
             {allReminders.length}
           </span>
           {dueTodayCount > 0 && (
@@ -622,12 +622,12 @@ export const OverdueList: React.FC<OverdueListProps> = ({
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer ${
             activeTab === 'leaving'
               ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-rose-500/10'
-              : 'bg-zinc-800/60 text-slate-400 hover:text-white border border-zinc-800'
+              : 'bg-slate-800/60 text-slate-400 hover:text-white border border-slate-700/60'
           }`}
         >
           <CalendarX className="w-3.5 h-3.5 text-rose-400" />
           <span>Leaving on Notice</span>
-          <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-800 text-rose-300 border border-rose-500/30">
+          <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-rose-300 border border-rose-500/30">
             {allCancellations.length}
           </span>
         </button>
@@ -637,12 +637,12 @@ export const OverdueList: React.FC<OverdueListProps> = ({
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer ${
             activeTab === 'cleared'
               ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-emerald-500/10'
-              : 'bg-zinc-800/60 text-slate-400 hover:text-white border border-zinc-800'
+              : 'bg-slate-800/60 text-slate-400 hover:text-white border border-slate-700/60'
           }`}
         >
           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
           <span>Paid Right Now &amp; Settled</span>
-          <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-800 text-emerald-300 border border-emerald-500/30">
+          <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-emerald-300 border border-emerald-500/30">
             {clearedHistory.length}
           </span>
         </button>
@@ -653,12 +653,12 @@ export const OverdueList: React.FC<OverdueListProps> = ({
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer ${
               activeTab === 'overdue'
                 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-rose-500/10'
-                : 'bg-zinc-800/60 text-slate-400 hover:text-white border border-zinc-800'
+                : 'bg-slate-800/60 text-slate-400 hover:text-white border border-slate-700/60'
             }`}
           >
             <AlertCircle className="w-3.5 h-3.5 text-rose-400" />
             <span>Overdue Balances</span>
-            <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-800 text-rose-300 border border-rose-500/30">
+            <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-rose-300 border border-rose-500/30">
               {allDebtors.length}
             </span>
           </button>
@@ -667,9 +667,9 @@ export const OverdueList: React.FC<OverdueListProps> = ({
 
       {/* TAB 2 CONTROLS: Reminder Alert Window Chips (When Reminders Tab is selected) */}
       {activeTab === 'reminders' && (
-        <div className="bg-[#18181b] border border-blue-500/30 rounded-xl p-3 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="bg-[#0e1017] border border-indigo-400/30 rounded-xl p-3 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-blue-400 shrink-0" />
+            <Clock className="w-4 h-4 text-indigo-300 shrink-0" />
             <span className="text-xs font-bold text-white">Reminder Alert Window:</span>
             <span className="text-xs text-slate-400">Show customers due within:</span>
           </div>
@@ -681,8 +681,8 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                 onClick={() => handleUpdateReminderDays(d)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all border ${
                   reminderDays === d
-                    ? 'bg-blue-600 text-white border-amber-400 shadow-md shadow-none'
-                    : 'bg-zinc-900 text-slate-300 border-slate-700 hover:border-slate-600'
+                    ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 border-amber-400 shadow-md shadow-indigo-500/20'
+                    : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-600'
                 }`}
               >
                 {d} Day{d > 1 ? 's' : ''} {d === 5 ? '★' : ''}
@@ -697,7 +697,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                 max="60"
                 value={reminderDays}
                 onChange={(e) => handleUpdateReminderDays(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-14 px-1.5 py-0.5 bg-[#111113] border border-slate-700 rounded text-white text-xs font-mono font-bold text-center focus:outline-none focus:border-blue-500"
+                className="w-14 px-1.5 py-0.5 bg-slate-900 border border-slate-700 rounded text-white text-xs font-mono font-bold text-center focus:outline-none focus:border-indigo-400/60"
               />
               <span>days</span>
             </div>
@@ -707,13 +707,13 @@ export const OverdueList: React.FC<OverdueListProps> = ({
 
       {/* TAB 3 CONTROLS: Cleared Dues History Filters Toolbar */}
       {activeTab === 'cleared' && (
-        <div className="bg-[#18181b] border border-emerald-500/30 rounded-xl p-3 shadow-md flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+        <div className="bg-[#0e1017] border border-emerald-500/30 rounded-xl p-3 shadow-md flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs font-bold text-white flex items-center gap-1.5">
               <Filter className="w-3.5 h-3.5 text-emerald-400" />
               <span>Time Filter:</span>
             </span>
-            <div className="flex items-center gap-1 bg-[#111113] p-1 rounded-lg border border-zinc-800">
+            <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
               {(
                 [
                   { id: 'all', label: 'All History' },
@@ -740,7 +740,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
             <select
               value={clearedMethodFilter}
               onChange={(e) => setClearedMethodFilter(e.target.value)}
-              className="px-2.5 py-1.5 bg-[#111113] border border-slate-700 rounded-lg text-white text-xs font-bold focus:outline-none focus:border-emerald-500"
+              className="px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-white text-xs font-bold focus:outline-none focus:border-emerald-500"
             >
               <option value="all">All Methods</option>
               <option value="cash">Cash</option>
@@ -753,7 +753,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
             <select
               value={clearedStatusFilter}
               onChange={(e) => setClearedStatusFilter(e.target.value as any)}
-              className="px-2.5 py-1.5 bg-[#111113] border border-slate-700 rounded-lg text-white text-xs font-bold focus:outline-none focus:border-emerald-500"
+              className="px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-white text-xs font-bold focus:outline-none focus:border-emerald-500"
             >
               <option value="all">All Accounts</option>
               <option value="settled">Fully Settled (0 Balance)</option>
@@ -774,7 +774,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
       )}
 
       {/* Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#18181b] border border-zinc-800 rounded-xl p-3 shadow-md shadow-black/20">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#0e1017] border border-white/[0.08] rounded-xl p-3 shadow-md shadow-black/20">
         <div className="relative flex-1 min-w-[200px] cursor-text">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
@@ -788,7 +788,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                 ? 'Search approaching due customers by name, code, building, due date...'
                 : 'Search cleared dues history by customer name, code, receipt #, building, notes...'
             }
-            className="w-full pl-10 pr-9 py-2 bg-[#111113]/90 border border-slate-700/70 rounded-xl text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
+            className="w-full pl-10 pr-9 py-2 bg-slate-900/90 border border-slate-700/70 rounded-xl text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400/60 transition-colors"
           />
           {searchTerm && (
             <button
@@ -807,7 +807,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
             </span>
           ) : activeTab === 'reminders' ? (
             <span>
-              Showing <b className="text-blue-400">{filteredReminders.length}</b> customers due in next{' '}
+              Showing <b className="text-indigo-300">{filteredReminders.length}</b> customers due in next{' '}
               <b className="text-white">{reminderDays} days</b>
             </span>
           ) : (
@@ -823,11 +823,11 @@ export const OverdueList: React.FC<OverdueListProps> = ({
       {/* TAB 1: OVERDUE ACCOUNTS TABLE                        */}
       {/* ---------------------------------------------------- */}
       {activeTab === 'overdue' && (
-        <div className="bg-[#18181b] border border-zinc-800 rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
           <div className="overflow-x-auto w-full custom-scrollbar">
             <table className="w-full text-left min-w-[1140px]">
               <thead>
-                <tr className="bg-[#111113] text-slate-300 border-b border-zinc-800 text-xs uppercase tracking-wider font-bold">
+                <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-700/80 text-xs uppercase tracking-wider font-bold">
                   <th className="py-3 px-3.5 whitespace-nowrap min-w-[160px]">Customer</th>
                   <th className="py-3 px-3.5 whitespace-nowrap min-w-[150px]">Building &amp; Apt</th>
                   <th className="py-3 px-3 whitespace-nowrap min-w-[120px]">Contact</th>
@@ -856,15 +856,15 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                       <tr
                         key={c.id}
                         onClick={() => setSelectedCustomer(c)}
-                        className="hover:bg-zinc-800/50 cursor-pointer transition-colors group select-none"
+                        className="hover:bg-slate-800/50 cursor-pointer transition-colors group select-none"
                         title="Click to view full 360° customer profile & pay bill"
                       >
                         {/* Customer Name & Code */}
                         <td className="py-3.5 px-4 min-w-[180px]">
-                          <div className="font-bold text-white text-sm sm:text-base tracking-tight group-hover:text-blue-300 transition-colors">
+                          <div className="font-bold text-white text-sm sm:text-base tracking-tight group-hover:text-indigo-200 transition-colors">
                             {c.full_name}
                           </div>
-                          <span className="inline-block mt-0.5 font-mono text-blue-400 font-bold text-xs">
+                          <span className="inline-block mt-0.5 font-mono text-indigo-300 font-bold text-xs">
                             #{c.customer_code}
                           </span>
                         </td>
@@ -886,9 +886,9 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                             <a
                               href={`tel:${c.phone}`}
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1.5 text-xs text-slate-200 hover:text-blue-400 font-bold"
+                              className="inline-flex items-center gap-1.5 text-xs text-slate-200 hover:text-indigo-300 font-bold"
                             >
-                              <Phone className="w-3.5 h-3.5 text-blue-400/90" />
+                              <Phone className="w-3.5 h-3.5 text-indigo-300/90" />
                               <span>{c.phone}</span>
                             </a>
                           ) : (
@@ -907,7 +907,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                             className={`inline-flex items-center justify-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border shadow-sm whitespace-nowrap ${
                               c.payment_rating === 'Bad'
                                 ? 'bg-rose-500/20 text-rose-300 border-rose-500/35'
-                                : 'bg-amber-500/20 text-blue-300 border-amber-500/35'
+                                : 'bg-amber-500/20 text-indigo-200 border-amber-500/35'
                             }`}
                           >
                             {c.payment_rating || 'Late Payer'}
@@ -963,7 +963,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                                 e.stopPropagation();
                                 setSelectedCustomer(c);
                               }}
-                              className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all shadow-sm cursor-pointer"
                               title="View Full Profile"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -984,11 +984,11 @@ export const OverdueList: React.FC<OverdueListProps> = ({
       {/* TAB 2: APPROACHING DUE REMINDERS TABLE               */}
       {/* ---------------------------------------------------- */}
       {activeTab === 'reminders' && (
-        <div className="bg-[#18181b] border border-zinc-800 rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
           <div className="overflow-x-auto w-full custom-scrollbar">
             <table className="w-full text-left min-w-[1140px]">
               <thead>
-                <tr className="bg-[#111113] text-slate-300 border-b border-zinc-800 text-xs uppercase tracking-wider font-bold">
+                <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-700/80 text-xs uppercase tracking-wider font-bold">
                   <th className="py-3 px-3.5 whitespace-nowrap min-w-[160px]">Customer</th>
                   <th className="py-3 px-3.5 whitespace-nowrap min-w-[150px]">Building &amp; Apt</th>
                   <th className="py-3 px-3 whitespace-nowrap min-w-[120px]">Phone</th>
@@ -1016,15 +1016,15 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                       <tr
                         key={c.id}
                         onClick={() => setSelectedCustomer(c)}
-                        className="hover:bg-zinc-800/50 cursor-pointer transition-colors group select-none"
+                        className="hover:bg-slate-800/50 cursor-pointer transition-colors group select-none"
                         title="Click to view full 360° customer profile & pay bill"
                       >
                         {/* Customer */}
                         <td className="py-3.5 px-4 min-w-[180px]">
-                          <div className="font-bold text-white text-sm sm:text-base tracking-tight group-hover:text-blue-300 transition-colors">
+                          <div className="font-bold text-white text-sm sm:text-base tracking-tight group-hover:text-indigo-200 transition-colors">
                             {c.full_name}
                           </div>
-                          <span className="inline-block mt-0.5 font-mono text-blue-400 font-bold text-xs">
+                          <span className="inline-block mt-0.5 font-mono text-indigo-300 font-bold text-xs">
                             #{c.customer_code}
                           </span>
                         </td>
@@ -1046,9 +1046,9 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                             <a
                               href={`tel:${c.phone}`}
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1.5 text-xs text-slate-200 hover:text-blue-400 font-bold font-mono"
+                              className="inline-flex items-center gap-1.5 text-xs text-slate-200 hover:text-indigo-300 font-bold font-mono"
                             >
-                              <Phone className="w-3.5 h-3.5 text-blue-400/90" />
+                              <Phone className="w-3.5 h-3.5 text-indigo-300/90" />
                               <span>{c.phone}</span>
                             </a>
                           ) : (
@@ -1058,8 +1058,8 @@ export const OverdueList: React.FC<OverdueListProps> = ({
 
                         {/* Due Date: "The person should be due in this date" */}
                         <td className="py-3.5 px-4 text-center whitespace-nowrap">
-                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#111113] border border-zinc-800 font-mono text-xs font-bold text-white shadow-sm">
-                            <Calendar className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700/80 font-mono text-xs font-bold text-white shadow-sm">
+                            <Calendar className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
                             <span>{item.targetDueDateDisplay}</span>
                           </div>
                         </td>
@@ -1106,7 +1106,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                                   e.stopPropagation();
                                   handleOpenQuickSettle(c);
                                 }}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-black text-xs shadow-md shadow-none transition-all active:scale-95 cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-black text-xs shadow-md shadow-indigo-500/20 transition-all active:scale-95 cursor-pointer"
                                 title="Clear / Settle Due"
                               >
                                 <CreditCard className="w-3.5 h-3.5" />
@@ -1131,7 +1131,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
       {activeTab === 'leaving' && (
         <div className="space-y-3">
           {/* Leaving Notice Info Banner */}
-          <div className="bg-[#18181b] border border-rose-500/30 rounded-xl p-3.5 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="bg-[#0e1017] border border-rose-500/30 rounded-xl p-3.5 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 flex items-center justify-center shrink-0">
                 <CalendarX className="w-4 h-4" />
@@ -1150,20 +1150,20 @@ export const OverdueList: React.FC<OverdueListProps> = ({
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <div className="bg-[#111113] px-3 py-1.5 rounded-lg border border-zinc-800 text-right">
+              <div className="bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800 text-right">
                 <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Notice Dues</span>
-                <span className="text-sm font-black font-mono text-blue-400">
+                <span className="text-sm font-black font-mono text-indigo-300">
                   {formatAED(totalLeavingProRata)}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="bg-[#18181b] border border-zinc-800 rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+          <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
             <div className="overflow-x-auto w-full custom-scrollbar">
               <table className="w-full text-left min-w-[1140px]">
                 <thead>
-                  <tr className="bg-[#111113] text-slate-300 border-b border-zinc-800 text-xs uppercase tracking-wider font-bold">
+                  <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-700/80 text-xs uppercase tracking-wider font-bold">
                     <th className="py-3 px-3.5 whitespace-nowrap min-w-[170px]">Customer</th>
                     <th className="py-3 px-3.5 whitespace-nowrap min-w-[150px]">Building &amp; Room</th>
                     <th className="py-3 px-3 whitespace-nowrap min-w-[120px]">Phone</th>
@@ -1191,16 +1191,16 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                         <tr
                           key={c.id}
                           onClick={() => setSelectedCustomer(c)}
-                          className="hover:bg-zinc-800/50 cursor-pointer transition-colors group select-none"
+                          className="hover:bg-slate-800/50 cursor-pointer transition-colors group select-none"
                           title="Click to view full customer profile"
                         >
                           {/* Customer */}
                           <td className="py-3.5 px-3.5 min-w-[170px]">
-                            <div className="font-bold text-white text-sm tracking-tight group-hover:text-blue-400 transition-colors">
+                            <div className="font-bold text-white text-sm tracking-tight group-hover:text-indigo-300 transition-colors">
                               {c.full_name}
                             </div>
                             {c.customer_code && (
-                              <span className="inline-block mt-0.5 font-mono text-blue-400 font-bold text-xs">
+                              <span className="inline-block mt-0.5 font-mono text-indigo-300 font-bold text-xs">
                                 #{c.customer_code}
                               </span>
                             )}
@@ -1259,7 +1259,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                           </td>
 
                           {/* Mid-Month Pro Rata Due */}
-                          <td className="py-3.5 px-3 text-right font-black whitespace-nowrap text-base font-mono text-blue-400">
+                          <td className="py-3.5 px-3 text-right font-black whitespace-nowrap text-base font-mono text-indigo-300">
                             {formatAED(item.proRata.proRataAmount)}
                           </td>
 
@@ -1293,7 +1293,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                                     e.stopPropagation();
                                     handleOpenQuickSettle(c);
                                   }}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-black text-xs shadow-md shadow-none transition-all active:scale-95 cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-black text-xs shadow-md shadow-indigo-500/20 transition-all active:scale-95 cursor-pointer"
                                   title="Clear / Settle Departure Balance"
                                 >
                                   <CreditCard className="w-3.5 h-3.5" />
@@ -1307,7 +1307,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                                   e.stopPropagation();
                                   setSelectedCustomer(c);
                                 }}
-                                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all shadow-sm cursor-pointer"
                                 title="View Customer Profile"
                               >
                                 <Eye className="w-3.5 h-3.5" />
@@ -1329,11 +1329,11 @@ export const OverdueList: React.FC<OverdueListProps> = ({
       {/* TAB 3: CLEARED DUES & SETTLEMENT HISTORY TABLE       */}
       {/* ---------------------------------------------------- */}
       {activeTab === 'cleared' && (
-        <div className="bg-[#18181b] border border-zinc-800 rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
           <div className="overflow-x-auto w-full custom-scrollbar">
             <table className="w-full text-left min-w-[1140px]">
               <thead>
-                <tr className="bg-[#111113] text-slate-300 border-b border-zinc-800 text-xs uppercase tracking-wider font-bold">
+                <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-700/80 text-xs uppercase tracking-wider font-bold">
                   <th className="py-3 px-3.5 whitespace-nowrap min-w-[140px]">Receipt # &amp; Date</th>
                   <th className="py-3 px-3.5 whitespace-nowrap min-w-[150px]">Customer</th>
                   <th className="py-3 px-3.5 whitespace-nowrap min-w-[150px]">Building &amp; Apt</th>
@@ -1363,13 +1363,13 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                       <tr
                         key={item.id}
                         onClick={() => cust && setSelectedCustomer(cust)}
-                        className="hover:bg-zinc-800/50 cursor-pointer transition-colors group select-none"
+                        className="hover:bg-slate-800/50 cursor-pointer transition-colors group select-none"
                         title="Click to view customer details & profile"
                       >
                         {/* Receipt # & Date */}
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-mono text-xs font-black text-blue-400">
+                            <span className="font-mono text-xs font-black text-indigo-300">
                               {item.payment_number || 'REC-SETTLED'}
                             </span>
                             {(item.payment_date === new Date().toISOString().split('T')[0] ||
@@ -1391,7 +1391,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                             {cust?.full_name || 'Walk-in / Cash Settlement'}
                           </div>
                           {cust?.customer_code && (
-                            <span className="inline-block mt-0.5 font-mono text-blue-400 font-bold text-xs">
+                            <span className="inline-block mt-0.5 font-mono text-indigo-300 font-bold text-xs">
                               #{cust.customer_code}
                             </span>
                           )}
@@ -1432,7 +1432,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
 
                         {/* Payment Method */}
                         <td className="py-3.5 px-4 whitespace-nowrap">
-                          <span className="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-zinc-800 text-slate-200 border border-slate-700">
+                          <span className="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-slate-800 text-slate-200 border border-slate-700">
                             {(item.payment_method || 'cash').replace('_', ' ')}
                           </span>
                           {item.reference_number && (
@@ -1450,8 +1450,8 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                               <span>Fully Settled (0 Dues)</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-500/10 text-blue-300 border border-blue-500/30">
-                              <AlertCircle className="w-3.5 h-3.5 text-blue-400" />
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-200 border border-indigo-400/30">
+                              <AlertCircle className="w-3.5 h-3.5 text-indigo-300" />
                               <span>Partial (Remaining: {formatAED(cust?.total_overdue)})</span>
                             </span>
                           )}
@@ -1473,7 +1473,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                                 e.stopPropagation();
                                 setSelectedReceipt(item);
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-blue-300 border border-blue-500/30 text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-indigo-200 border border-indigo-400/35 text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
                               title="View & Print Official Receipt"
                             >
                               <Receipt className="w-3.5 h-3.5" />
@@ -1502,7 +1502,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                                   e.stopPropagation();
                                   setSelectedCustomer(cust);
                                 }}
-                                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all shadow-sm cursor-pointer"
                                 title="View Customer Profile"
                               >
                                 <Eye className="w-3.5 h-3.5" />
@@ -1525,8 +1525,8 @@ export const OverdueList: React.FC<OverdueListProps> = ({
       {/* ---------------------------------------------------- */}
       {settlingCustomer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#18181b] border border-emerald-500/40 rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl text-white space-y-4">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+          <div className="bg-[#0e1017] border border-emerald-500/40 rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl text-white space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
                   <CheckCircle2 className="w-5 h-5" />
@@ -1540,14 +1540,14 @@ export const OverdueList: React.FC<OverdueListProps> = ({
               </div>
               <button
                 onClick={() => setSettlingCustomer(null)}
-                className="p-1.5 rounded-lg bg-zinc-800 text-slate-400 hover:text-white"
+                className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Customer Summary Card */}
-            <div className="p-3 rounded-xl bg-[#111113] border border-zinc-800 flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
               <div>
                 <div className="font-bold text-white text-sm">{settlingCustomer.full_name}</div>
                 <div className="text-xs text-slate-400 font-mono mt-0.5">
@@ -1580,7 +1580,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                     step="0.5"
                     value={settleAmount}
                     onChange={(e) => setSettleAmount(Math.max(0, parseFloat(e.target.value) || 0))}
-                    className="w-full pl-12 pr-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono font-bold text-sm focus:outline-none focus:border-emerald-500"
+                    className="w-full pl-12 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono font-bold text-sm focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 {/* Quick Presets */}
@@ -1588,7 +1588,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                   <button
                     type="button"
                     onClick={() => setSettleAmount(settlingCustomer.total_overdue || 0)}
-                    className="px-2 py-0.5 bg-zinc-800 hover:bg-slate-700 text-emerald-400 rounded text-[11px] font-bold border border-slate-700 cursor-pointer"
+                    className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-emerald-400 rounded text-[11px] font-bold border border-slate-700 cursor-pointer"
                   >
                     Clear Full Overdue ({formatAED(settlingCustomer.total_overdue || 0)})
                   </button>
@@ -1596,7 +1596,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                     <button
                       type="button"
                       onClick={() => setSettleAmount(Math.round((settlingCustomer.total_overdue || 0) / 2))}
-                      className="px-2 py-0.5 bg-zinc-800 hover:bg-slate-700 text-blue-300 rounded text-[11px] font-bold border border-slate-700 cursor-pointer"
+                      className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-indigo-200 rounded text-[11px] font-bold border border-slate-700 cursor-pointer"
                     >
                       50% Partial ({formatAED((settlingCustomer.total_overdue || 0) / 2)})
                     </button>
@@ -1612,7 +1612,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                     type="date"
                     value={settleDate}
                     onChange={(e) => setSettleDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -1621,7 +1621,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                   <select
                     value={settleMethod}
                     onChange={(e) => setSettleMethod(e.target.value as PaymentMethod)}
-                    className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs font-bold focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs font-bold focus:outline-none focus:border-emerald-500"
                   >
                     <option value="cash">Cash</option>
                     <option value="bank_transfer">Bank Transfer</option>
@@ -1641,7 +1641,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                   value={settleRef}
                   onChange={(e) => setSettleRef(e.target.value)}
                   placeholder="e.g. TR-994821 or Cheque #10239"
-                  className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -1653,17 +1653,17 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                   value={settleNotes}
                   onChange={(e) => setSettleNotes(e.target.value)}
                   placeholder="e.g. Cleared overdue mess dues for October"
-                  className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-emerald-500"
                 />
               </div>
             </div>
 
             {/* Modal Buttons */}
-            <div className="flex justify-end gap-2.5 pt-3 border-t border-zinc-800">
+            <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-800">
               <button
                 type="button"
                 onClick={() => setSettlingCustomer(null)}
-                className="px-4 py-2 bg-zinc-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer"
+                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer"
               >
                 Cancel
               </button>
@@ -1686,17 +1686,17 @@ export const OverdueList: React.FC<OverdueListProps> = ({
       {/* ---------------------------------------------------- */}
       {selectedReceipt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#18181b] border border-slate-700 rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-2xl text-white space-y-5">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+          <div className="bg-[#0e1017] border border-slate-700 rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-2xl text-white space-y-5">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <h3 className="text-xl font-black text-white">Official Payment Receipt</h3>
-                <p className="text-xs text-blue-400 font-bold uppercase tracking-wider mt-0.5">
+                <p className="text-xs text-indigo-300 font-bold uppercase tracking-wider mt-0.5">
                   Karama Homely Mess - Dubai, UAE
                 </p>
               </div>
               <button
                 onClick={() => setSelectedReceipt(null)}
-                className="p-1.5 rounded-lg bg-zinc-800 text-slate-400 hover:text-white"
+                className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1705,22 +1705,22 @@ export const OverdueList: React.FC<OverdueListProps> = ({
             {(() => {
               const cust = selectedReceipt.resolvedCustomer;
               return (
-                <div className="space-y-3.5 bg-[#111113] p-5 rounded-xl border border-zinc-800">
-                  <div className="flex justify-between items-center pb-2.5 border-b border-zinc-800">
+                <div className="space-y-3.5 bg-slate-900/80 p-5 rounded-xl border border-slate-800">
+                  <div className="flex justify-between items-center pb-2.5 border-b border-slate-800">
                     <span className="text-xs text-slate-400 font-bold uppercase">Receipt Number</span>
-                    <span className="font-mono text-base font-black text-blue-400">
+                    <span className="font-mono text-base font-black text-indigo-300">
                       {selectedReceipt.payment_number || 'REC-SETTLED'}
                     </span>
                   </div>
 
-                  <div className="flex justify-between items-center pb-2.5 border-b border-zinc-800">
+                  <div className="flex justify-between items-center pb-2.5 border-b border-slate-800">
                     <span className="text-xs text-slate-400 font-bold uppercase">Payment Date</span>
                     <span className="text-sm font-bold font-mono text-slate-200">
                       {formatDateDDMMMYYYY(selectedReceipt.payment_date || selectedReceipt.created_at?.split('T')[0])}
                     </span>
                   </div>
 
-                  <div className="pb-2.5 border-b border-zinc-800">
+                  <div className="pb-2.5 border-b border-slate-800">
                     <span className="text-xs text-slate-400 font-bold uppercase block mb-1">
                       Received From
                     </span>
@@ -1734,15 +1734,15 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex justify-between items-center pb-2.5 border-b border-zinc-800">
+                  <div className="flex justify-between items-center pb-2.5 border-b border-slate-800">
                     <span className="text-xs text-slate-400 font-bold uppercase">Payment Method</span>
-                    <span className="text-xs font-black uppercase px-2.5 py-1 rounded bg-zinc-800 text-slate-200 border border-slate-700">
+                    <span className="text-xs font-black uppercase px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700">
                       {(selectedReceipt.payment_method || 'cash').replace('_', ' ')}
                     </span>
                   </div>
 
                   {selectedReceipt.reference_number && (
-                    <div className="flex justify-between items-center pb-2.5 border-b border-zinc-800">
+                    <div className="flex justify-between items-center pb-2.5 border-b border-slate-800">
                       <span className="text-xs text-slate-400 font-bold uppercase">Reference / Cheque</span>
                       <span className="font-mono text-xs font-bold text-slate-200">
                         {selectedReceipt.reference_number}
@@ -1751,7 +1751,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                   )}
 
                   {selectedReceipt.notes && (
-                    <div className="pb-2.5 border-b border-zinc-800">
+                    <div className="pb-2.5 border-b border-slate-800">
                       <span className="text-xs text-slate-400 font-bold uppercase block mb-1">Remarks</span>
                       <div className="text-xs text-slate-300 font-medium">{selectedReceipt.notes}</div>
                     </div>
@@ -1771,7 +1771,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedReceipt(null)}
-                className="px-4 py-2 rounded-xl bg-zinc-800 text-slate-300 font-bold text-xs hover:bg-slate-700 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 cursor-pointer"
               >
                 Close
               </button>
@@ -1789,7 +1789,7 @@ export const OverdueList: React.FC<OverdueListProps> = ({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs shadow-md shadow-none cursor-pointer"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-black text-xs shadow-md shadow-indigo-500/20 cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Print Receipt</span>

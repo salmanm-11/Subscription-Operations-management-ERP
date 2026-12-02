@@ -308,10 +308,10 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
             <button
               onClick={handleAutoGenerate}
               disabled={isAutoGenerating}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-blue-300 text-xs font-bold border border-blue-500/30 shadow-sm transition-all cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-indigo-200 text-xs font-bold border border-indigo-400/35 shadow-sm transition-all cursor-pointer disabled:opacity-50"
               title="Automatically generate invoices for all active customers missing an invoice"
             >
-              <Zap className="w-3.5 h-3.5 text-blue-400" />
+              <Zap className="w-3.5 h-3.5 text-indigo-300" />
               <span>
                 {isAutoGenerating
                   ? 'Generating...'
@@ -322,16 +322,16 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
 
           <button
             onClick={() => exportInvoicesToExcel(filteredInvoices, 'xlsx')}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-zinc-800 shadow-sm transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700/60 shadow-sm transition-colors cursor-pointer"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-blue-400" />
+            <FileSpreadsheet className="w-3.5 h-3.5 text-indigo-300" />
             <span>Export Invoices</span>
           </button>
 
           {!isReadOnly && (
             <button
               onClick={handleOpenAdd}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-none transition-all active:scale-[0.98] cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-bold shadow-md shadow-indigo-500/20 transition-all active:scale-[0.98] cursor-pointer"
             >
               <Plus className="w-4 h-4 text-slate-950 stroke-[2.5]" />
               <span>Generate Invoice</span>
@@ -342,8 +342,8 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
 
       {/* Top Financial Metric Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
-        <div className="bg-[#18181b] border border-blue-500/30 rounded-xl p-3.5 shadow-md shadow-black/20 min-w-0">
-          <div className="text-[10px] uppercase font-extrabold text-blue-400 tracking-wider">Total Invoiced (AED)</div>
+        <div className="bg-[#0e1017] border border-indigo-400/30 rounded-xl p-3.5 shadow-md shadow-black/20 min-w-0">
+          <div className="text-[10px] uppercase font-extrabold text-indigo-300 tracking-wider">Total Invoiced (AED)</div>
           <div className="text-xl sm:text-2xl font-black text-white font-mono mt-0.5 truncate">
             {formatAED(totalBilled)}
           </div>
@@ -352,7 +352,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-rose-500/30 rounded-xl p-3.5 shadow-md shadow-black/20 min-w-0">
+        <div className="bg-[#0e1017] border border-rose-500/30 rounded-xl p-3.5 shadow-md shadow-black/20 min-w-0">
           <div className="text-[10px] uppercase font-extrabold text-rose-400 tracking-wider">Outstanding Overdue (AED)</div>
           <div className="text-xl sm:text-2xl font-black text-rose-400 font-mono mt-0.5 truncate">
             {formatAED(totalOverdue)}
@@ -360,7 +360,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
           <div className="text-[11px] text-slate-400 mt-0.5 font-medium truncate">Unsettled Monthly Mess Dues</div>
         </div>
 
-        <div className="bg-[#18181b] border border-emerald-500/30 rounded-xl p-3.5 shadow-md shadow-black/20 min-w-0">
+        <div className="bg-[#0e1017] border border-emerald-500/30 rounded-xl p-3.5 shadow-md shadow-black/20 min-w-0">
           <div className="text-[10px] uppercase font-extrabold text-emerald-400 tracking-wider">Collected Amount (AED)</div>
           <div className="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-0.5 truncate">
             {formatAED(totalCollected)}
@@ -370,7 +370,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
       </div>
 
       {/* Search and Filter Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#18181b] border border-zinc-800 rounded-xl p-3 shadow-md shadow-black/20">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#0e1017] border border-white/[0.08] rounded-xl p-3 shadow-md shadow-black/20">
         <div className="relative flex-1 min-w-[200px] cursor-text">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
@@ -378,7 +378,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by customer name, invoice #, building, room, notes, amount..."
-            className="w-full pl-10 pr-9 py-2 bg-[#111113]/90 border border-slate-700/70 rounded-xl text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
+            className="w-full pl-10 pr-9 py-2 bg-slate-900/90 border border-slate-700/70 rounded-xl text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400/60 transition-colors"
           />
           {searchTerm && (
             <button
@@ -394,7 +394,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[#111113]/90 border border-slate-700/70 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 focus:outline-none focus:border-blue-500"
+            className="bg-slate-900/90 border border-slate-700/70 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 focus:outline-none focus:border-indigo-400/60"
           >
             <option value="all">All Invoice Statuses</option>
             <option value="overdue">Overdue Only</option>
@@ -407,11 +407,11 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
       </div>
 
       {/* Invoices Table */}
-      <div className="bg-[#18181b] border border-zinc-800 rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+      <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
         <div className="overflow-x-auto w-full custom-scrollbar">
           <table className="w-full text-left min-w-[1140px]">
             <thead>
-              <tr className="bg-[#111113] text-slate-300 border-b border-zinc-800 text-xs uppercase tracking-wider font-bold">
+              <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-700/80 text-xs uppercase tracking-wider font-bold">
                 <th className="py-3 px-3.5 whitespace-nowrap min-w-[120px]">Invoice #</th>
                 <th className="py-3 px-3.5 min-w-[200px]">Customer Name &amp; Details</th>
                 <th className="py-3 px-3 whitespace-nowrap min-w-[160px]">Billing Period</th>
@@ -442,7 +442,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                           type="button"
                           onClick={handleAutoGenerate}
                           disabled={isAutoGenerating}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-none cursor-pointer transition-all"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold text-xs shadow-md shadow-indigo-500/20 cursor-pointer transition-all"
                         >
                           <Zap className="w-4 h-4" />
                           <span>
@@ -459,9 +459,9 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                 filteredInvoices.map((inv) => {
                   const info = getCustomerInfo(inv);
                   return (
-                    <tr key={inv.id} className="hover:bg-zinc-800/40 transition-colors group">
+                    <tr key={inv.id} className="hover:bg-slate-800/40 transition-colors group">
                       {/* Invoice Number */}
-                      <td className="py-3 px-3.5 font-mono font-bold text-blue-400 whitespace-nowrap">
+                      <td className="py-3 px-3.5 font-mono font-bold text-indigo-300 whitespace-nowrap">
                         {inv.invoice_number}
                       </td>
 
@@ -472,7 +472,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                             {info.name}
                           </div>
                           {info.code && (
-                            <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/30 whitespace-nowrap">
+                            <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-200 border border-indigo-400/30 whitespace-nowrap">
                               {info.code}
                             </span>
                           )}
@@ -517,9 +517,9 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                             inv.status === 'paid'
                               ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
                               : inv.status === 'partially_paid'
-                              ? 'bg-blue-500/10 text-blue-300 border-blue-500/30'
+                              ? 'bg-indigo-500/15 text-indigo-200 border-indigo-400/30'
                               : inv.status === 'cancelled'
-                              ? 'bg-zinc-800 text-slate-400 border-slate-700'
+                              ? 'bg-slate-800 text-slate-400 border-slate-700'
                               : 'bg-rose-500/15 text-rose-300 border-rose-500/30'
                           }`}
                         >
@@ -533,10 +533,10 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                           <button
                             type="button"
                             onClick={() => setSelectedInvoice(inv)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-zinc-800 hover:bg-slate-700 text-slate-200 hover:text-white rounded-lg font-bold text-xs border border-slate-700/70 shadow-sm transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white rounded-lg font-bold text-xs border border-slate-700/70 shadow-sm transition-colors cursor-pointer"
                             title="View & Print Official Invoice"
                           >
-                            <Printer className="w-3.5 h-3.5 text-blue-400" />
+                            <Printer className="w-3.5 h-3.5 text-indigo-300" />
                             <span>View / Print</span>
                           </button>
 
@@ -544,7 +544,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                             <button
                               type="button"
                               onClick={() => handleOpenEdit(inv)}
-                              className="p-1.5 rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-300 hover:text-blue-400 border border-slate-700 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-indigo-300 border border-slate-700 transition-colors cursor-pointer"
                               title="Edit Invoice Details & Balance"
                             >
                               <Pencil className="w-3.5 h-3.5" />
@@ -555,7 +555,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                             <button
                               type="button"
                               onClick={() => setDeletingInvoice(inv)}
-                              className="p-1.5 rounded-lg bg-zinc-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 border border-slate-700 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 border border-slate-700 transition-colors cursor-pointer"
                               title="Delete Invoice"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -575,8 +575,8 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
       {/* Modal for Invoice Generation & Editing */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#18181b] border border-slate-700 rounded-2xl w-full max-w-lg p-6 sm:p-7 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+          <div className="bg-[#0e1017] border border-slate-700 rounded-2xl w-full max-w-lg p-6 sm:p-7 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <h3 className="text-lg font-black text-white">
                   {editingInvoice ? `Edit Invoice (${editingInvoice.invoice_number})` : 'Generate Monthly Invoice'}
@@ -591,7 +591,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                   setIsModalOpen(false);
                   setEditingInvoice(null);
                 }}
-                className="p-1.5 rounded-lg bg-zinc-800 text-slate-400 hover:text-white"
+                className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -605,7 +605,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                   value={customerId}
                   disabled={Boolean(editingInvoice)}
                   onChange={(e) => handleCustomerChange(e.target.value)}
-                  className="w-full px-4 py-3 bg-[#111113] border border-slate-700 rounded-xl text-white font-medium focus:outline-none focus:border-blue-500 disabled:opacity-75 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white font-medium focus:outline-none focus:border-indigo-400/60 disabled:opacity-75 disabled:cursor-not-allowed"
                 >
                   <option value="">Select customer...</option>
                   {customers.map((c) => (
@@ -617,17 +617,17 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
               </div>
 
               {detectedArrears && !editingInvoice && (
-                <div className="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-amber-200 text-xs flex items-center justify-between gap-3 animate-fadeIn">
+                <div className="p-3.5 rounded-xl bg-indigo-500/15 border border-indigo-400/35 text-amber-200 text-xs flex items-center justify-between gap-3 animate-fadeIn">
                   <div>
-                    <div className="font-bold flex items-center gap-1.5 text-blue-300">
-                      <AlertCircle className="w-4 h-4 text-blue-400 shrink-0" />
+                    <div className="font-bold flex items-center gap-1.5 text-indigo-200">
+                      <AlertCircle className="w-4 h-4 text-indigo-300 shrink-0" />
                       <span>Previous Overdue Detected: {formatAED(detectedArrears.amount)}</span>
                     </div>
-                    <div className="text-[11px] text-blue-300/80 mt-0.5">
+                    <div className="text-[11px] text-indigo-200/80 mt-0.5">
                       {detectedArrears.period ? `Cycle Period: ${detectedArrears.period}` : 'Outstanding dues carried forward from earlier cycle'}
                     </div>
                   </div>
-                  <label className="flex items-center gap-2 cursor-pointer font-bold select-none bg-amber-500/20 hover:bg-amber-500/30 px-3 py-1.5 rounded-lg border border-blue-500/30 transition-colors shrink-0">
+                  <label className="flex items-center gap-2 cursor-pointer font-bold select-none bg-amber-500/20 hover:bg-amber-500/30 px-3 py-1.5 rounded-lg border border-indigo-400/35 transition-colors shrink-0">
                     <input
                       type="checkbox"
                       checked={includeArrears}
@@ -661,7 +661,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                       setAmount(val);
                       setBalanceAmount(Math.max(0, val - paidAmount));
                     }}
-                    className="w-full px-4 py-3 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono font-black text-base focus:outline-none focus:border-emerald-500"
+                    className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono font-black text-base focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -679,13 +679,13 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                         if (amount - val <= 0) setInvoiceStatus('paid');
                         else if (val > 0) setInvoiceStatus('partially_paid');
                       }}
-                      className="w-full px-4 py-3 bg-[#111113] border border-slate-700 rounded-xl text-emerald-400 font-mono font-bold text-base focus:outline-none focus:border-emerald-500"
+                      className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-emerald-400 font-mono font-bold text-base focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 ) : (
                   <div>
                     <label className="block text-slate-200 font-bold mb-1.5">Balance Due (AED)</label>
-                    <div className="w-full px-4 py-3 bg-slate-950 border border-zinc-800 rounded-xl text-rose-400 font-mono font-black text-base">
+                    <div className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-rose-400 font-mono font-black text-base">
                       {formatAED(amount)}
                     </div>
                   </div>
@@ -696,7 +696,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label className="block text-slate-200 font-bold mb-1.5">Remaining Balance (AED)</label>
-                    <div className="w-full px-4 py-3 bg-slate-950 border border-zinc-800 rounded-xl text-rose-400 font-mono font-black text-base">
+                    <div className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-rose-400 font-mono font-black text-base">
                       {formatAED(balanceAmount)}
                     </div>
                   </div>
@@ -705,7 +705,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                     <select
                       value={invoiceStatus}
                       onChange={(e) => setInvoiceStatus(e.target.value as InvoiceStatus)}
-                      className="w-full px-4 py-3 bg-[#111113] border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-blue-500"
+                      className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-indigo-400/60"
                     >
                       <option value="issued">Issued / Pending</option>
                       <option value="partially_paid">Partially Paid</option>
@@ -725,7 +725,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                     required
                     value={periodStart}
                     onChange={(e) => setPeriodStart(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#111113] border border-slate-700 rounded-xl text-white font-medium focus:outline-none focus:border-blue-500"
+                    className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white font-medium focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
                 <div>
@@ -735,7 +735,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                     required
                     value={periodEnd}
                     onChange={(e) => setPeriodEnd(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#111113] border border-slate-700 rounded-xl text-white font-medium focus:outline-none focus:border-blue-500"
+                    className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white font-medium focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
               </div>
@@ -747,7 +747,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                   required
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full px-4 py-3 bg-[#111113] border border-slate-700 rounded-xl text-white font-medium focus:outline-none focus:border-blue-500"
+                  className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white font-medium focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -758,24 +758,24 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="e.g. Monthly mess catering subscription charges"
-                  className="w-full px-4 py-3 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500"
+                  className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
-              <div className="pt-3 border-t border-zinc-800 flex justify-end gap-3">
+              <div className="pt-3 border-t border-slate-800 flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     setIsModalOpen(false);
                     setEditingInvoice(null);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-zinc-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs shadow-md shadow-none transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-black text-xs shadow-md shadow-indigo-500/20 transition-all cursor-pointer"
                 >
                   {editingInvoice ? 'Save Invoice Changes' : 'Create & Issue Invoice'}
                 </button>
@@ -788,7 +788,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
       {/* Delete Confirmation Modal */}
       {deletingInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#18181b] border border-rose-500/40 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-[#0e1017] border border-rose-500/40 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-3 text-rose-400">
               <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
                 <AlertTriangle className="w-5 h-5 text-rose-400" />
@@ -799,9 +799,9 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
               </div>
             </div>
 
-            <div className="p-3.5 bg-[#111113] rounded-xl border border-zinc-800 space-y-1.5 text-xs">
+            <div className="p-3.5 bg-slate-900 rounded-xl border border-slate-800 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-mono font-bold text-blue-400 text-sm">
+                <span className="font-mono font-bold text-indigo-300 text-sm">
                   {deletingInvoice.invoice_number}
                 </span>
                 <span className="font-mono font-bold text-white">
@@ -819,11 +819,11 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-zinc-800">
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
               <button
                 type="button"
                 onClick={() => setDeletingInvoice(null)}
-                className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors cursor-pointer"
               >
                 Cancel
               </button>

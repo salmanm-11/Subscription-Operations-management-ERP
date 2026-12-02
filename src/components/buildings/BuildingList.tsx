@@ -273,7 +273,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
           {!isReadOnly && (
             <button
               onClick={handleOpenAdd}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow-md shadow-none transition-all cursor-pointer active:scale-[0.98]"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-black shadow-md shadow-indigo-500/20 transition-all cursor-pointer active:scale-[0.98]"
             >
               <Plus className="w-4 h-4 text-slate-950 stroke-[2.5]" />
               <span>Add Building</span>
@@ -312,7 +312,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
       )}
 
       {/* Search & Area Cluster Filters */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#18181b] border border-zinc-800 rounded-2xl p-3">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#0e1017] border border-white/[0.08] rounded-2xl p-3">
         {/* Search */}
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -321,7 +321,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search buildings by name, address, or resident..."
-            className="w-full pl-9 pr-3 py-2 bg-[#111113] border border-zinc-800 rounded-xl text-xs text-white placeholder-[#687284] focus:outline-none focus:border-blue-500"
+            className="w-full pl-9 pr-3 py-2 bg-[#0a0c12] border border-white/[0.08] rounded-xl text-xs text-white placeholder-[#687284] focus:outline-none focus:border-indigo-400/60"
           />
         </div>
 
@@ -330,7 +330,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
           <select
             value={selectedClusterFilter}
             onChange={(e) => setSelectedClusterFilter(e.target.value)}
-            className="px-3 py-2 bg-[#111113] border border-zinc-800 rounded-xl text-xs text-white font-medium focus:outline-none focus:border-blue-500"
+            className="px-3 py-2 bg-[#0a0c12] border border-white/[0.08] rounded-xl text-xs text-white font-medium focus:outline-none focus:border-indigo-400/60"
           >
             <option value="all">All Clusters ({buildings.length})</option>
             {allClusters
@@ -351,7 +351,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
           {customClusters.length > 0 && (
             <button
               onClick={() => setIsManageClustersOpen(true)}
-              className="px-2.5 py-2 bg-zinc-900 hover:bg-zinc-800 text-slate-300 hover:text-white rounded-xl text-xs font-medium border border-zinc-700 transition-colors shrink-0 cursor-pointer"
+              className="px-2.5 py-2 bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white rounded-xl text-xs font-medium border border-white/[0.09] transition-colors shrink-0 cursor-pointer"
               title="Manage custom area clusters"
             >
               Manage Clusters
@@ -359,13 +359,13 @@ export const BuildingList: React.FC<BuildingListProps> = ({
           )}
 
           {/* Occupancy Filter Tabs */}
-          <div className="flex items-center gap-1 bg-[#111113] p-1 rounded-xl border border-zinc-800 shrink-0">
+          <div className="flex items-center gap-1 bg-[#0a0c12] p-1 rounded-xl border border-white/[0.08] shrink-0">
             <button
               type="button"
               onClick={() => setOccupancyFilter('all')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 occupancyFilter === 'all'
-                  ? 'bg-blue-600 text-white font-black shadow-sm'
+                  ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 font-black shadow-sm'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -399,7 +399,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
 
       {/* Buildings Grid */}
       {filteredBuildings.length === 0 ? (
-        <div className="bg-[#18181b] border border-zinc-800 rounded-2xl p-10 text-center text-slate-400">
+        <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-10 text-center text-slate-400">
           <Building2 className="w-10 h-10 mx-auto mb-2 text-slate-600" />
           <p className="font-semibold text-sm text-slate-300">No buildings found</p>
           <p className="text-xs text-slate-500 mt-1">
@@ -415,22 +415,22 @@ export const BuildingList: React.FC<BuildingListProps> = ({
             return (
               <div
                 key={b.id}
-                className="bg-[#18181b] border border-zinc-800 rounded-2xl p-5 shadow-lg shadow-black/20 hover:border-slate-600/60 transition-all flex flex-col justify-between"
+                className="bg-[#0e1017] border border-white/[0.08] rounded-2xl p-5 shadow-lg shadow-black/20 hover:border-slate-600/60 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-orange-500/20 flex items-center justify-center text-blue-400">
+                    <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-orange-500/20 flex items-center justify-center text-indigo-300">
                       <Building2 className="w-5 h-5" />
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-800 text-slate-200 border border-zinc-700">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/[0.05] text-slate-200 border border-white/[0.10]">
                         {buildingCustomers.length} Customers
                       </span>
                       {!isReadOnly && (
                         <>
                           <button
                             onClick={() => handleOpenEdit(b)}
-                            className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-slate-400 hover:text-blue-400 border border-zinc-700 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-indigo-300 border border-white/[0.09] transition-colors cursor-pointer"
                             title="Edit Building & Area Cluster"
                           >
                             <Pencil className="w-3.5 h-3.5" />
@@ -442,7 +442,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                                   onDeleteBuilding(b.id);
                                 }
                               }}
-                              className="p-1.5 rounded-lg bg-zinc-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-slate-700 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-slate-700 transition-colors cursor-pointer"
                               title="Delete Building"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -474,7 +474,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                 </div>
 
                 {/* Customers preview in building */}
-                <div className="mt-4 pt-4 border-t border-zinc-800">
+                <div className="mt-4 pt-4 border-t border-slate-800">
                   <div className="text-[11px] font-semibold text-slate-400 mb-2 flex items-center gap-1">
                     <Users className="w-3 h-3 text-slate-500" />
                     <span>Resident Customers:</span>
@@ -490,7 +490,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                         </div>
                       ))}
                       {buildingCustomers.length > 3 && (
-                        <div className="text-[10px] text-blue-400 font-semibold pt-1">
+                        <div className="text-[10px] text-indigo-300 font-semibold pt-1">
                           + {buildingCustomers.length - 3} more residents
                         </div>
                       )}
@@ -506,7 +506,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
       {/* Add / Edit Building Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#18181b] border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+          <div className="bg-[#0e1017] border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-bold text-white">
                 {editingBuilding ? `Edit Building: ${editingBuilding.name}` : 'Add New Building'}
@@ -529,7 +529,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Falaknaz, Al Wasl R Block"
-                  className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500 font-medium"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60 font-medium"
                 />
               </div>
 
@@ -547,7 +547,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                         setIsCustomArea(false);
                       }
                     }}
-                    className="text-[11px] text-blue-400 hover:text-blue-300 font-bold underline flex items-center gap-1 cursor-pointer transition-colors"
+                    className="text-[11px] text-indigo-300 hover:text-indigo-200 font-bold underline flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     {isCustomArea ? '← Select from list' : '+ Type Custom Area'}
                   </button>
@@ -565,26 +565,26 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                           setArea(e.target.value);
                         }
                       }}
-                      className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500 font-medium"
+                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60 font-medium"
                     >
                       {allClusters.map((cluster) => (
                         <option key={cluster} value={cluster}>
                           {cluster}
                         </option>
                       ))}
-                      <option value="__NEW_CUSTOM__" className="text-blue-400 font-bold">
+                      <option value="__NEW_CUSTOM__" className="text-indigo-300 font-bold">
                         ➕ + Type / Add New Area Cluster...
                       </option>
                     </select>
                     <p className="text-[10px] text-slate-400">
-                      Choose from existing clusters, or click <span className="text-blue-400 font-semibold cursor-pointer underline" onClick={() => setIsCustomArea(true)}>+ Type Custom Area</span> to add anything.
+                      Choose from existing clusters, or click <span className="text-indigo-300 font-semibold cursor-pointer underline" onClick={() => setIsCustomArea(true)}>+ Type Custom Area</span> to add anything.
                     </p>
                   </div>
                 ) : (
-                  <div className="space-y-2 p-3 bg-[#111113]/90 border border-blue-500/30 rounded-xl">
+                  <div className="space-y-2 p-3 bg-slate-900/90 border border-indigo-400/35 rounded-xl">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-blue-400 font-bold flex items-center gap-1">
-                        <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                      <span className="text-indigo-300 font-bold flex items-center gap-1">
+                        <Sparkles className="w-3.5 h-3.5 text-indigo-300" />
                         <span>Enter Custom Area Cluster:</span>
                       </span>
                       <button
@@ -620,7 +620,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="e.g. Near ADCB Metro Station, Karama"
-                  className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -631,7 +631,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                   value={passcode}
                   onChange={(e) => setPasscode(e.target.value)}
                   placeholder="e.g. 4695#"
-                  className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-blue-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-indigo-400/60"
                 />
               </div>
 
@@ -639,13 +639,13 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-slate-700 text-slate-300 font-semibold transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-md shadow-none transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold shadow-md shadow-indigo-500/20 transition-colors cursor-pointer"
                 >
                   {editingBuilding ? 'Update Building' : 'Save Building'}
                 </button>
@@ -658,7 +658,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
       {/* Manage Custom Clusters Modal */}
       {isManageClustersOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#18181b] border border-slate-700 rounded-2xl w-full max-w-sm p-6 shadow-2xl space-y-4">
+          <div className="bg-[#0e1017] border border-slate-700 rounded-2xl w-full max-w-sm p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-white">Custom Area Clusters</h3>
               <button
@@ -680,7 +680,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                 customClusters.map((cluster) => (
                   <div
                     key={cluster}
-                    className="flex items-center justify-between p-2 rounded-xl bg-[#111113] border border-zinc-800 text-xs text-white"
+                    className="flex items-center justify-between p-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white"
                   >
                     <span className="font-medium truncate mr-2">{cluster}</span>
                     <button
@@ -698,7 +698,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
             <div className="pt-2 flex justify-end">
               <button
                 onClick={() => setIsManageClustersOpen(false)}
-                className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-bold transition-colors cursor-pointer"
               >
                 Done
               </button>
@@ -710,7 +710,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
       {/* Delete All Empty Buildings Confirmation Modal */}
       {isDeleteEmptyModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#18181b] border border-rose-500/50 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-[#0e1017] border border-rose-500/50 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
                 <Trash2 className="w-6 h-6" />
@@ -721,7 +721,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
               </div>
             </div>
 
-            <div className="bg-[#111113]/90 border border-zinc-800 rounded-xl p-3.5 space-y-2 text-xs text-slate-300">
+            <div className="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3.5 space-y-2 text-xs text-slate-300">
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">Total Buildings:</span>
                 <span className="font-mono font-bold text-white">{buildings.length}</span>
@@ -734,7 +734,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                 <span>Buildings to Keep (With Residents):</span>
                 <span className="font-mono">{occupiedBuildings.length}</span>
               </div>
-              <p className="text-[11px] text-slate-400 pt-2 border-t border-zinc-800">
+              <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-800">
                 All {occupiedBuildings.length} buildings with active residents will remain 100% safe and untouched.
               </p>
             </div>
@@ -744,7 +744,7 @@ export const BuildingList: React.FC<BuildingListProps> = ({
                 type="button"
                 onClick={() => setIsDeleteEmptyModalOpen(false)}
                 disabled={isDeletingEmpty}
-                className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
               >
                 Cancel
               </button>

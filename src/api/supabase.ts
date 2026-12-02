@@ -3,7 +3,7 @@
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { OfflineStorage, DEFAULT_BUSINESS } from './offlineStorage';
-import { Customer, Building, Room, MealPlan, MealAttendance, Invoice, Payment, BusinessSettings, DashboardMetrics, Vendor, VendorTransaction, VendorPayment } from '../types';
+import { Customer, Building, Room, MealPlan, Invoice, Payment, BusinessSettings, DashboardMetrics, Vendor, VendorTransaction, VendorPayment } from '../types';
 import { generateUUID, isValidUUID } from '../utils/uuid';
 
 // Built-in Internal Supabase Cloud Credentials from environment variables (.env)
@@ -893,55 +893,6 @@ export async function deletePayment(id: string): Promise<boolean> {
 }
 
 // ==========================================
-// MEAL ATTENDANCE
-// ==========================================
-export async function fetchMealAttendance(date?: string): Promise<MealAttendance[]> {
-  const client = getSupabaseClient();
-  if (!client) return OfflineStorage.getMealAttendance(date);
-  try {
-    let query = client.from('meal_attendance').select('*');
-    if (date) {
-      query = query.eq('attendance_date', date);
-    }
-    const { data, error } = await query;
-    if (error || !data) return OfflineStorage.getMealAttendance(date);
-    if (!date) {
-      OfflineStorage.setMealAttendance(data as MealAttendance[]);
-    } else {
-      const existing = OfflineStorage.getMealAttendance().filter((r) => r.attendance_date !== date);
-      OfflineStorage.setMealAttendance([...existing, ...(data as MealAttendance[])]);
-    }
-    return data as MealAttendance[];
-  } catch {
-    return OfflineStorage.getMealAttendance(date);
-  }
-}
-
-export async function saveMealAttendance(record: Partial<MealAttendance>): Promise<MealAttendance> {
-  const local = OfflineStorage.saveMealAttendanceRecord(record);
-  const client = getSupabaseClient();
-  if (client && isValidUUID(local.customer_id)) {
-    try {
-      const payload = {
-        id: local.id,
-        business_id: local.business_id || DEFAULT_BUSINESS.id,
-        customer_id: local.customer_id,
-        attendance_date: local.attendance_date,
-        meal_type: local.meal_type,
-        status: local.status,
-        notes: local.notes || null,
-      };
-      await client
-        .from('meal_attendance')
-        .upsert(payload, { onConflict: 'business_id,customer_id,attendance_date,meal_type' });
-    } catch (err) {
-      console.error('Cloud sync error saving meal attendance:', err);
-    }
-  }
-  return local;
-}
-
-// ==========================================
 // DASHBOARD METRICS
 // ==========================================
 export async function fetchDashboardMetrics(
@@ -1212,7 +1163,6 @@ export interface RealtimeSyncHandlers {
   onPaymentChange?: (event: 'INSERT' | 'UPDATE' | 'DELETE', payment: Payment, oldId?: string) => void;
   onInvoiceChange?: (event: 'INSERT' | 'UPDATE' | 'DELETE', invoice: Invoice, oldId?: string) => void;
   onBuildingChange?: (event: 'INSERT' | 'UPDATE' | 'DELETE', building: Building, oldId?: string) => void;
-  onAttendanceChange?: (event: 'INSERT' | 'UPDATE' | 'DELETE', attendance: MealAttendance, oldId?: string) => void;
   onLicenseChange?: (isLocked: boolean, reason?: string) => void;
   onVendorChange?: (event: 'INSERT' | 'UPDATE' | 'DELETE', vendor: Vendor, oldId?: string) => void;
   onVendorTransactionChange?: (event: 'INSERT' | 'UPDATE' | 'DELETE', tx: VendorTransaction, oldId?: string) => void;
@@ -1309,18 +1259,6 @@ function ensureSharedRealtimeChannel(client: SupabaseClient): void {
           const oldRecord = payload.old as { id?: string };
           activeSyncHandlers.forEach((h) => {
             try { h.onBuildingChange?.(event, newRecord, oldRecord?.id); } catch (e) { console.error(e); }
-          });
-        }
-      )
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'meal_attendance' },
-        (payload) => {
-          const event = payload.eventType as 'INSERT' | 'UPDATE' | 'DELETE';
-          const newRecord = payload.new as MealAttendance;
-          const oldRecord = payload.old as { id?: string };
-          activeSyncHandlers.forEach((h) => {
-            try { h.onAttendanceChange?.(event, newRecord, oldRecord?.id); } catch (e) { console.error(e); }
           });
         }
       )

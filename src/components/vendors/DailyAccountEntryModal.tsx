@@ -179,11 +179,11 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#18181b] border border-zinc-800 rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl shadow-black/90 overflow-hidden">
+      <div className="bg-[#0e1017] border border-slate-700/80 rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl shadow-black/90 overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-zinc-800 flex items-center justify-between bg-[#111827]">
+        <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-[#111827]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
               <Calculator className="w-5 h-5" />
             </div>
             <div>
@@ -197,21 +197,21 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Transaction Type Selector: Meal Service vs Ordinary Supplier Purchase */}
-        <div className="px-6 pt-4 pb-1 bg-[#111113] border-b border-zinc-800 flex gap-2">
+        <div className="px-6 pt-4 pb-1 bg-[#0a0c12] border-b border-slate-800 flex gap-2">
           <button
             type="button"
             onClick={() => setTransactionType('daily_meal_entry')}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 border transition-all ${
               transactionType === 'daily_meal_entry'
-                ? 'bg-amber-500/20 text-blue-300 border-blue-500/30 shadow-sm'
-                : 'bg-[#111113] text-slate-400 border-zinc-800 hover:text-white'
+                ? 'bg-amber-500/20 text-indigo-200 border-indigo-400/35 shadow-sm'
+                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'
             }`}
           >
             <Utensils className="w-3.5 h-3.5" />
@@ -224,7 +224,7 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 border transition-all ${
               transactionType === 'supplier_purchase'
                 ? 'bg-sky-500/20 text-sky-300 border-sky-500/40 shadow-sm'
-                : 'bg-[#111113] text-slate-400 border-zinc-800 hover:text-white'
+                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'
             }`}
           >
             <ShoppingCart className="w-3.5 h-3.5" />
@@ -242,7 +242,7 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
                 value={vendorId}
                 onChange={(e) => handleVendorChange(e.target.value)}
                 required
-                className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-indigo-400/60"
               >
                 <option value="">Select Vendor...</option>
                 {vendors.map(v => (
@@ -260,17 +260,17 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-indigo-400/60"
               />
             </div>
           </div>
 
           {/* Meal Service Quantities & Contract Rates */}
           {transactionType === 'daily_meal_entry' ? (
-            <div className="p-4 rounded-xl bg-[#111113]/90 border border-zinc-800 space-y-3">
+            <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-white text-xs flex items-center gap-1.5">
-                  <Utensils className="w-4 h-4 text-blue-400" />
+                  <Utensils className="w-4 h-4 text-indigo-300" />
                   <span>Daily Meal Quantities &amp; Rates (AED)</span>
                 </span>
                 <span className="text-[10px] text-slate-400">Automated calculation</span>
@@ -278,8 +278,8 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
 
               <div className="grid grid-cols-3 gap-3">
                 {/* Breakfast */}
-                <div className="p-3 rounded-lg bg-slate-950 border border-zinc-800">
-                  <label className="block text-blue-300 font-bold mb-1">Breakfast (BF)</label>
+                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
+                  <label className="block text-indigo-200 font-bold mb-1">Breakfast (BF)</label>
                   <div className="space-y-1.5">
                     <div>
                       <span className="text-[10px] text-slate-400">Qty:</span>
@@ -288,7 +288,7 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
                         min="0"
                         value={breakfastQty}
                         onChange={(e) => setBreakfastQty(parseInt(e.target.value) || 0)}
-                        className="w-full px-2.5 py-1.5 bg-[#111113] border border-slate-700 rounded-lg text-white font-mono font-bold"
+                        className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono font-bold"
                       />
                     </div>
                     <div>
@@ -299,17 +299,17 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
                         min="0"
                         value={breakfastRate}
                         onChange={(e) => setBreakfastRate(parseFloat(e.target.value) || 0)}
-                        className="w-full px-2.5 py-1.5 bg-[#111113] border border-slate-700 rounded-lg text-blue-300 font-mono text-xs"
+                        className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-indigo-200 font-mono text-xs"
                       />
                     </div>
-                    <div className="text-[10px] text-slate-400 text-right font-mono font-semibold pt-1 border-t border-zinc-800">
+                    <div className="text-[10px] text-slate-400 text-right font-mono font-semibold pt-1 border-t border-slate-800">
                       = {formatVendorAED(roundVendorCurrency(breakfastQty * breakfastRate))}
                     </div>
                   </div>
                 </div>
 
                 {/* Lunch */}
-                <div className="p-3 rounded-lg bg-slate-950 border border-zinc-800">
+                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
                   <label className="block text-emerald-300 font-bold mb-1">Lunch (LN)</label>
                   <div className="space-y-1.5">
                     <div>
@@ -319,7 +319,7 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
                         min="0"
                         value={lunchQty}
                         onChange={(e) => setLunchQty(parseInt(e.target.value) || 0)}
-                        className="w-full px-2.5 py-1.5 bg-[#111113] border border-slate-700 rounded-lg text-white font-mono font-bold"
+                        className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono font-bold"
                       />
                     </div>
                     <div>
@@ -330,17 +330,17 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
                         min="0"
                         value={lunchRate}
                         onChange={(e) => setLunchRate(parseFloat(e.target.value) || 0)}
-                        className="w-full px-2.5 py-1.5 bg-[#111113] border border-slate-700 rounded-lg text-emerald-300 font-mono text-xs"
+                        className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-emerald-300 font-mono text-xs"
                       />
                     </div>
-                    <div className="text-[10px] text-slate-400 text-right font-mono font-semibold pt-1 border-t border-zinc-800">
+                    <div className="text-[10px] text-slate-400 text-right font-mono font-semibold pt-1 border-t border-slate-800">
                       = {formatVendorAED(roundVendorCurrency(lunchQty * lunchRate))}
                     </div>
                   </div>
                 </div>
 
                 {/* Dinner */}
-                <div className="p-3 rounded-lg bg-slate-950 border border-zinc-800">
+                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
                   <label className="block text-sky-300 font-bold mb-1">Dinner (DN)</label>
                   <div className="space-y-1.5">
                     <div>
@@ -350,7 +350,7 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
                         min="0"
                         value={dinnerQty}
                         onChange={(e) => setDinnerQty(parseInt(e.target.value) || 0)}
-                        className="w-full px-2.5 py-1.5 bg-[#111113] border border-slate-700 rounded-lg text-white font-mono font-bold"
+                        className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono font-bold"
                       />
                     </div>
                     <div>
@@ -361,27 +361,27 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
                         min="0"
                         value={dinnerRate}
                         onChange={(e) => setDinnerRate(parseFloat(e.target.value) || 0)}
-                        className="w-full px-2.5 py-1.5 bg-[#111113] border border-slate-700 rounded-lg text-sky-300 font-mono text-xs"
+                        className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-sky-300 font-mono text-xs"
                       />
                     </div>
-                    <div className="text-[10px] text-slate-400 text-right font-mono font-semibold pt-1 border-t border-zinc-800">
+                    <div className="text-[10px] text-slate-400 text-right font-mono font-semibold pt-1 border-t border-slate-800">
                       = {formatVendorAED(roundVendorCurrency(dinnerQty * dinnerRate))}
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-zinc-800">
+              <div className="flex items-center justify-between pt-2 border-t border-slate-800">
                 <span className="text-slate-400 text-[11px]">
                   Total Meal Count: <strong className="text-white">{breakfastQty + lunchQty + dinnerQty} Meals</strong>
                 </span>
-                <span className="text-sm font-black text-blue-400 font-mono">
+                <span className="text-sm font-black text-indigo-300 font-mono">
                   Subtotal: {formatVendorAED(mealCharges)}
                 </span>
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded-xl bg-[#111113]/90 border border-zinc-800 space-y-3">
+            <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
               <label className="block text-slate-300 font-bold mb-1">Purchase Invoice Subtotal (AED) *</label>
               <input
                 type="number"
@@ -405,7 +405,7 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="e.g. Regular Tiffin + Biryani special"
-                className="w-full px-3.5 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white"
+                className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white"
               />
             </div>
 
@@ -416,13 +416,13 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
                 value={referenceNo}
                 onChange={(e) => setReferenceNo(e.target.value)}
                 placeholder="e.g. DN-2026-1049"
-                className="w-full px-3.5 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono"
+                className="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono"
               />
             </div>
           </div>
 
           {/* Additional Charges & Discounts */}
-          <div className="p-4 rounded-xl bg-[#111113]/50 border border-zinc-800 space-y-3">
+          <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-3">
             <span className="font-bold text-white text-xs block">Additional Charges &amp; Deductions (AED)</span>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               <div>
@@ -488,7 +488,7 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
           </div>
 
           {/* Payment Made on this Date */}
-          <div className="p-4 rounded-xl bg-[#111113] border border-zinc-800 space-y-3">
+          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-bold text-white text-xs flex items-center gap-1.5">
                 <DollarSign className="w-4 h-4 text-emerald-400" />
@@ -540,12 +540,12 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
           </div>
 
           {/* Accounting Reconciliation Summary Bar */}
-          <div className="p-4 rounded-xl bg-gradient-to-r from-slate-900 to-slate-950 border border-blue-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="p-4 rounded-xl bg-gradient-to-r from-slate-900 to-slate-950 border border-indigo-400/30 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
                 Total Transaction Charges
               </span>
-              <span className="text-xl sm:text-2xl font-black text-blue-400 font-mono">
+              <span className="text-xl sm:text-2xl font-black text-indigo-300 font-mono">
                 {formatVendorAED(totalCharges)}
               </span>
               <span className="text-[10px] text-slate-400 block mt-0.5">
@@ -569,18 +569,18 @@ export const DailyAccountEntryModal: React.FC<DailyAccountEntryModalProps> = ({
           </div>
 
           {/* Footer buttons */}
-          <div className="pt-4 border-t border-zinc-800 flex items-center justify-between">
+          <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-slate-400 hover:text-white rounded-xl hover:bg-zinc-800 font-semibold"
+              className="px-4 py-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 font-semibold"
             >
               Cancel
             </button>
 
             <button
               type="submit"
-              className="px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black shadow-lg shadow-none transition-colors"
+              className="px-6 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-black shadow-lg shadow-indigo-500/20 transition-colors"
             >
               {initialTransaction ? 'Update Daily Entry' : 'Save Daily Account Entry'}
             </button>

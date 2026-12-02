@@ -1,52 +1,19 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { CheckCircle2, XCircle, MinusCircle, Search, FileSpreadsheet } from 'lucide-react';
-import { Customer, AttendanceStatus, MealAttendance } from '../../types';
+import React, { useState } from 'react';
+import { Calendar, CheckCircle2, XCircle, MinusCircle, Search, Download, FileSpreadsheet } from 'lucide-react';
+import { Customer, AttendanceStatus } from '../../types';
 import { exportDeliverySheetToExcel } from '../../utils/excelService';
 import { getCustomerCancellationNotice } from '../../utils/cancellationService';
 import { formatDateDDMMMYYYY } from '../../utils/dateFormatter';
-import { OfflineStorage } from '../../api/offlineStorage';
-import { fetchMealAttendance, saveMealAttendance } from '../../api/supabase';
 
 interface AttendanceSheetProps {
   customers: Customer[];
-  attendanceRecords?: MealAttendance[];
-  onSaveAttendance?: (record: Partial<MealAttendance>) => Promise<void> | void;
 }
 
-export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
-  customers,
-  attendanceRecords,
-  onSaveAttendance,
-}) => {
+export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({ customers }) => {
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [mealType, setMealType] = useState<'breakfast' | 'lunch' | 'dinner'>('lunch');
   const [searchTerm, setSearchTerm] = useState('');
-  const [localRecords, setLocalRecords] = useState<MealAttendance[]>(() =>
-    attendanceRecords || OfflineStorage.getMealAttendance()
-  );
-
-  useEffect(() => {
-    if (attendanceRecords) {
-      setLocalRecords(attendanceRecords);
-    } else {
-      fetchMealAttendance(selectedDate)
-        .then((rows) => {
-          setLocalRecords((prev) => {
-            const others = prev.filter((r) => r.attendance_date !== selectedDate);
-            return [...others, ...rows];
-          });
-        })
-        .catch(() => {});
-    }
-  }, [attendanceRecords, selectedDate]);
-
-  const attendanceMap = useMemo(() => {
-    const map: Record<string, AttendanceStatus> = {};
-    for (const r of localRecords) {
-      map[`${r.attendance_date}_${r.meal_type}_${r.customer_id}`] = r.status;
-    }
-    return map;
-  }, [localRecords]);
+  const [attendance, setAttendance] = useState<Record<string, AttendanceStatus>>({});
 
   // Filter customers who receive this meal
   const activeCustomers = customers.filter((c) => {
@@ -67,55 +34,23 @@ export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
     return true;
   });
 
-  const getStatus = (customerId: string): AttendanceStatus | null => {
-    return attendanceMap[`${selectedDate}_${mealType}_${customerId}`] || null;
+  const getStatus = (customerId: string): AttendanceStatus => {
+    return attendance[`${selectedDate}_${mealType}_${customerId}`] || 'present';
   };
 
-  const setStatus = async (customerId: string, status: AttendanceStatus) => {
-    const record: Partial<MealAttendance> = {
-      customer_id: customerId,
-      attendance_date: selectedDate,
-      meal_type: mealType,
-      status,
-    };
+  const setStatus = (customerId: string, status: AttendanceStatus) => {
+    setAttendance((prev) => ({
+      ...prev,
+      [`${selectedDate}_${mealType}_${customerId}`]: status,
+    }));
+  };
 
-    setLocalRecords((prev) => {
-      const idx = prev.findIndex(
-        (r) =>
-          r.customer_id === customerId &&
-          r.attendance_date === selectedDate &&
-          r.meal_type === mealType
-      );
-      if (idx !== -1) {
-        const next = [...prev];
-        next[idx] = { ...next[idx], status };
-        return next;
-      }
-      return [
-        ...prev,
-        {
-          id: `att-${Date.now()}-${customerId}`,
-          business_id: '',
-          customer_id: customerId,
-          attendance_date: selectedDate,
-          meal_type: mealType,
-          status,
-          created_at: new Date().toISOString(),
-        },
-      ];
+  const markAll = (status: AttendanceStatus) => {
+    const updated = { ...attendance };
+    activeCustomers.forEach((c) => {
+      updated[`${selectedDate}_${mealType}_${c.id}`] = status;
     });
-
-    if (onSaveAttendance) {
-      await onSaveAttendance(record);
-    } else {
-      await saveMealAttendance(record);
-    }
-  };
-
-  const markAll = async (status: AttendanceStatus) => {
-    for (const c of activeCustomers) {
-      await setStatus(c.id, status);
-    }
+    setAttendance(updated);
   };
 
   const presentCount = activeCustomers.filter((c) => getStatus(c.id) === 'present').length;
@@ -133,7 +68,7 @@ export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
         <div className="flex items-center gap-3">
           <button
             onClick={() => exportDeliverySheetToExcel(customers, 'xlsx')}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-200 text-xs font-semibold border border-zinc-800 transition-colors shadow-sm"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-semibold border border-slate-700/60 transition-colors shadow-sm"
           >
             <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
             <span>Export Delivery Run Sheet (.xlsx)</span>
@@ -144,9 +79,9 @@ export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="px-3.5 py-2 bg-[#111113] border border-zinc-800 rounded-xl text-xs text-white focus:outline-none focus:border-blue-500 font-mono"
+              className="px-3.5 py-2 bg-slate-900 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-400/60 font-mono"
             />
-            <span className="px-2.5 py-1.5 rounded-xl bg-zinc-800 border border-zinc-800 text-xs font-mono font-bold text-blue-400">
+            <span className="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700/80 text-xs font-mono font-bold text-indigo-300">
               {formatDateDDMMMYYYY(selectedDate)}
             </span>
           </div>
@@ -161,7 +96,7 @@ export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
       </div>
 
       {/* Meal Selection Tabs & Stats */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-[#18181b] border border-zinc-800 rounded-2xl p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-[#0e1017] border border-white/[0.08] rounded-2xl p-4">
         <div className="flex items-center gap-2">
           {(['breakfast', 'lunch', 'dinner'] as const).map((m) => (
             <button
@@ -169,8 +104,8 @@ export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
               onClick={() => setMealType(m)}
               className={`px-4 py-2 rounded-xl text-xs font-bold capitalize transition-all ${
                 mealType === m
-                  ? 'bg-blue-600 text-white shadow-md shadow-none'
-                  : 'text-slate-400 hover:text-white bg-zinc-800/60'
+                  ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 shadow-md shadow-indigo-500/20'
+                  : 'text-slate-400 hover:text-white bg-slate-800/60'
               }`}
             >
               {m}
@@ -192,8 +127,8 @@ export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
       </div>
 
       {/* Attendance Table */}
-      <div className="bg-[#18181b] border border-zinc-800 rounded-2xl overflow-hidden shadow-lg shadow-black/20">
-        <div className="p-4 border-b border-zinc-800 flex items-center gap-3">
+      <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl overflow-hidden shadow-lg shadow-black/20">
+        <div className="p-4 border-b border-slate-800 flex items-center gap-3">
           <Search className="w-4 h-4 text-slate-400" />
           <input
             type="text"
@@ -207,7 +142,7 @@ export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-[#111113] text-slate-300 border-b border-zinc-800 text-xs uppercase tracking-wider font-bold">
+              <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-700/80 text-xs uppercase tracking-wider font-bold">
                 <th className="py-4 px-5">Code</th>
                 <th className="py-4 px-5">Customer</th>
                 <th className="py-4 px-5">Building &amp; Apt</th>
@@ -226,8 +161,8 @@ export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
                 activeCustomers.map((c) => {
                   const currentStatus = getStatus(c.id);
                   return (
-                    <tr key={c.id} className="hover:bg-zinc-800/40 transition-colors">
-                      <td className="py-4 px-5 font-mono font-extrabold text-blue-400 text-sm whitespace-nowrap">{c.customer_code}</td>
+                    <tr key={c.id} className="hover:bg-slate-800/40 transition-colors">
+                      <td className="py-4 px-5 font-mono font-extrabold text-indigo-300 text-sm whitespace-nowrap">{c.customer_code}</td>
                       <td className="py-4 px-5">
                         <div className="font-extrabold text-white text-base tracking-tight flex items-center gap-2 flex-wrap">
                           <span>{c.full_name}</span>
@@ -253,7 +188,7 @@ export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
                         {c.dietary_preferences || '-'}
                       </td>
                       <td className="py-4 px-5 text-center">
-                        <div className="inline-flex items-center gap-1.5 bg-[#111113]/90 p-1.5 rounded-xl border border-slate-750 shadow-inner">
+                        <div className="inline-flex items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-750 shadow-inner">
                           <button
                             onClick={() => setStatus(c.id, 'present')}
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold text-xs transition-colors ${

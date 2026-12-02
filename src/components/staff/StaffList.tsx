@@ -18,18 +18,18 @@ export const StaffList: React.FC = () => {
 
         <button
           onClick={() => alert('To invite staff, create their Supabase login and assign role under business_members.')}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-none transition-colors"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-bold shadow-md shadow-indigo-500/20 transition-colors"
         >
           <UserPlus className="w-4 h-4 text-slate-950" />
           <span>Invite Staff</span>
         </button>
       </div>
 
-      <div className="bg-[#18181b] border border-zinc-800 rounded-2xl overflow-hidden shadow-lg shadow-black/20">
+      <div className="bg-[#0e1017] border border-white/[0.08] rounded-2xl overflow-hidden shadow-lg shadow-black/20">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#111113]/60 text-slate-400 border-b border-zinc-800">
+              <tr className="bg-slate-900/60 text-slate-400 border-b border-slate-800">
                 <th className="py-3.5 px-4 font-semibold">Staff Member</th>
                 <th className="py-3.5 px-4 font-semibold">Assigned Role</th>
                 <th className="py-3.5 px-4 font-semibold">Contact Email</th>
@@ -39,13 +39,13 @@ export const StaffList: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-slate-850">
               {staffMembers.map((s) => (
-                <tr key={s.id} className="hover:bg-zinc-800/40 transition-colors">
+                <tr key={s.id} className="hover:bg-slate-800/40 transition-colors">
                   <td className="py-3.5 px-4 font-bold text-white flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-blue-400" />
+                    <ShieldCheck className="w-4 h-4 text-indigo-300" />
                     <span>{s.name}</span>
                   </td>
                   <td className="py-3.5 px-4 font-semibold text-slate-300">
-                    <span className="px-2.5 py-1 rounded-full bg-zinc-800 border border-slate-700 text-[10px] text-blue-300 uppercase">
+                    <span className="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[10px] text-indigo-200 uppercase">
                       {s.role}
                     </span>
                   </td>

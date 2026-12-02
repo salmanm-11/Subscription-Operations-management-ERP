@@ -868,11 +868,11 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
       <div
-        className="bg-[#0f172a] border border-zinc-800 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden relative"
+        className="bg-[#0f172a] border border-slate-700/80 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header */}
-        <div className="px-5 py-4 bg-gradient-to-r from-[#16181d] via-[#1a233a] to-[#16181d] border-b border-zinc-800 flex items-center justify-between gap-4 shrink-0">
+        <div className="px-5 py-4 bg-gradient-to-r from-[#16181d] via-[#1a233a] to-[#16181d] border-b border-slate-800 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3.5 min-w-0">
             {/* Avatar Badge with Customer Code (Auto-sizing cleanly on single line) */}
             <div className="min-w-[64px] px-2.5 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 font-black text-sm tracking-tight shadow-lg shrink-0 whitespace-nowrap">
@@ -893,10 +893,10 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                       : activeCustomer.status === 'trial'
                       ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
                       : activeCustomer.status === 'paused'
-                      ? 'bg-blue-500/10 text-blue-300 border-blue-500/30'
+                      ? 'bg-indigo-500/15 text-indigo-200 border-indigo-400/30'
                       : (activeCustomer.status === 'left' || activeCustomer.status === 'cancelled')
                       ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
-                      : 'bg-zinc-800 text-slate-400 border-slate-700'
+                      : 'bg-slate-800 text-slate-400 border-slate-700'
                   }`}
                 >
                   {(activeCustomer.status === 'left' || activeCustomer.status === 'cancelled') ? 'cancelled' : activeCustomer.status}
@@ -909,7 +909,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                       activeCustomer.payment_rating === 'Good'
                         ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25'
                         : activeCustomer.payment_rating === 'Late payer'
-                        ? 'bg-blue-500/10 text-blue-400 border-amber-500/25'
+                        ? 'bg-indigo-500/10 text-indigo-300 border-amber-500/25'
                         : 'bg-rose-500/10 text-rose-400 border-rose-500/25'
                     }`}
                   >
@@ -919,7 +919,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
               </div>
 
               <div className="flex items-center gap-3 text-xs text-slate-400 mt-1 flex-wrap">
-                <span className="font-mono text-blue-400 font-semibold">
+                <span className="font-mono text-indigo-300 font-semibold">
                   ID: #{activeCustomer.customer_code}
                 </span>
                 <span>•</span>
@@ -937,7 +937,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenDueModal('joining')}
-                      className="p-1 rounded hover:bg-zinc-800 text-slate-400 hover:text-blue-400 transition-colors cursor-pointer"
+                      className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-indigo-300 transition-colors cursor-pointer"
                       title="Edit Joining Date"
                     >
                       <Edit3 className="w-3 h-3" />
@@ -975,7 +975,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={handleUndoPause}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-slate-750 text-rose-300 text-xs font-bold border border-rose-500/30 transition-colors shadow-sm cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-rose-300 text-xs font-bold border border-rose-500/30 transition-colors shadow-sm cursor-pointer"
                       title="Undo pause: restore status back to Active"
                     >
                       <RotateCcw className="w-3.5 h-3.5 text-rose-400" />
@@ -986,10 +986,10 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={handlePauseCustomer}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 text-xs font-bold border border-blue-500/30 transition-colors shadow-sm cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 text-xs font-bold border border-indigo-400/35 transition-colors shadow-sm cursor-pointer"
                     title="Pause meal service while customer is away or abroad"
                   >
-                    <Plane className="w-3.5 h-3.5 text-blue-400" />
+                    <Plane className="w-3.5 h-3.5 text-indigo-300" />
                     <span>Pause (Vacation)</span>
                   </button>
                 ) : null}
@@ -999,10 +999,10 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     onClose();
                     onEdit(activeCustomer);
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-200 text-xs font-semibold border border-zinc-800 transition-colors shadow-sm cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-semibold border border-slate-700/80 transition-colors shadow-sm cursor-pointer"
                   title="Edit Profile"
                 >
-                  <Edit className="w-3.5 h-3.5 text-blue-400" />
+                  <Edit className="w-3.5 h-3.5 text-indigo-300" />
                   <span className="hidden sm:inline">Edit Profile</span>
                 </button>
 
@@ -1021,7 +1021,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-xl bg-zinc-900 hover:bg-slate-750 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-750 text-slate-400 hover:text-white transition-colors cursor-pointer"
               title="Close (Esc)"
             >
               <X className="w-5 h-5" />
@@ -1043,7 +1043,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={handleUndoLastAction}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-black text-xs transition-all shadow-md active:scale-95 cursor-pointer"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-black text-xs transition-all shadow-md active:scale-95 cursor-pointer"
                     title={`Undo ${undoActionDescription || 'action'} and restore previous state`}
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -1062,12 +1062,12 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
 
           {/* Scheduled Cancellation / Advance Notice Alert Banner */}
           {cancellationNotice && (
-            <div className="mx-4 mt-3 p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-rose-950/30 border border-blue-500/30 shadow-xl relative shrink-0 animate-fadeIn">
+            <div className="mx-4 mt-3 p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-rose-950/30 border border-indigo-400/35 shadow-xl relative shrink-0 animate-fadeIn">
             {/* Top row: Alert title & countdown badge */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-zinc-800">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-800">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-amber-500/20 text-blue-300 border border-blue-500/30 shrink-0">
-                  <CalendarX className="w-5 h-5 text-blue-400" />
+                <div className="p-2 rounded-xl bg-amber-500/20 text-indigo-200 border border-indigo-400/30 shrink-0">
+                  <CalendarX className="w-5 h-5 text-indigo-300" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
@@ -1082,7 +1082,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   </div>
                   <p className="text-xs text-slate-300 mt-0.5">
                     Customer requested to stop mess service on{' '}
-                    <b className="text-blue-300 font-mono">{cancellationNotice.targetDateDisplay}</b>
+                    <b className="text-indigo-200 font-mono">{cancellationNotice.targetDateDisplay}</b>
                     {cancellationNotice.reason ? ` • Note: "${cancellationNotice.reason}"` : ''}
                   </p>
                 </div>
@@ -1105,7 +1105,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={handleRevokeNotice}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold transition-all cursor-pointer"
                       title="Revoke cancellation notice and continue active service"
                     >
                       <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
@@ -1128,9 +1128,9 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
 
             {/* Mid-Month Pro-Rata Settlement Breakdown */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3">
-              <div className="p-2.5 rounded-xl bg-[#111113] border border-zinc-800">
+              <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
                 <div className="text-[10px] uppercase font-bold text-slate-400">Notice Exit Date</div>
-                <div className="text-xs font-mono font-black text-blue-300 mt-0.5">
+                <div className="text-xs font-mono font-black text-indigo-200 mt-0.5">
                   {cancellationNotice.targetDateDisplay}
                 </div>
                 <div className="text-[10px] text-slate-500">
@@ -1140,7 +1140,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-[#111113] border border-zinc-800">
+              <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
                 <div className="text-[10px] uppercase font-bold text-slate-400">Daily Meal Rate</div>
                 <div className="text-xs font-mono font-black text-white mt-0.5">
                   {formatAED(cancellationNotice.proRata.dailyRate)} / day
@@ -1150,7 +1150,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-[#111113] border border-zinc-800">
+              <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
                 <div className="text-[10px] uppercase font-bold text-slate-400">Active Days in Cycle</div>
                 <div className="text-xs font-mono font-black text-sky-300 mt-0.5">
                   {cancellationNotice.proRata.activeDays} Days
@@ -1158,12 +1158,12 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 <div className="text-[10px] text-slate-500">Served before exit</div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30">
-                <div className="text-[10px] uppercase font-black text-blue-400">Mid-Month Pro-Rata Due</div>
-                <div className="text-sm font-mono font-black text-blue-300 mt-0.5">
+              <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-400/30">
+                <div className="text-[10px] uppercase font-black text-indigo-300">Mid-Month Pro-Rata Due</div>
+                <div className="text-sm font-mono font-black text-indigo-200 mt-0.5">
                   {formatAED(cancellationNotice.proRata.proRataAmount)}
                 </div>
-                <div className="text-[10px] text-blue-400/80 font-medium">Partial cycle settlement</div>
+                <div className="text-[10px] text-indigo-300/80 font-medium">Partial cycle settlement</div>
               </div>
             </div>
           </div>
@@ -1171,16 +1171,16 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
 
         {/* Vacation / Abroad Paused Service Banner */}
         {activeCustomer.status === 'paused' && (
-          <div className="mx-4 mt-3 p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-amber-950/30 border border-blue-500/30 shadow-xl relative shrink-0 animate-fadeIn">
+          <div className="mx-4 mt-3 p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-amber-950/30 border border-indigo-400/35 shadow-xl relative shrink-0 animate-fadeIn">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-amber-500/20 text-blue-300 border border-blue-500/30 shrink-0">
-                  <Plane className="w-5 h-5 text-blue-400" />
+                <div className="p-2 rounded-xl bg-amber-500/20 text-indigo-200 border border-indigo-400/30 shrink-0">
+                  <Plane className="w-5 h-5 text-indigo-300" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-sm font-black text-white">Customer is on Vacation / Abroad</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/25 text-blue-300 border border-blue-500/30 font-mono">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/25 text-indigo-200 border border-indigo-400/35 font-mono">
                       🌴 Meals Paused
                     </span>
                   </div>
@@ -1213,7 +1213,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenDueModal('billed')}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors cursor-pointer"
                     >
                       <span>Custom Dates...</span>
                     </button>
@@ -1234,13 +1234,13 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
         )}
 
         {/* 4 Financial Highlight KPI Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-[#0a0f1d] border-b border-zinc-800/80 shrink-0">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-[#0a0f1d] border-b border-slate-800/80 shrink-0">
           {/* Monthly Plan */}
-          <div className="p-3 rounded-xl bg-zinc-800/50 border border-slate-700/50 flex flex-col justify-between">
+          <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/50 flex flex-col justify-between">
             <div>
               <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center justify-between">
                 <span>Monthly Plan</span>
-                <DollarSign className="w-3.5 h-3.5 text-blue-400" />
+                <DollarSign className="w-3.5 h-3.5 text-indigo-300" />
               </div>
               <div className="text-base sm:text-lg font-black font-mono text-white mt-1">
                 {formatAED(activeCustomer.monthly_rate)}
@@ -1268,7 +1268,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleOpenDueModal('due')}
-                    className="p-1 rounded hover:bg-slate-700/60 text-slate-400 hover:text-blue-400 transition-colors"
+                    className="p-1 rounded hover:bg-slate-700/60 text-slate-400 hover:text-indigo-300 transition-colors"
                     title="Add or Edit Due Balance"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
@@ -1302,10 +1302,10 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleOpenDueModal('due')}
-                  className="flex-1 min-w-[65px] flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold transition-all shadow-sm active:scale-[0.98] cursor-pointer"
+                  className="flex-1 min-w-[65px] flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 text-xs font-bold transition-all shadow-sm active:scale-[0.98] cursor-pointer"
                   title="Add or Edit Outstanding Due Balance"
                 >
-                  <Edit3 className="w-3 h-3 text-blue-400" />
+                  <Edit3 className="w-3 h-3 text-indigo-300" />
                   <span>{overdue > 0 ? 'Edit Due' : 'Add Due'}</span>
                 </button>
               )}
@@ -1313,10 +1313,10 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleViewBill()}
-                className="flex-1 min-w-[70px] flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all shadow-sm active:scale-[0.98] cursor-pointer"
+                className="flex-1 min-w-[70px] flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all shadow-sm active:scale-[0.98] cursor-pointer"
                 title="View itemized bill & monthly period breakdown"
               >
-                <FileText className="w-3 h-3 text-blue-400" />
+                <FileText className="w-3 h-3 text-indigo-300" />
                 <span>View Bill</span>
               </button>
 
@@ -1335,7 +1335,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
           </div>
 
           {/* Payment Made Up To Date */}
-          <div className="p-3 rounded-xl bg-zinc-800/50 border border-slate-700/50 flex flex-col justify-between">
+          <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/50 flex flex-col justify-between">
             <div>
               <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center justify-between">
                 <span>Paid Up To</span>
@@ -1344,7 +1344,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenDueModal('paid')}
-                      className="p-1 rounded hover:bg-slate-700/60 text-slate-400 hover:text-blue-400 transition-colors"
+                      className="p-1 rounded hover:bg-slate-700/60 text-slate-400 hover:text-indigo-300 transition-colors"
                       title="Edit Paid Date"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
@@ -1363,7 +1363,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleOpenDueModal('paid')}
-                  className="text-[10px] text-blue-400/80 hover:text-blue-300 hover:underline font-semibold cursor-pointer"
+                  className="text-[10px] text-indigo-300/80 hover:text-indigo-200 hover:underline font-semibold cursor-pointer"
                 >
                   Edit
                 </button>
@@ -1372,7 +1372,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
           </div>
 
           {/* Billed Up To Date */}
-          <div className="p-3 rounded-xl bg-zinc-800/50 border border-slate-700/50 flex flex-col justify-between">
+          <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/50 flex flex-col justify-between">
             <div>
               <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center justify-between">
                 <span>Billed Up To</span>
@@ -1381,7 +1381,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenDueModal('billed')}
-                      className="p-1 rounded hover:bg-slate-700/60 text-slate-400 hover:text-blue-400 transition-colors"
+                      className="p-1 rounded hover:bg-slate-700/60 text-slate-400 hover:text-indigo-300 transition-colors"
                       title="Edit Due / Billed Date"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
@@ -1399,7 +1399,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleOpenDueModal('billed')}
-                className="text-[10px] text-blue-400/80 hover:text-blue-300 hover:underline font-semibold cursor-pointer"
+                className="text-[10px] text-indigo-300/80 hover:text-indigo-200 hover:underline font-semibold cursor-pointer"
               >
                 Edit
               </button>
@@ -1409,20 +1409,20 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
 
         {/* Approaching Due Date Reminder Banner */}
         {dueDateInfo && dueDateInfo.isApproaching && (
-          <div className="mx-4 my-2.5 p-3 rounded-xl bg-blue-500/10 border border-amber-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shrink-0 animate-fadeIn">
+          <div className="mx-4 my-2.5 p-3 rounded-xl bg-indigo-500/15 border border-amber-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shrink-0 animate-fadeIn">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0">
                 <Clock className="w-4 h-4" />
               </div>
               <div>
                 <div className="text-xs font-bold text-white flex items-center gap-1.5 flex-wrap">
                   <span>Payment Due Date Approaching</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/25 text-blue-300 font-bold border border-blue-500/30">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/25 text-indigo-200 font-bold border border-indigo-400/35">
                     {dueDateInfo.statusLabel}
                   </span>
                 </div>
                 <div className="text-[11px] text-slate-300 mt-0.5">
-                  The person is due on <b className="text-blue-300">{dueDateInfo.targetDueDateDisplay}</b> • Amount:{' '}
+                  The person is due on <b className="text-indigo-200">{dueDateInfo.targetDueDateDisplay}</b> • Amount:{' '}
                   <b className="text-white font-mono">{formatAED(dueDateInfo.amountDue)}</b>
                 </div>
               </div>
@@ -1444,7 +1444,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors shadow-sm ${
                   activeCustomer.phone
                     ? 'bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border-emerald-500/40 cursor-pointer'
-                    : 'bg-zinc-800 text-slate-500 border-slate-700 cursor-not-allowed opacity-60'
+                    : 'bg-slate-800 text-slate-500 border-slate-700 cursor-not-allowed opacity-60'
                 }`}
                 title={activeCustomer.phone ? 'Send friendly due reminder on WhatsApp' : 'No phone number registered for customer'}
               >
@@ -1454,7 +1454,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleOpenPayModal(dueDateInfo.amountDue)}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow-md transition-colors"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-black shadow-md transition-colors"
               >
                 <CreditCard className="w-3.5 h-3.5" />
                 <span>Settle Now</span>
@@ -1464,12 +1464,12 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
         )}
 
         {/* Tab Navigation (Sticky on scroll) */}
-        <div className="sticky top-0 z-10 flex items-center px-4 bg-[#111827] border-b border-zinc-800 shrink-0 shadow-sm">
+        <div className="sticky top-0 z-10 flex items-center px-4 bg-[#111827] border-b border-slate-800 shrink-0 shadow-sm">
           <button
             onClick={() => setActiveTab('overview')}
             className={`flex items-center gap-2 py-3 px-4 text-xs font-bold border-b-2 transition-all ${
               activeTab === 'overview'
-                ? 'border-amber-500 text-blue-400 bg-amber-500/5'
+                ? 'border-amber-500 text-indigo-300 bg-amber-500/5'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -1481,13 +1481,13 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
             onClick={() => setActiveTab('invoices')}
             className={`flex items-center gap-2 py-3 px-4 text-xs font-bold border-b-2 transition-all ${
               activeTab === 'invoices'
-                ? 'border-amber-500 text-blue-400 bg-amber-500/5'
+                ? 'border-amber-500 text-indigo-300 bg-amber-500/5'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
             <FileText className="w-4 h-4" />
             <span>Invoices</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-zinc-800 text-slate-300">
+            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-800 text-slate-300">
               {customerInvoices.length}
             </span>
           </button>
@@ -1496,13 +1496,13 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
             onClick={() => setActiveTab('payments')}
             className={`flex items-center gap-2 py-3 px-4 text-xs font-bold border-b-2 transition-all ${
               activeTab === 'payments'
-                ? 'border-amber-500 text-blue-400 bg-amber-500/5'
+                ? 'border-amber-500 text-indigo-300 bg-amber-500/5'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
             <Receipt className="w-4 h-4" />
             <span>Payment Receipts</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-zinc-800 text-slate-300">
+            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-800 text-slate-300">
               {customerPayments.length}
             </span>
           </button>
@@ -1515,20 +1515,20 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
             <div className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {/* 1. Personal & Contact Information Card */}
-                <div className="bg-[#18181b]/80 border border-zinc-800 rounded-xl p-4 space-y-3.5 shadow-sm">
-                  <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
+                <div className="bg-[#0e1017]/80 border border-slate-800 rounded-xl p-4 space-y-3.5 shadow-sm">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-800">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-blue-400" />
+                      <Phone className="w-3.5 h-3.5 text-indigo-300" />
                       Contact & Identification
                     </span>
-                    <span className="font-mono text-xs text-blue-400 font-bold">
+                    <span className="font-mono text-xs text-indigo-300 font-bold">
                       #{activeCustomer.customer_code}
                     </span>
                   </div>
 
                   <div className="space-y-3 text-xs">
                     {/* Primary Phone */}
-                    <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-800/40 border border-slate-700/40">
+                    <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-800/40 border border-slate-700/40">
                       <div>
                         <div className="text-[11px] text-slate-400">Primary Phone Number</div>
                         <div className="text-sm font-bold text-white font-mono mt-0.5">
@@ -1588,7 +1588,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     </div>
 
                     {/* Email */}
-                    <div className="flex items-center justify-between py-1 border-b border-zinc-800/60">
+                    <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
                       <span className="text-slate-400 flex items-center gap-1">
                         <Mail className="w-3.5 h-3.5 text-slate-500" />
                         Email Address
@@ -1599,7 +1599,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     </div>
 
                     {/* Account Type */}
-                    <div className="flex items-center justify-between py-1 border-b border-zinc-800/60">
+                    <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
                       <span className="text-slate-400 flex items-center gap-1">
                         <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
                         Account Type
@@ -1627,7 +1627,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleOpenDueModal('joining')}
-                            className="p-1 rounded hover:bg-zinc-800 text-slate-400 hover:text-blue-400 transition-colors cursor-pointer"
+                            className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-indigo-300 transition-colors cursor-pointer"
                             title="Edit Joining Date"
                           >
                             <Edit3 className="w-3 h-3" />
@@ -1639,8 +1639,8 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 </div>
 
                 {/* 2. Accommodation & Delivery Logistics Card */}
-                <div className="bg-[#18181b]/80 border border-zinc-800 rounded-xl p-4 space-y-3.5 shadow-sm">
-                  <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
+                <div className="bg-[#0e1017]/80 border border-slate-800 rounded-xl p-4 space-y-3.5 shadow-sm">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-800">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                       <Building2 className="w-3.5 h-3.5 text-sky-400" />
                       Accommodation & Delivery Logistics
@@ -1652,7 +1652,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
 
                   <div className="space-y-3 text-xs">
                     {/* Building Name */}
-                    <div className="p-2.5 rounded-lg bg-zinc-800/40 border border-slate-700/40">
+                    <div className="p-2.5 rounded-lg bg-slate-800/40 border border-slate-700/40">
                       <div className="text-[11px] text-slate-400">Assigned Building & Area</div>
                       <div className="text-sm font-bold text-white flex items-center gap-1.5 mt-0.5">
                         <Building2 className="w-4 h-4 text-sky-400 shrink-0" />
@@ -1678,9 +1678,9 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                         </div>
                       </div>
 
-                      <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                        <div className="text-[10px] font-bold text-blue-300 uppercase tracking-wider flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-blue-400" />
+                      <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-400/20">
+                        <div className="text-[10px] font-bold text-indigo-200 uppercase tracking-wider flex items-center gap-1">
+                          <Clock className="w-3 h-3 text-indigo-300" />
                           <span>Delivery Window</span>
                         </div>
                         <div className="text-sm font-bold text-amber-200 mt-1 truncate">
@@ -1690,7 +1690,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     </div>
 
                     {/* Apartment Number */}
-                    <div className="flex items-center justify-between py-1 border-b border-zinc-800/60">
+                    <div className="flex items-center justify-between py-1 border-b border-slate-800/60">
                       <span className="text-slate-400">Room / Flat Number</span>
                       <span className="font-mono font-bold text-white">
                         {activeCustomer.apartment_cache || 'Not Specified'}
@@ -1699,7 +1699,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
 
                     {/* Delivery Notes */}
                     {activeCustomer.notes && (
-                      <div className="p-2 rounded-lg bg-[#111113] border border-zinc-800 text-[11px]">
+                      <div className="p-2 rounded-lg bg-slate-900/80 border border-slate-800 text-[11px]">
                         <span className="text-slate-400 font-semibold">Delivery Instructions: </span>
                         <span className="text-slate-200 italic">{activeCustomer.notes}</span>
                       </div>
@@ -1709,10 +1709,10 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
               </div>
 
               {/* 3. Meal Subscription & Dietary Preferences */}
-              <div className="bg-[#18181b]/80 border border-zinc-800 rounded-xl p-4 space-y-4 shadow-sm">
-                <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
+              <div className="bg-[#0e1017]/80 border border-slate-800 rounded-xl p-4 space-y-4 shadow-sm">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-800">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                    <Utensils className="w-3.5 h-3.5 text-blue-400" />
+                    <Utensils className="w-3.5 h-3.5 text-indigo-300" />
                     Meal Subscription & Food Preferences
                   </span>
                   <span className="text-xs font-mono font-bold text-emerald-400">
@@ -1725,8 +1725,8 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   <div
                     className={`p-3 rounded-xl border text-center transition-all ${
                       activeCustomer.has_breakfast
-                        ? 'bg-blue-500/10 border-blue-500/30 text-amber-200'
-                        : 'bg-zinc-800/40 border-zinc-800 text-slate-500'
+                        ? 'bg-indigo-500/15 border-indigo-400/35 text-amber-200'
+                        : 'bg-slate-800/40 border-slate-800 text-slate-500'
                     }`}
                   >
                     <div className="text-xl">☀️</div>
@@ -1741,7 +1741,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     className={`p-3 rounded-xl border text-center transition-all ${
                       activeCustomer.has_lunch
                         ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200'
-                        : 'bg-zinc-800/40 border-zinc-800 text-slate-500'
+                        : 'bg-slate-800/40 border-slate-800 text-slate-500'
                     }`}
                   >
                     <div className="text-xl">🍱</div>
@@ -1756,7 +1756,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     className={`p-3 rounded-xl border text-center transition-all ${
                       activeCustomer.has_dinner
                         ? 'bg-blue-500/15 border-blue-500/40 text-blue-200'
-                        : 'bg-zinc-800/40 border-zinc-800 text-slate-500'
+                        : 'bg-slate-800/40 border-slate-800 text-slate-500'
                     }`}
                   >
                     <div className="text-xl">🍲</div>
@@ -1768,8 +1768,8 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 </div>
 
                 {/* Dietary Preferences Card */}
-                <div className="p-3 rounded-xl bg-zinc-800/40 border border-slate-700/50">
-                  <div className="text-xs font-bold text-blue-300 flex items-center gap-1.5 mb-1">
+                <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-700/50">
+                  <div className="text-xs font-bold text-indigo-200 flex items-center gap-1.5 mb-1">
                     <span>🥗 Dietary Preferences & Special Cooking Notes</span>
                   </div>
                   <div className="text-xs text-slate-200 font-medium leading-relaxed whitespace-pre-line">
@@ -1794,13 +1794,13 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     Historical billing records and invoices generated for {activeCustomer.full_name}
                   </p>
                 </div>
-                <div className="font-mono text-xs text-blue-400 font-bold">
+                <div className="font-mono text-xs text-indigo-300 font-bold">
                   {customerInvoices.length} Invoices Found
                 </div>
               </div>
 
               {customerInvoices.length === 0 ? (
-                <div className="p-8 text-center rounded-xl bg-zinc-800/30 border border-zinc-800 text-slate-400 space-y-2">
+                <div className="p-8 text-center rounded-xl bg-slate-800/30 border border-slate-800 text-slate-400 space-y-2">
                   <FileText className="w-8 h-8 text-slate-500 mx-auto" />
                   <div className="text-xs font-semibold">No invoices generated yet for this customer.</div>
                   <p className="text-[11px] text-slate-500">
@@ -1808,9 +1808,9 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   </p>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-[#18181b]/80">
+                <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0e1017]/80">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#111827] text-slate-400 border-b border-zinc-800">
+                    <thead className="bg-[#111827] text-slate-400 border-b border-slate-800">
                       <tr>
                         <th className="py-2.5 px-3 font-semibold">Invoice #</th>
                         <th className="py-2.5 px-3 font-semibold">Issue Date</th>
@@ -1824,8 +1824,8 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     </thead>
                     <tbody className="divide-y divide-slate-800/60">
                       {customerInvoices.map((inv) => (
-                        <tr key={inv.id} className="hover:bg-zinc-800/40">
-                          <td className="py-2.5 px-3 font-mono font-bold text-blue-400">
+                        <tr key={inv.id} className="hover:bg-slate-800/40">
+                          <td className="py-2.5 px-3 font-mono font-bold text-indigo-300">
                             {inv.invoice_number}
                           </td>
                           <td className="py-2.5 px-3 font-mono text-slate-300">
@@ -1855,7 +1855,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                                 inv.status === 'paid'
                                   ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                                   : inv.status === 'partially_paid'
-                                  ? 'bg-blue-500/10 text-blue-300 border border-blue-500/30'
+                                  ? 'bg-indigo-500/15 text-indigo-200 border border-indigo-400/30'
                                   : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
                               }`}
                             >
@@ -1867,10 +1867,10 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setSelectedInvoice(inv)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-[10px] shadow-sm transition-all active:scale-[0.98] cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-[10px] shadow-sm transition-all active:scale-[0.98] cursor-pointer"
                                 title="View detailed tax invoice & multi-period breakdown"
                               >
-                                <FileText className="w-3 h-3 text-blue-400" />
+                                <FileText className="w-3 h-3 text-indigo-300" />
                                 <span>View Bill</span>
                               </button>
                               {!isReadOnly && inv.balance_amount > 0 ? (
@@ -1912,7 +1912,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
               </div>
 
               {customerPayments.length === 0 ? (
-                <div className="p-8 text-center rounded-xl bg-zinc-800/30 border border-zinc-800 text-slate-400 space-y-2">
+                <div className="p-8 text-center rounded-xl bg-slate-800/30 border border-slate-800 text-slate-400 space-y-2">
                   <Receipt className="w-8 h-8 text-slate-500 mx-auto" />
                   <div className="text-xs font-semibold">No payment receipts recorded yet for this customer.</div>
                   <p className="text-[11px] text-slate-500">
@@ -1920,9 +1920,9 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   </p>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-[#18181b]/80">
+                <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0e1017]/80">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#111827] text-slate-400 border-b border-zinc-800">
+                    <thead className="bg-[#111827] text-slate-400 border-b border-slate-800">
                       <tr>
                         <th className="py-2.5 px-3 font-semibold">Receipt #</th>
                         <th className="py-2.5 px-3 font-semibold">Payment Date</th>
@@ -1935,7 +1935,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     </thead>
                     <tbody className="divide-y divide-slate-800/60">
                       {customerPayments.map((p) => (
-                        <tr key={p.id} className="hover:bg-zinc-800/40">
+                        <tr key={p.id} className="hover:bg-slate-800/40">
                           <td className="py-2.5 px-3 font-mono font-bold text-emerald-400">
                             {p.payment_number}
                           </td>
@@ -1959,7 +1959,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setSelectedReceipt(p)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-blue-300 border border-blue-500/30 text-xs font-bold transition-all cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-indigo-200 border border-indigo-400/35 text-xs font-bold transition-all cursor-pointer"
                                 title="Print Official Receipt"
                               >
                                 <Receipt className="w-3.5 h-3.5" />
@@ -1989,12 +1989,12 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
         </div>
 
         {/* Modal Bottom Action Footer */}
-        <div className="px-5 py-3.5 bg-[#111827] border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+        <div className="px-5 py-3.5 bg-[#111827] border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
           {/* Quick Copy & External actions */}
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={handleCopySummary}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-300 hover:text-white text-xs font-semibold border border-slate-700/70 transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white text-xs font-semibold border border-slate-700/70 transition-colors shadow-sm"
               title="Copy Profile Summary for WhatsApp/Driver"
             >
               {copied ? (
@@ -2004,7 +2004,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5 text-blue-400" />
+                  <Copy className="w-3.5 h-3.5 text-indigo-300" />
                   <span>Copy Profile Summary</span>
                 </>
               )}
@@ -2040,7 +2040,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={handleUndoPause}
-                      className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-rose-300 text-xs font-bold border border-rose-500/30 transition-all active:scale-[0.98] cursor-pointer"
+                      className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-rose-300 text-xs font-bold border border-rose-500/30 transition-all active:scale-[0.98] cursor-pointer"
                       title="Undo pause: restore status back to Active"
                     >
                       <RotateCcw className="w-3.5 h-3.5 text-rose-400" />
@@ -2051,10 +2051,10 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={handlePauseCustomer}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-blue-300 text-xs font-bold border border-blue-500/30 transition-all active:scale-[0.98] cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-indigo-200 text-xs font-bold border border-indigo-400/30 transition-all active:scale-[0.98] cursor-pointer"
                     title="Customer traveling abroad / on vacation: pause meal deliveries"
                   >
-                    <Plane className="w-3.5 h-3.5 text-blue-400" />
+                    <Plane className="w-3.5 h-3.5 text-indigo-300" />
                     <span>Pause (Vacation)</span>
                   </button>
                 ) : null}
@@ -2074,7 +2074,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     onClose();
                     onEdit(activeCustomer);
                   }}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow-lg shadow-none transition-all active:scale-[0.98]"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-black shadow-lg shadow-indigo-500/20 transition-all active:scale-[0.98]"
                 >
                   <Edit className="w-3.5 h-3.5" />
                   <span>Edit Customer</span>
@@ -2096,7 +2096,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
 
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-300 hover:text-white text-xs font-semibold border border-zinc-800 transition-colors"
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white text-xs font-semibold border border-slate-700/80 transition-colors"
             >
               Close
             </button>
@@ -2109,11 +2109,11 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
         {isPayModalOpen && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
             <div
-              className="bg-[#18181b] border border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl flex flex-col max-h-[85vh] overflow-hidden my-auto animate-slideUp"
+              className="bg-[#0e1017] border border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl flex flex-col max-h-[85vh] overflow-hidden my-auto animate-slideUp"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="px-5 py-4 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 border-b border-zinc-800 flex items-center justify-between shrink-0">
+              <div className="px-5 py-4 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 border-b border-slate-800 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                     <CreditCard className="w-5 h-5" />
@@ -2128,7 +2128,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsPayModalOpen(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-zinc-800"
+                  className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -2189,7 +2189,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                             setPayAdvanceApplied(adv);
                             setPayAmount(Math.max(0, Number((afterDisc - adv).toFixed(2))));
                           }}
-                          className="rounded border-slate-700 bg-[#111113] text-amber-500 focus:ring-0 w-4 h-4"
+                          className="rounded border-slate-700 bg-slate-900 text-amber-500 focus:ring-0 w-4 h-4"
                         />
                         <span className="text-xs font-bold text-emerald-300">
                           Debit Advance ({formatAED(payAdvanceApplied)})
@@ -2225,7 +2225,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                             setPayBaseAmount(planRate);
                             updatePayDiscount(payDiscountType, payDiscountValue, planRate);
                           }}
-                          className="text-[10px] text-blue-400 hover:text-blue-300 underline font-semibold"
+                          className="text-[10px] text-indigo-300 hover:text-indigo-200 underline font-semibold"
                         >
                           Plan ({formatAED(getMonthlySubscriptionRate(activeCustomer).effectiveRate)})
                         </button>
@@ -2247,27 +2247,27 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                         }}
                         required
                         placeholder="0.00"
-                        className="w-full pl-12 pr-4 py-1.5 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono font-bold text-sm focus:outline-none focus:border-blue-500"
+                        className="w-full pl-12 pr-4 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono font-bold text-sm focus:outline-none focus:border-indigo-400/60"
                       />
                     </div>
                   </div>
 
                   {/* Discount Section with Toggle (Number only on open, click for %) */}
-                  <div className="bg-[#111113] border border-zinc-800 rounded-xl p-3 space-y-2">
+                  <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 space-y-2">
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-                        <Percent className="w-3.5 h-3.5 text-blue-400" />
+                        <Percent className="w-3.5 h-3.5 text-indigo-300" />
                         <span>Apply Discount</span>
                       </label>
 
                       {/* Toggle: Number (AED) vs Percentage (%) */}
-                      <div className="inline-flex items-center p-0.5 rounded-lg bg-slate-950 border border-zinc-800">
+                      <div className="inline-flex items-center p-0.5 rounded-lg bg-slate-950 border border-slate-800">
                         <button
                           type="button"
                           onClick={() => updatePayDiscount('fixed', payDiscountValue)}
                           className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition-all ${
                             payDiscountType === 'fixed'
-                              ? 'bg-blue-600 text-white shadow-sm'
+                              ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 shadow-sm'
                               : 'text-slate-400 hover:text-white'
                           }`}
                           title="Flat AED amount discount"
@@ -2280,7 +2280,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                           onClick={() => updatePayDiscount('percentage', payDiscountValue)}
                           className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition-all ${
                             payDiscountType === 'percentage'
-                              ? 'bg-blue-600 text-white shadow-sm'
+                              ? 'bg-[#25283d] text-indigo-200 border border-indigo-400/30 shadow-sm'
                               : 'text-slate-400 hover:text-white'
                           }`}
                           title="Percentage (%) discount"
@@ -2304,14 +2304,14 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                           value={payDiscountValue || ''}
                           onChange={(e) => updatePayDiscount(payDiscountType, parseFloat(e.target.value) || 0)}
                           placeholder={payDiscountType === 'fixed' ? '0.00' : '0'}
-                          className="w-full pl-12 pr-3 py-1.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-mono font-bold text-xs sm:text-sm focus:outline-none focus:border-blue-500"
+                          className="w-full pl-12 pr-3 py-1.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-mono font-bold text-xs sm:text-sm focus:outline-none focus:border-indigo-400/60"
                         />
                       </div>
                       <div className="text-right">
                         {calculatedPayDiscountAmount > 0 ? (
                           <div className="text-xs">
                             <span className="text-slate-400">Discount: </span>
-                            <span className="font-mono font-black text-blue-400">
+                            <span className="font-mono font-black text-indigo-300">
                               -AED {calculatedPayDiscountAmount.toFixed(2)}
                             </span>
                           </div>
@@ -2346,7 +2346,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                         onChange={(e) => setPayAmount(parseFloat(e.target.value) || 0)}
                         required
                         placeholder="0.00"
-                        className="w-full pl-12 pr-4 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono font-bold text-base focus:outline-none focus:border-emerald-500"
+                        className="w-full pl-12 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono font-bold text-base focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                     {(() => {
@@ -2383,7 +2383,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                       type="date"
                       value={payCoveredUntilDate}
                       onChange={(e) => setPayCoveredUntilDate(e.target.value)}
-                      className="w-full px-3.5 py-1.5 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono text-xs sm:text-sm focus:outline-none focus:border-sky-500"
+                      className="w-full px-3.5 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-xs sm:text-sm focus:outline-none focus:border-sky-500"
                     />
                   </div>
 
@@ -2395,7 +2395,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                           Payment Date <span className="text-rose-400">*</span>
                         </label>
                         {payDate && (
-                          <span className="font-mono text-[11px] font-bold text-blue-400 bg-blue-500/10 px-1.5 py-0.5 rounded border border-blue-500/20">
+                          <span className="font-mono text-[11px] font-bold text-indigo-300 bg-indigo-500/10 px-1.5 py-0.5 rounded border border-indigo-400/20">
                             {formatDateDDMMMYYYY(payDate)}
                           </span>
                         )}
@@ -2405,7 +2405,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                         value={payDate}
                         onChange={(e) => setPayDate(e.target.value)}
                         required
-                        className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
                       />
                     </div>
 
@@ -2416,7 +2416,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                       <select
                         value={payMethod}
                         onChange={(e) => setPayMethod(e.target.value as PaymentMethod)}
-                        className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-emerald-500"
                       >
                         <option value="cash">💵 Cash (Mess Counter / Handover)</option>
                         <option value="bank_transfer">🏦 Bank Transfer</option>
@@ -2436,7 +2436,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                       <select
                         value={payInvoiceId}
                         onChange={(e) => setPayInvoiceId(e.target.value)}
-                        className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-emerald-500 font-mono"
+                        className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-emerald-500 font-mono"
                       >
                         <option value="">Auto-Apply to Open / Overdue Invoices</option>
                         {customerInvoices.map((inv) => (
@@ -2458,7 +2458,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                       value={payReference}
                       onChange={(e) => setPayReference(e.target.value)}
                       placeholder="e.g. REC-101-CASH"
-                      className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
                     />
                   </div>
 
@@ -2469,17 +2469,17 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                       value={payNotes}
                       onChange={(e) => setPayNotes(e.target.value)}
                       placeholder="e.g. Settled October overdue bill in cash"
-                      className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 </div>
 
                 {/* Dialog Action Buttons (Sticky Footer) */}
-                <div className="px-5 py-3 border-t border-zinc-800 bg-[#111113] flex items-center justify-end gap-2 shrink-0">
+                <div className="px-5 py-3 border-t border-slate-800 bg-[#0a0c12] flex items-center justify-end gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => setIsPayModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-300 text-xs font-semibold border border-slate-700 transition-colors"
+                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 text-xs font-semibold border border-slate-700 transition-colors"
                   >
                     Cancel
                   </button>
@@ -2500,23 +2500,23 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
         {/* In-Modal Add / Edit Due Balance Dialog */}
         {isDueModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-            <div className="bg-[#18181b] border border-blue-500/30 rounded-2xl w-full max-w-lg p-5 shadow-2xl shadow-black/80 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+            <div className="bg-[#0e1017] border border-indigo-400/35 rounded-2xl w-full max-w-lg p-5 shadow-2xl shadow-black/80 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                  <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-indigo-400/35 flex items-center justify-center text-indigo-300">
                     <Edit3 className="w-4 h-4" />
                   </div>
                   <div>
                     <h3 className="text-base font-black text-white">Add / Edit Outstanding Due</h3>
                     <p className="text-[11px] text-slate-400">
-                      {activeCustomer.full_name} <span className="font-mono text-blue-400 font-bold">({activeCustomer.customer_code})</span>
+                      {activeCustomer.full_name} <span className="font-mono text-indigo-300 font-bold">({activeCustomer.customer_code})</span>
                     </p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsDueModalOpen(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-zinc-800 transition-colors"
+                  className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2552,7 +2552,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                             setDueRatingInput('Late payer');
                           }
                         }}
-                        className="w-full pl-12 pr-4 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono text-sm font-bold focus:outline-none focus:border-blue-500"
+                        className="w-full pl-12 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-sm font-bold focus:outline-none focus:border-indigo-400/60"
                       />
                     </div>
                   </div>
@@ -2576,7 +2576,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                         value={advanceBalanceInput}
                         onChange={(e) => setAdvanceBalanceInput(parseFloat(e.target.value) || 0)}
                         placeholder="0.00"
-                        className="w-full pl-12 pr-4 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono text-sm font-bold focus:outline-none focus:border-emerald-400"
+                        className="w-full pl-12 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-sm font-bold focus:outline-none focus:border-emerald-400"
                       />
                     </div>
                   </div>
@@ -2600,7 +2600,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                         setDueAmountInput(100);
                         setDueRatingInput('Late payer');
                       }}
-                      className="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-300 text-[10px] font-mono font-semibold transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-mono font-semibold transition-colors cursor-pointer"
                     >
                       +AED 100
                     </button>
@@ -2611,7 +2611,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                         setDueAmountInput(standardMonthRate);
                         setDueRatingInput('Late payer');
                       }}
-                      className="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-300 text-[10px] font-mono font-semibold transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-mono font-semibold transition-colors cursor-pointer"
                     >
                       Full Month ({formatAED(getMonthlySubscriptionRate(activeCustomer).effectiveRate)})
                     </button>
@@ -2630,13 +2630,13 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                       type="date"
                       value={joiningDateInput}
                       onChange={(e) => setJoiningDateInput(e.target.value)}
-                      className="w-full px-2.5 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-sky-400"
+                      className="w-full px-2.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-sky-400"
                     />
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-semibold text-slate-300">Billed Up To</label>
-                      <span className="font-mono text-[10px] text-blue-400 font-bold">
+                      <span className="font-mono text-[10px] text-indigo-300 font-bold">
                         {formatDateDDMMMYYYY(billedUpToInput)}
                       </span>
                     </div>
@@ -2644,7 +2644,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                       type="date"
                       value={billedUpToInput}
                       onChange={(e) => setBilledUpToInput(e.target.value)}
-                      className="w-full px-2.5 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-blue-500"
+                      className="w-full px-2.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-indigo-400/60"
                     />
                   </div>
                   <div className="space-y-1">
@@ -2658,15 +2658,15 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                       type="date"
                       value={paymentMadeUpToInput}
                       onChange={(e) => setPaymentMadeUpToInput(e.target.value)}
-                      className="w-full px-2.5 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-emerald-400"
+                      className="w-full px-2.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-emerald-400"
                     />
                   </div>
                 </div>
 
                 {/* Quick Vacation Return & Date Extension Presets */}
-                <div className="p-3 rounded-xl bg-[#111113]/90 border border-zinc-800 space-y-2">
+                <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
                   <div className="text-[11px] font-semibold text-slate-300 flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-blue-300">
+                    <span className="flex items-center gap-1.5 text-indigo-200">
                       <Plane className="w-3.5 h-3.5" />
                       <span>Vacation Return & Balance Extension Presets:</span>
                     </span>
@@ -2711,7 +2711,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                         setPaymentMadeUpToInput(extended);
                         setDueReasonInput('Extended subscription by +15 days');
                       }}
-                      className="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold border border-slate-700 transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold border border-slate-700 transition-colors cursor-pointer"
                     >
                       +15 Days to Existing
                     </button>
@@ -2724,7 +2724,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                         setPaymentMadeUpToInput(extended);
                         setDueReasonInput('Extended subscription by +30 days');
                       }}
-                      className="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold border border-slate-700 transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold border border-slate-700 transition-colors cursor-pointer"
                     >
                       +30 Days to Existing
                     </button>
@@ -2737,7 +2737,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   <select
                     value={dueRatingInput}
                     onChange={(e) => setDueRatingInput(e.target.value as any)}
-                    className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-blue-500 font-medium"
+                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60 font-medium"
                   >
                     <option value="Good">⭐ Good (Account in good standing)</option>
                     <option value="Late payer">⚠️ Late payer (Pending / delayed settlement)</option>
@@ -2753,23 +2753,23 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                     value={dueReasonInput}
                     onChange={(e) => setDueReasonInput(e.target.value)}
                     placeholder="e.g. Opening balance brought forward, previous month unpaid meals"
-                    className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
                   />
                 </div>
 
                 {/* Footer Buttons */}
-                <div className="pt-3 border-t border-zinc-800 flex items-center justify-end gap-2">
+                <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setIsDueModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-300 text-xs font-semibold border border-slate-700 transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 text-xs font-semibold border border-slate-700 transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSavingDue}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow-lg shadow-none transition-all disabled:opacity-50 active:scale-[0.98] cursor-pointer"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-black shadow-lg shadow-indigo-500/20 transition-all disabled:opacity-50 active:scale-[0.98] cursor-pointer"
                   >
                     <Check className="w-4 h-4 text-slate-950" />
                     <span>{isSavingDue ? 'Saving...' : `Save Due (${formatAED(dueAmountInput)})`}</span>
@@ -2782,39 +2782,39 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
         {/* Official Printable Receipt Preview Modal */}
         {selectedReceipt && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-            <div className="bg-[#18181b] border border-slate-700 rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-2xl text-white space-y-5">
-              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <div className="bg-[#0e1017] border border-slate-700 rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-2xl text-white space-y-5">
+              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div>
                   <h3 className="text-xl font-black text-white">Official Payment Receipt</h3>
-                  <p className="text-xs text-blue-400 font-bold uppercase tracking-wider mt-0.5">
+                  <p className="text-xs text-indigo-300 font-bold uppercase tracking-wider mt-0.5">
                     Karama Homely Mess - Dubai, UAE
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedReceipt(null)}
-                  className="p-1.5 rounded-lg bg-zinc-800 text-slate-400 hover:text-white"
+                  className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="space-y-3.5 bg-[#111113] p-5 rounded-xl border border-zinc-800">
-                <div className="flex justify-between items-center pb-2.5 border-b border-zinc-800">
+              <div className="space-y-3.5 bg-slate-900/80 p-5 rounded-xl border border-slate-800">
+                <div className="flex justify-between items-center pb-2.5 border-b border-slate-800">
                   <span className="text-xs text-slate-400 font-bold uppercase">Receipt Number</span>
-                  <span className="font-mono text-base font-black text-blue-400">
+                  <span className="font-mono text-base font-black text-indigo-300">
                     {selectedReceipt.payment_number || 'REC-SETTLED'}
                   </span>
                 </div>
 
-                <div className="flex justify-between items-center pb-2.5 border-b border-zinc-800">
+                <div className="flex justify-between items-center pb-2.5 border-b border-slate-800">
                   <span className="text-xs text-slate-400 font-bold uppercase">Payment Date</span>
                   <span className="text-sm font-bold font-mono text-slate-200">
                     {formatDateDDMMMYYYY(selectedReceipt.payment_date)}
                   </span>
                 </div>
 
-                <div className="pb-2.5 border-b border-zinc-800">
+                <div className="pb-2.5 border-b border-slate-800">
                   <span className="text-xs text-slate-400 font-bold uppercase block mb-1">
                     Received From
                   </span>
@@ -2825,15 +2825,15 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   </div>
                 </div>
 
-                <div className="flex justify-between items-center pb-2.5 border-b border-zinc-800">
+                <div className="flex justify-between items-center pb-2.5 border-b border-slate-800">
                   <span className="text-xs text-slate-400 font-bold uppercase">Payment Method</span>
-                  <span className="text-xs font-black uppercase px-2.5 py-1 rounded bg-zinc-800 text-slate-200 border border-slate-700">
+                  <span className="text-xs font-black uppercase px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700">
                     {selectedReceipt.payment_method.replace('_', ' ')}
                   </span>
                 </div>
 
                 {selectedReceipt.reference_number && (
-                  <div className="flex justify-between items-center pb-2.5 border-b border-zinc-800">
+                  <div className="flex justify-between items-center pb-2.5 border-b border-slate-800">
                     <span className="text-xs text-slate-400 font-bold uppercase">Reference / Cheque</span>
                     <span className="font-mono text-xs font-bold text-slate-200">
                       {selectedReceipt.reference_number}
@@ -2842,7 +2842,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 )}
 
                 {selectedReceipt.notes && (
-                  <div className="pb-2.5 border-b border-zinc-800">
+                  <div className="pb-2.5 border-b border-slate-800">
                     <span className="text-xs text-slate-400 font-bold uppercase block mb-1">Remarks</span>
                     <div className="text-xs text-slate-300 font-medium">{selectedReceipt.notes}</div>
                   </div>
@@ -2860,7 +2860,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedReceipt(null)}
-                  className="px-4 py-2 rounded-xl bg-zinc-800 text-slate-300 font-bold text-xs hover:bg-slate-700 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 cursor-pointer"
                 >
                   Close
                 </button>
@@ -2878,7 +2878,7 @@ export const CustomerDetailModal: React.FC<CustomerDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs shadow-md shadow-none cursor-pointer"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-black text-xs shadow-md shadow-indigo-500/20 cursor-pointer"
                   >
                     <Printer className="w-4 h-4" />
                     <span>Print Receipt</span>
