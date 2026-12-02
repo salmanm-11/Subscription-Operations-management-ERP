@@ -22,18 +22,20 @@ export const AttendanceSheet: React.FC<AttendanceSheetProps> = ({
   const [mealType, setMealType] = useState<'breakfast' | 'lunch' | 'dinner'>('lunch');
   const [searchTerm, setSearchTerm] = useState('');
   const [localRecords, setLocalRecords] = useState<MealAttendance[]>(() =>
-    attendanceRecords || OfflineStorage.getMealAttendance()
+    Array.isArray(attendanceRecords) ? attendanceRecords : OfflineStorage.getMealAttendance()
   );
 
   useEffect(() => {
-    if (attendanceRecords) {
+    if (Array.isArray(attendanceRecords)) {
       setLocalRecords(attendanceRecords);
     } else {
       fetchMealAttendance(selectedDate)
         .then((rows) => {
+          const safeRows = Array.isArray(rows) ? rows : [];
           setLocalRecords((prev) => {
-            const others = prev.filter((r) => r.attendance_date !== selectedDate);
-            return [...others, ...rows];
+            const safePrev = Array.isArray(prev) ? prev : [];
+            const others = safePrev.filter((r) => r.attendance_date !== selectedDate);
+            return [...others, ...safeRows];
           });
         })
         .catch(() => {});

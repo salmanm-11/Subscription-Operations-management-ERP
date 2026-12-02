@@ -29,18 +29,18 @@ class AppErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState>
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#0b0f19] text-white flex flex-col items-center justify-center p-6 font-sans">
-          <div className="bg-[#16181d] border border-slate-700/80 rounded-2xl p-8 max-w-lg w-full text-center shadow-2xl space-y-5">
-            <div className="w-14 h-14 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-center mx-auto text-amber-400 text-2xl font-bold">
-              ⚠️
+        <div className="min-h-screen bg-[#111113] text-zinc-100 flex flex-col items-center justify-center p-6 font-sans">
+          <div className="bg-[#18181b] border border-zinc-800 rounded-xl p-8 max-w-lg w-full text-center space-y-5">
+            <div className="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-center justify-center mx-auto text-amber-400 text-xl font-bold">
+              !
             </div>
             <div>
-              <h2 className="text-xl font-black text-white">Application Refresh Required</h2>
-              <p className="text-xs text-slate-400 mt-1">
+              <h2 className="text-lg font-semibold text-zinc-100">Application Refresh Required</h2>
+              <p className="text-xs text-zinc-400 mt-1">
                 A temporary interface issue occurred while loading this view.
               </p>
             </div>
-            <div className="bg-slate-900 p-3 rounded-xl border border-slate-800 text-[11px] text-rose-300 font-mono text-left overflow-auto max-h-32">
+            <div className="bg-[#111113] p-3 rounded-lg border border-zinc-800 text-[11px] text-rose-400 font-mono text-left overflow-auto max-h-32">
               {this.state.error?.message || 'Unknown render error'}
             </div>
             <div className="flex gap-3 justify-center">
@@ -49,9 +49,9 @@ class AppErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState>
                   this.setState({ hasError: false, error: null });
                   window.location.reload();
                 }}
-                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition-all"
+                className="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs transition-colors cursor-pointer"
               >
-                Reload Karama Mess
+                Reload Application
               </button>
             </div>
           </div>
