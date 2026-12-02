@@ -56,7 +56,7 @@ export const NewRegistrationToast: React.FC<NewRegistrationToastProps> = ({
       role="alert"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="fixed top-16 right-4 sm:right-6 z-50 w-[92vw] max-w-md bg-slate-900/95 backdrop-blur-md border border-emerald-500/50 rounded-2xl shadow-2xl shadow-emerald-950/60 overflow-hidden transition-all transform animate-in slide-in-from-top-4 duration-300"
+      className="fixed top-16 right-4 sm:right-6 z-50 w-[92vw] max-w-md bg-[#111113]/95 backdrop-blur-md border border-emerald-500/50 rounded-2xl shadow-2xl shadow-emerald-950/60 overflow-hidden transition-all transform animate-in slide-in-from-top-4 duration-300"
     >
       {/* Top Banner Accent */}
       <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 px-4 py-2 flex items-center justify-between text-white">
@@ -116,9 +116,9 @@ export const NewRegistrationToast: React.FC<NewRegistrationToastProps> = ({
         </div>
 
         {/* Delivery Details */}
-        <div className="grid grid-cols-2 gap-2 text-xs bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+        <div className="grid grid-cols-2 gap-2 text-xs bg-zinc-900 p-2.5 rounded-xl border border-zinc-800">
           <div className="flex items-center gap-1.5 min-w-0">
-            <Building2 className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
+            <Building2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
             <div className="truncate">
               <p className="text-[10px] text-slate-400 uppercase font-semibold">Location</p>
               <p className="font-bold text-slate-200 truncate" title={`${customer.building_name_cache || customer.building?.name || 'Standard Area'} - Apt ${customer.apartment_cache || 'N/A'}`}>
@@ -145,8 +145,8 @@ export const NewRegistrationToast: React.FC<NewRegistrationToastProps> = ({
 
         {/* Dietary / Allergy Note if present */}
         {customer.dietary_preferences && (
-          <div className="text-[11px] bg-indigo-500/10 border border-indigo-400/30 text-amber-200 p-2 rounded-lg line-clamp-2">
-            <span className="font-bold text-indigo-200">Preferences: </span>
+          <div className="text-[11px] bg-blue-500/10 border border-blue-500/30 text-amber-200 p-2 rounded-lg line-clamp-2">
+            <span className="font-bold text-blue-300">Preferences: </span>
             {customer.dietary_preferences}
           </div>
         )}
@@ -165,7 +165,7 @@ export const NewRegistrationToast: React.FC<NewRegistrationToastProps> = ({
           </button>
           <button
             onClick={onDismiss}
-            className="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 hover:text-white font-bold text-xs transition-all border border-slate-700 cursor-pointer"
+            className="py-2 px-3 rounded-xl bg-zinc-800 hover:bg-slate-700 active:scale-95 text-slate-300 hover:text-white font-bold text-xs transition-all border border-slate-700 cursor-pointer"
           >
             Dismiss
           </button>
@@ -173,7 +173,7 @@ export const NewRegistrationToast: React.FC<NewRegistrationToastProps> = ({
       </div>
 
       {/* Auto-Dismiss Countdown Progress Bar */}
-      <div className="w-full bg-slate-800 h-1 overflow-hidden">
+      <div className="w-full bg-zinc-800 h-1 overflow-hidden">
         <div
           className="bg-emerald-400 h-full transition-all duration-100 ease-linear"
           style={{ width: `${progress}%` }}

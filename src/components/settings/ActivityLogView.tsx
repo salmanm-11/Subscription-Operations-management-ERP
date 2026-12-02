@@ -129,7 +129,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
   const getModuleIcon = (mod: LogModuleType) => {
     switch (mod) {
       case 'Customers':
-        return <User className="w-3.5 h-3.5 text-indigo-300" />;
+        return <User className="w-3.5 h-3.5 text-blue-400" />;
       case 'Billing':
         return <FileText className="w-3.5 h-3.5 text-blue-400" />;
       case 'Payments':
@@ -137,7 +137,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
       case 'Vendors':
         return <Building className="w-3.5 h-3.5 text-purple-400" />;
       case 'Attendance':
-        return <Utensils className="w-3.5 h-3.5 text-indigo-300" />;
+        return <Utensils className="w-3.5 h-3.5 text-blue-400" />;
       case 'Authentication':
         return <LogIn className="w-3.5 h-3.5 text-sky-400" />;
       case 'Settings':
@@ -175,7 +175,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
         );
       case 'INVOICE':
         return (
-          <span className="font-mono text-[9px] font-black px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-400/30 whitespace-nowrap">
+          <span className="font-mono text-[9px] font-black px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/30 whitespace-nowrap">
             🧾 INVOICE
           </span>
         );
@@ -187,7 +187,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
         );
       case 'LOGOUT':
         return (
-          <span className="font-mono text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 whitespace-nowrap">
+          <span className="font-mono text-[9px] font-black px-1.5 py-0.5 rounded bg-zinc-800 text-slate-400 border border-slate-700 whitespace-nowrap">
             🚪 LOGOUT
           </span>
         );
@@ -199,7 +199,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
         );
       default:
         return (
-          <span className="font-mono text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">
+          <span className="font-mono text-[9px] font-black px-1.5 py-0.5 rounded bg-zinc-800 text-slate-300 border border-slate-700 whitespace-nowrap">
             {action}
           </span>
         );
@@ -244,10 +244,10 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
       {/* 4 Summary Stat Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {/* Card 1: Total Events */}
-        <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl p-4 shadow-lg">
+        <div className="bg-[#18181b] border border-zinc-800/80 rounded-2xl p-4 shadow-lg">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Activity Events</span>
-            <div className="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-400/20 flex items-center justify-center text-indigo-300">
+            <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
               <FileText className="w-4 h-4" />
             </div>
           </div>
@@ -259,7 +259,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
         </div>
 
         {/* Card 2: Active Operators */}
-        <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl p-4 shadow-lg">
+        <div className="bg-[#18181b] border border-zinc-800/80 rounded-2xl p-4 shadow-lg">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Active Operators</span>
             <div className="w-8 h-8 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
@@ -274,7 +274,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
         </div>
 
         {/* Card 3: Today's Actions */}
-        <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl p-4 shadow-lg">
+        <div className="bg-[#18181b] border border-zinc-800/80 rounded-2xl p-4 shadow-lg">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Today's Operations</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
@@ -289,7 +289,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
         </div>
 
         {/* Card 4: Most Active User */}
-        <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl p-4 shadow-lg">
+        <div className="bg-[#18181b] border border-zinc-800/80 rounded-2xl p-4 shadow-lg">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Primary Operator</span>
             <div className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
@@ -308,7 +308,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
       </div>
 
       {/* Filter & Action Toolbar */}
-      <div className="bg-[#0e1017] border border-slate-800 p-4 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+      <div className="bg-[#18181b] border border-zinc-800 p-4 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
         {/* Left: Filters */}
         <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto flex-1">
           {/* Search bar */}
@@ -319,7 +319,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search details, person, customer..."
-              className="w-full pl-9 pr-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
+              className="w-full pl-9 pr-3 py-1.5 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-blue-500"
             />
           </div>
 
@@ -328,7 +328,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
             <select
               value={userFilter}
               onChange={(e) => setUserFilter(e.target.value)}
-              className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
+              className="px-3 py-1.5 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-blue-500"
             >
               <option value="all">All Persons</option>
               <option value="admin">👑 admin (Administrator)</option>
@@ -341,7 +341,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
             <select
               value={moduleFilter}
               onChange={(e) => setModuleFilter(e.target.value)}
-              className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
+              className="px-3 py-1.5 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-blue-500"
             >
               <option value="all">All Modules</option>
               <option value="Customers">Customers</option>
@@ -361,7 +361,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
             <select
               value={actionFilter}
               onChange={(e) => setActionFilter(e.target.value)}
-              className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
+              className="px-3 py-1.5 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-blue-500"
             >
               <option value="all">All Actions</option>
               <option value="ADD">+ ADD / CREATE</option>
@@ -379,7 +379,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
             <select
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
+              className="px-3 py-1.5 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-blue-500"
             >
               <option value="all">All Dates</option>
               <option value="today">Today</option>
@@ -394,7 +394,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             onClick={() => handleExport('xlsx')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 transition-colors"
             title="Download Excel log spreadsheet"
           >
             <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
@@ -403,7 +403,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
 
           <button
             onClick={() => handleExport('csv')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-sky-400" />
             <span>CSV</span>
@@ -411,7 +411,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
 
           <button
             onClick={loadLogs}
-            className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl bg-zinc-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
             title="Refresh Log Feed"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -430,11 +430,11 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
       </div>
 
       {/* Main Activity Log Table */}
-      <div className="bg-[#0e1017] border border-slate-800/80 rounded-2xl overflow-hidden shadow-2xl">
+      <div className="bg-[#18181b] border border-zinc-800/80 rounded-2xl overflow-hidden shadow-2xl">
         <div className="overflow-x-auto custom-scrollbar">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="bg-[#0a0c12] text-slate-400 border-b border-slate-800 font-bold uppercase text-[10px] tracking-wider">
+              <tr className="bg-[#111113] text-slate-400 border-b border-zinc-800 font-bold uppercase text-[10px] tracking-wider">
                 <th className="py-3 px-4 min-w-[155px]">Date &amp; Time</th>
                 <th className="py-3 px-3 min-w-[130px]">Person Operating</th>
                 <th className="py-3 px-2 text-center">Action</th>
@@ -460,7 +460,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
                 </tr>
               ) : (
                 filteredLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-slate-800/40 transition-colors">
+                  <tr key={log.id} className="hover:bg-zinc-800/40 transition-colors">
                     {/* Timestamp */}
                     <td className="py-3 px-4 whitespace-nowrap text-slate-300 font-mono text-[11px]">
                       <div className="flex items-center gap-1.5">
@@ -473,7 +473,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
                     <td className="py-3 px-3 whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
                         {log.userName === 'admin' ? (
-                          <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-200 border border-indigo-400/30 flex items-center gap-1">
+                          <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/30 flex items-center gap-1">
                             <span>👑</span>
                             <span>admin</span>
                           </span>
@@ -501,7 +501,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
 
                     {/* Module */}
                     <td className="py-3 px-3 whitespace-nowrap">
-                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 font-semibold">
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#111113] border border-zinc-800 text-[11px] text-slate-300 font-semibold">
                         {getModuleIcon(log.module)}
                         <span>{log.module}</span>
                       </span>
@@ -533,11 +533,11 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
         </div>
 
         {/* Footer info strip */}
-        <div className="p-3 bg-[#0a0c12] border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+        <div className="p-3 bg-[#111113] border-t border-zinc-800 flex items-center justify-between text-[11px] text-slate-400">
           <span>
             Showing <strong className="text-white">{filteredLogs.length}</strong> of <strong className="text-white">{logs.length}</strong> system activity records
           </span>
-          <span className="font-mono text-[10px] text-indigo-300/90 font-bold">
+          <span className="font-mono text-[10px] text-blue-400/90 font-bold">
             Audited &amp; Localized for Karama Mess Management
           </span>
         </div>
@@ -546,7 +546,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
       {/* Confirmation Modal: Delete All Activity Logs */}
       {isDeleteModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#0e1017] border border-rose-500/40 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-[#18181b] border border-rose-500/40 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
                 <AlertTriangle className="w-6 h-6 stroke-[2.2]" />
@@ -557,7 +557,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 space-y-2">
+            <div className="p-3.5 rounded-xl bg-[#111113] border border-zinc-800 text-xs text-slate-300 space-y-2">
               <p>
                 Are you sure you want to permanently delete all <strong className="text-white font-mono text-sm">{logs.length}</strong> activity log records?
               </p>
@@ -570,7 +570,7 @@ export const ActivityLogView: React.FC<ActivityLogViewProps> = ({ currentUsernam
               <button
                 type="button"
                 onClick={() => setIsDeleteModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors cursor-pointer"
               >
                 Cancel
               </button>

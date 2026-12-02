@@ -71,9 +71,9 @@ export const VendorPaymentModal: React.FC<VendorPaymentModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#0e1017] border border-slate-700/80 rounded-2xl w-full max-w-lg shadow-2xl shadow-black/90 overflow-hidden">
+      <div className="bg-[#18181b] border border-zinc-800 rounded-2xl w-full max-w-lg shadow-2xl shadow-black/90 overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-[#111827]">
+        <div className="p-5 border-b border-zinc-800 flex items-center justify-between bg-[#111827]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
               <CreditCard className="w-5 h-5" />
@@ -85,7 +85,7 @@ export const VendorPaymentModal: React.FC<VendorPaymentModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -100,7 +100,7 @@ export const VendorPaymentModal: React.FC<VendorPaymentModalProps> = ({
               value={vendorId}
               onChange={(e) => setVendorId(e.target.value)}
               required
-              className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-emerald-500"
+              className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-emerald-500"
             >
               {vendors.map(v => (
                 <option key={v.id} value={v.id}>
@@ -111,7 +111,7 @@ export const VendorPaymentModal: React.FC<VendorPaymentModalProps> = ({
           </div>
 
           {/* Balance Preview Card */}
-          <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
+          <div className="p-3.5 rounded-xl bg-[#111113] border border-zinc-800 flex items-center justify-between">
             <div>
               <span className="text-[10px] text-slate-400 block uppercase font-bold">Current Outstanding</span>
               <span className={`text-base font-black font-mono ${
@@ -140,7 +140,7 @@ export const VendorPaymentModal: React.FC<VendorPaymentModalProps> = ({
                 required
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500"
+                className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -154,7 +154,7 @@ export const VendorPaymentModal: React.FC<VendorPaymentModalProps> = ({
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-emerald-400 font-mono text-base font-bold focus:outline-none focus:border-emerald-500"
+                className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-emerald-400 font-mono text-base font-bold focus:outline-none focus:border-emerald-500"
               />
             </div>
           </div>
@@ -166,7 +166,7 @@ export const VendorPaymentModal: React.FC<VendorPaymentModalProps> = ({
               <select
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value as any)}
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500"
+                className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500"
               >
                 <option value="bank_transfer">Bank Transfer (WPS / Neobank)</option>
                 <option value="cash">Cash in Hand</option>
@@ -184,7 +184,7 @@ export const VendorPaymentModal: React.FC<VendorPaymentModalProps> = ({
                 value={referenceNumber}
                 onChange={(e) => setReferenceNumber(e.target.value)}
                 placeholder="e.g. TRF-2026-9042 / Cheque #8819"
-                className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-emerald-500"
+                className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-emerald-500"
               />
             </div>
           </div>
@@ -197,16 +197,16 @@ export const VendorPaymentModal: React.FC<VendorPaymentModalProps> = ({
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
               placeholder="e.g. Weekly catering settlement for Mom's Food"
-              className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500"
+              className="w-full px-3.5 py-2.5 bg-[#111113] border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500"
             />
           </div>
 
           {/* Footer buttons */}
-          <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+          <div className="pt-4 border-t border-zinc-800 flex items-center justify-between">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 font-semibold"
+              className="px-4 py-2 text-slate-400 hover:text-white rounded-xl hover:bg-zinc-800 font-semibold"
             >
               Cancel
             </button>

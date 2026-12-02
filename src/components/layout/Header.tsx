@@ -25,10 +25,12 @@ import {
   Sparkles,
   ShieldCheck,
   LayoutGrid,
-  Home
+  Home,
+  Menu
 } from 'lucide-react';
 import { Customer, Invoice } from '../../types';
 import { formatAED } from '../../utils/currency';
+import { computeMessDashboardSummary, MessDashboardSummary } from '../../utils/messDashboardMetrics';
 import { AutoBackupService } from '../../utils/autoBackupService';
 import {
   getApproachingReminders,
@@ -57,6 +59,8 @@ interface HeaderProps {
   latestRegistrant?: Customer | null;
   onDismissLatestRegistrant?: () => void;
   currentTab?: string;
+  onToggleSidebar?: () => void;
+  summary?: MessDashboardSummary;
 }
 
 const TAB_LABELS: Record<string, string> = {
@@ -94,6 +98,8 @@ export const Header: React.FC<HeaderProps> = ({
   latestRegistrant = null,
   onDismissLatestRegistrant,
   currentTab = 'dashboard',
+  onToggleSidebar,
+  summary: providedSummary,
 }) => {
   const [isRemindersOpen, setIsRemindersOpen] = useState(false);
   const [isCloudPopoverOpen, setIsCloudPopoverOpen] = useState(false);
@@ -222,17 +228,29 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const currentLabel = TAB_LABELS[currentTab] || 'Dashboard';
-  const activeCount = customers.filter((c) => c.status === 'active').length;
-  const trialCount = customers.filter((c) => c.status === 'trial').length;
-  const totalDue = customers.reduce((sum, c) => sum + (c.total_overdue || 0), 0);
+  const summary = useMemo(() => {
+    if (providedSummary) return providedSummary;
+    return computeMessDashboardSummary(customers, invoices, []);
+  }, [providedSummary, customers, invoices]);
 
   return (
     <div className="sticky top-0 z-20 w-full min-w-0 font-sans">
-    <header className="px-6 py-3.5 flex items-center justify-between border-b border-white/[0.06] bg-[#08090d]/85 backdrop-blur-md w-full min-w-0">
-      <div className="min-w-0 pr-4 flex items-center gap-3">
-        {/* Quantix Top Breadcrumb Bar */}
-        <div className="flex items-center gap-2 text-xs font-medium text-[#7b8398]">
-          <Home className="w-3.5 h-3.5 text-[#7b8398] stroke-[1.8]" />
+    <header className="px-4 sm:px-6 py-3 flex items-center justify-between border-b border-zinc-800 bg-[#141417] w-full min-w-0">
+      <div className="min-w-0 pr-3 flex items-center gap-3">
+        {onToggleSidebar && (
+          <button
+            type="button"
+            onClick={onToggleSidebar}
+            className="lg:hidden p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white cursor-pointer"
+            aria-label="Open navigation"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+        )}
+
+        {/* Breadcrumb Bar */}
+        <div className="flex items-center gap-2 text-xs font-medium text-zinc-400">
+          <Home className="w-3.5 h-3.5 text-zinc-500 stroke-[1.8]" />
           <button
             type="button"
             onClick={() => onSelectTab?.('dashboard')}
@@ -240,12 +258,12 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Overview
           </button>
-          <span className="text-[#4a5163]">/</span>
-          <span className="text-white font-medium">{currentLabel}</span>
+          <span className="text-zinc-600">/</span>
+          <span className="text-zinc-100 font-medium truncate">{currentLabel}</span>
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5 shrink-0 relative">
+      <div className="flex items-center gap-2 shrink-0 relative">
         {/* Real-time Status Bar Pill: Latest Online Registration (Automatically hides if customer is deleted) */}
         {(() => {
           const activeRegistrant =
@@ -302,42 +320,42 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="relative">
           <button
             onClick={() => setIsRemindersOpen(!isRemindersOpen)}
-            className={`p-2 rounded-xl border transition-all relative flex items-center gap-1.5 cursor-pointer ${
+            className={`p-2 rounded-lg border transition-colors relative flex items-center gap-1.5 cursor-pointer ${
               totalAlertsCount > 0
-                ? 'bg-[#1a1d2b] border-indigo-400/35 text-indigo-200 hover:bg-[#23273a] shadow-md shadow-indigo-500/10'
-                : 'bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-white border-white/[0.08]'
+                ? 'bg-blue-500/10 border-blue-500/30 text-blue-300 hover:bg-blue-500/20'
+                : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 border-zinc-800'
             }`}
             title={`Active Alerts: ${reminders.length} payment dues, ${approachingCancellations.length} upcoming cancellations within ${reminderDays} days`}
           >
             <Bell className="w-4 h-4" />
             {totalAlertsCount > 0 && (
-              <span className="font-mono text-xs font-bold text-indigo-200">
+              <span className="font-mono text-xs font-semibold text-blue-300">
                 {totalAlertsCount}
               </span>
             )}
             {(dueTodayCount > 0 || activeCancellations.some((c) => c.isToday || c.daysRemaining === 1)) && (
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500 absolute top-1 right-1 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-rose-500 absolute top-1 right-1 animate-ping" />
             )}
           </button>
 
           {/* Interactive Reminders Dropdown Popover */}
           {isRemindersOpen && (
             <div
-              className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-[#0e1017] border border-white/[0.12] shadow-2xl z-50 overflow-hidden animate-fadeIn"
+              className="absolute right-0 mt-2 w-80 sm:w-96 rounded-xl bg-[#18181b] border border-zinc-700 shadow-2xl z-50 overflow-hidden animate-fadeIn"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="px-4 py-3 bg-gradient-to-r from-[#171a29] via-[#11131d] to-[#0e1017] border-b border-white/[0.08] flex items-center justify-between">
+              <div className="px-4 py-3 bg-[#141417] border-b border-zinc-800 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Bell className="w-4 h-4 text-indigo-300" />
-                  <span className="text-xs font-semibold text-white">Approaching Alerts Hub</span>
-                  <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-200">
+                  <Bell className="w-4 h-4 text-blue-400" />
+                  <span className="text-xs font-semibold text-zinc-100">Alerts Hub</span>
+                  <span className="text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded bg-blue-500/15 text-blue-300">
                     {totalAlertsCount} Total
                   </span>
                 </div>
                 <button
                   onClick={() => setIsRemindersOpen(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.08] cursor-pointer"
+                  className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -927,11 +945,11 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onRefresh}
             disabled={isRefreshing}
-            className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/[0.08] shadow-sm transition-colors cursor-pointer"
+            className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 transition-colors cursor-pointer"
             title="Refresh Data"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-indigo-300' : ''}`}
+              className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-blue-400' : ''}`}
             />
           </button>
         )}
@@ -941,40 +959,36 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => AutoBackupService.openBackupFolder()}
-            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-400/25 bg-indigo-500/10 hover:bg-indigo-500/20 transition-all text-xs font-medium text-indigo-200 shadow-sm cursor-pointer"
+            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 transition-colors text-xs font-medium text-zinc-300 cursor-pointer"
             title="Windows Desktop Daily Backup: Saved locally. Click to open folder."
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-indigo-300" />
+            <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
             <span>Backup: {backupDisplayTime || 'Active'}</span>
           </button>
         )}
 
         {/* Date Pill */}
-        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-200 text-xs font-medium shadow-sm">
-          <Calendar className="w-3.5 h-3.5 text-indigo-300" />
+        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-medium">
+          <Calendar className="w-3.5 h-3.5 text-zinc-400" />
           <span>{today}</span>
         </div>
 
         {/* User Pill & Logout */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-xl bg-white/[0.04] border border-white/[0.08] shadow-sm">
-            <div className={`w-7 h-7 rounded-full flex items-center justify-center border font-bold text-xs ${
-              isViewer 
-                ? 'bg-purple-500/20 text-purple-300 border-purple-500/30' 
-                : 'bg-indigo-500/20 text-indigo-200 border-indigo-400/30'
-            }`}>
-              {isViewer ? '👁️' : <User className="w-3.5 h-3.5" />}
+          <div className="hidden sm:flex items-center gap-2 pl-2 pr-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800">
+            <div className="w-6 h-6 rounded-full flex items-center justify-center border font-semibold text-xs bg-zinc-800 text-zinc-200 border-zinc-700">
+              {isViewer ? 'V' : <User className="w-3 h-3" />}
             </div>
             <div className="text-left">
-              <div className="text-xs font-semibold text-white capitalize leading-tight flex items-center gap-1.5">
+              <div className="text-xs font-medium text-zinc-100 capitalize leading-tight flex items-center gap-1.5">
                 <span>{userName}</span>
                 {isViewer && (
-                  <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                  <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold uppercase bg-zinc-800 text-zinc-300 border border-zinc-700">
                     Read Only
                   </span>
                 )}
               </div>
-              <div className="text-[10px] text-[#7a8296] leading-tight font-normal">
+              <div className="text-[10px] text-zinc-500 leading-tight">
                 {userRole}
               </div>
             </div>
@@ -983,7 +997,7 @@ export const Header: React.FC<HeaderProps> = ({
           {onLogout && (
             <button
               onClick={onLogout}
-              className="p-2 rounded-xl bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.08] hover:border-rose-500/30 text-slate-400 hover:text-rose-400 transition-colors shadow-sm"
+              className="p-2 rounded-lg bg-zinc-900 hover:bg-rose-500/15 border border-zinc-800 hover:border-rose-500/30 text-zinc-400 hover:text-rose-400 transition-colors cursor-pointer"
               title="Logout / Switch User"
             >
               <LogOut className="w-4 h-4" />
@@ -993,30 +1007,32 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
     </header>
 
-    {/* Subtle Quantix-style Live Telemetry Strip */}
-    <div className="px-6 py-2 border-b border-white/[0.05] bg-[#0a0b10]/85 backdrop-blur-sm flex items-center gap-6 overflow-x-auto text-[11px] text-[#7c859a] whitespace-nowrap custom-scrollbar">
-      <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
-        <span className="text-[#9ea7bb] font-medium">ACTIVE ACCOUNTS</span>
-        <span className="font-mono text-white font-medium">{activeCount}</span>
+    {/* Consistent Real-Data Summary Strip */}
+    <div className="px-4 sm:px-6 py-2 border-b border-zinc-800/80 bg-[#111113] flex items-center gap-5 overflow-x-auto text-[11px] text-zinc-400 whitespace-nowrap custom-scrollbar">
+      <div className="flex items-center gap-1.5">
+        <span className="text-zinc-500">Active customers:</span>
+        <span className="font-mono text-zinc-100 font-medium">{summary.activeCustomersCount}</span>
       </div>
-      <span className="text-white/10">|</span>
-      <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-        <span className="text-[#9ea7bb] font-medium">TRIAL USERS</span>
-        <span className="font-mono text-white font-medium">{trialCount}</span>
+      <span className="text-zinc-800">|</span>
+      <div className="flex items-center gap-1.5">
+        <span className="text-zinc-500">Meals today:</span>
+        <span className="font-mono text-zinc-100 font-medium">
+          {summary.attendanceToday.hasMarkedRecords
+            ? `${summary.attendanceToday.served.total} / ${summary.expectedMealsToday.total}`
+            : `${summary.expectedMealsToday.total} expected`}
+        </span>
       </div>
-      <span className="text-white/10">|</span>
-      <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-        <span className="text-[#9ea7bb] font-medium">LIVE ROSTER</span>
-        <span className="font-mono text-white font-medium">{customers.length}</span>
+      <span className="text-zinc-800">|</span>
+      <div className="flex items-center gap-1.5">
+        <span className="text-zinc-500">Pending dues:</span>
+        <span className={`font-mono font-medium ${summary.pendingDues.totalAmount > 0 ? 'text-rose-400' : 'text-zinc-100'}`}>
+          {formatAED(summary.pendingDues.totalAmount)} ({summary.pendingDues.customerCount})
+        </span>
       </div>
-      <span className="text-white/10">|</span>
-      <div className="flex items-center gap-2">
-        <span className={`w-1.5 h-1.5 rounded-full ${totalDue > 0 ? 'bg-rose-400' : 'bg-emerald-400'}`} />
-        <span className="text-[#9ea7bb] font-medium">OUTSTANDING BALANCE</span>
-        <span className="font-mono text-white font-medium">{formatAED(totalDue)}</span>
+      <span className="text-zinc-800">|</span>
+      <div className="flex items-center gap-1.5">
+        <span className="text-zinc-500">Due next 7 days:</span>
+        <span className="font-mono text-zinc-100 font-medium">{summary.upcomingDueNext7Days.count}</span>
       </div>
     </div>
     </div>

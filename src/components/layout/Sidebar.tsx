@@ -16,7 +16,7 @@ import {
   LogOut,
   Truck,
   Search,
-  ChevronLeft
+  X
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -25,6 +25,8 @@ interface SidebarProps {
   onLogout: () => void;
   userRole?: string;
   userName?: string;
+  isOpen?: boolean;
+  onClose?: () => void;
 }
 
 interface NavItem {
@@ -39,7 +41,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onSelectTab, 
   onLogout, 
   userRole,
-  userName = 'Admin' 
+  userName = 'Admin',
+  isOpen = false,
+  onClose,
 }) => {
   const isViewer = userRole === 'viewer';
   const [searchQuery, setSearchQuery] = useState('');
@@ -68,135 +72,141 @@ export const Sidebar: React.FC<SidebarProps> = ({
     : navItems;
 
   const groups: Array<NavItem['group']> = ['Overview', 'Operations', 'Finance', 'Others'];
-  const todayLabel = new Date().toLocaleDateString('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  });
+
+  // Keep greeting short on one line using logged-in user's name
+  const firstWord = (userName || 'Admin').split(/[\s(]/)[0] || 'Admin';
+  const shortName = firstWord.length > 14 ? `${firstWord.slice(0, 14)}...` : firstWord;
+
+  const handleSelect = (id: string) => {
+    onSelectTab(id);
+    if (onClose) onClose();
+  };
 
   return (
-    <aside className="w-64 bg-[#08090d] bg-[radial-gradient(ellipse_115%_55%_at_15%_0%,rgba(116,128,224,0.22)_0%,rgba(16,18,28,0.92)_48%,#08090d_100%)] border-r border-white/[0.07] flex flex-col h-screen fixed left-0 top-0 select-none z-30 font-sans text-slate-300">
-      
-      {/* 1. Brand Header */}
-      <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-        <div className="min-w-0 flex flex-col justify-center">
-          <span className="text-white font-semibold text-[16px] leading-tight tracking-tight font-sans">
-            Hiro Axis
-          </span>
-          <span className="text-[9px] font-mono font-medium text-[#7e879c] tracking-[0.22em] uppercase mt-0.5">
-            TECHNOLOGIES
-          </span>
+    <>
+      {/* Mobile backdrop */}
+      {isOpen && (
+        <div
+          onClick={onClose}
+          className="fixed inset-0 bg-black/60 z-30 lg:hidden"
+        />
+      )}
+
+      <aside
+        className={`w-64 bg-[#141417] border-r border-zinc-800 flex flex-col h-screen fixed left-0 top-0 select-none z-40 font-sans text-zinc-300 transition-transform duration-200 ${
+          isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        }`}
+      >
+        {/* 1. Brand Header */}
+        <div className="px-5 py-4 flex items-center justify-between border-b border-zinc-800">
+          <div className="min-w-0 flex flex-col justify-center">
+            <span className="text-zinc-100 font-semibold text-[15px] leading-tight tracking-tight">
+              Hiro Axis
+            </span>
+            <span className="text-[9px] font-mono font-medium text-zinc-500 tracking-[0.22em] uppercase mt-0.5">
+              TECHNOLOGIES
+            </span>
+          </div>
+
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+              aria-label="Close navigation"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
-        {/* Circular Sidebar Toggle Button */}
-        <button
-          type="button"
-          className="w-7 h-7 rounded-full bg-white/[0.06] border border-white/[0.09] text-[#98a1b5] hover:text-white hover:bg-white/[0.11] transition-colors flex items-center justify-center shrink-0"
-          title="Toggle Sidebar Layout"
-        >
-          <ChevronLeft className="w-3.5 h-3.5 stroke-[2]" />
-        </button>
-      </div>
+        {/* 2. Short One-Line Greeting */}
+        <div className="px-5 py-3 border-b border-zinc-800/80">
+          <div className="text-sm font-medium text-zinc-100 truncate whitespace-nowrap">
+            Hi, <span className="capitalize">{shortName}</span>
+          </div>
+          <div className="text-[11px] text-zinc-500 truncate mt-0.5">
+            {userRole || 'Administrator'}
+          </div>
+        </div>
 
-      {/* 2. Quantix-style Welcome Greeting */}
-      <div className="px-5 pt-2 pb-4 border-b border-white/[0.06]">
-        <h2 className="text-[19px] leading-[1.2] font-medium text-white tracking-tight">
-          Welcome<br />
-          Back, <span className="capitalize text-white/95">{userName}</span>
-        </h2>
-        <p className="text-[11px] text-[#788095] mt-1.5 font-normal">
-          Active session: {todayLabel}
-        </p>
-      </div>
-
-      {/* 3. Global Search with ⌘ K */}
-      <div className="px-4 pt-3.5 pb-1">
-        <div className="relative flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07] text-xs text-slate-400 group focus-within:border-indigo-400/40 focus-within:bg-white/[0.05] transition-all">
-          <div className="flex items-center gap-2 flex-1 min-w-0">
-            <Search className="w-3.5 h-3.5 text-[#757e93] group-focus-within:text-white transition-colors shrink-0" />
+        {/* 3. Navigation Search */}
+        <div className="px-4 pt-3 pb-1">
+          <div className="relative flex items-center gap-2 px-3 py-2 rounded-lg bg-[#111113] border border-zinc-800 focus-within:border-blue-500 transition-colors">
+            <Search className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search..."
-              className="w-full bg-transparent text-white placeholder-[#687185] text-xs font-medium focus:outline-none"
+              placeholder="Find section..."
+              className="w-full bg-transparent text-zinc-100 placeholder-zinc-500 text-xs focus:outline-none"
             />
           </div>
-          <div className="flex items-center gap-1 font-mono text-[10px] text-[#7e879c] px-1.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] shrink-0 select-none">
-            <span>⌘</span>
-            <span>K</span>
-          </div>
         </div>
-      </div>
 
-      {/* 4. Scrollable Navigation Body */}
-      <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-4 custom-scrollbar">
-        {groups.map((group) => {
-          const items = filteredNav.filter((i) => i.group === group);
-          if (items.length === 0) return null;
+        {/* 4. Scrollable Navigation Body */}
+        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-4 custom-scrollbar">
+          {groups.map((group) => {
+            const items = filteredNav.filter((i) => i.group === group);
+            if (items.length === 0) return null;
 
-          return (
-            <div key={group}>
-              <div className="text-[11px] font-medium text-[#656d80] px-2.5 pb-1.5 tracking-wide">
-                {group}
-              </div>
-              <div className="space-y-0.5">
-                {items.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = currentTab === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => onSelectTab(item.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] transition-all duration-150 cursor-pointer ${
-                        isActive
-                          ? 'bg-gradient-to-r from-white/[0.12] via-white/[0.06] to-white/[0.02] text-white font-medium border border-white/[0.13] shadow-[0_8px_22px_rgba(0,0,0,0.45)]'
-                          : 'text-[#8c94a7] hover:text-white hover:bg-white/[0.04] font-normal border border-transparent'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <Icon className={`w-[17px] h-[17px] shrink-0 stroke-[1.7] ${isActive ? 'text-white' : 'text-[#6c7488]'}`} />
+            return (
+              <div key={group}>
+                <div className="text-[11px] font-medium text-zinc-500 px-2.5 pb-1.5">
+                  {group}
+                </div>
+                <div className="space-y-0.5">
+                  {items.map((item) => {
+                    const Icon = item.icon;
+                    const isActive = currentTab === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => handleSelect(item.id)}
+                        className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
+                          isActive
+                            ? 'bg-zinc-800 text-white font-medium border border-zinc-700'
+                            : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50 border border-transparent'
+                        }`}
+                      >
+                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-blue-400' : 'text-zinc-500'}`} />
                         <span className="truncate">{item.label}</span>
-                      </div>
-
-                      {isActive && (
-                        <span className="w-[2px] h-3.5 rounded-full bg-white/90 shadow-[0_0_8px_rgba(255,255,255,0.85)] shrink-0" />
-                      )}
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* 5. Minimal User Footer */}
-      <div className="p-3.5 border-t border-white/[0.06] bg-[#08090d]/80">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500/80 to-slate-600 flex items-center justify-center text-white text-xs font-semibold border border-white/20 shadow-sm shrink-0">
-              {userName.charAt(0).toUpperCase()}
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-medium text-white truncate font-sans capitalize">
-                {userName}
-              </div>
-              <div className="text-[10px] text-[#6d7588] truncate">
-                {userRole || 'Administrator'}
-              </div>
-            </div>
-          </div>
-
-          <button
-            onClick={onLogout}
-            className="p-1.5 rounded-lg text-[#7c8497] hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
-            title="Log Out"
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
+            );
+          })}
         </div>
-      </div>
-    </aside>
+
+        {/* 5. Minimal User Footer */}
+        <div className="p-3.5 border-t border-zinc-800 bg-[#141417]">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-7 h-7 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-200 text-xs font-medium shrink-0">
+                {firstWord.charAt(0).toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-medium text-zinc-100 truncate capitalize">
+                  {shortName}
+                </div>
+                <div className="text-[10px] text-zinc-500 truncate">
+                  {userRole || 'Administrator'}
+                </div>
+              </div>
+            </div>
+
+            <button
+              onClick={onLogout}
+              className="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-zinc-800 transition-colors cursor-pointer"
+              title="Log Out"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </aside>
+    </>
   );
 };

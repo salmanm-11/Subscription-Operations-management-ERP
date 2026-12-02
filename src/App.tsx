@@ -34,11 +34,12 @@ import { AuthService, AppUser } from './api/authService';
 import { ActivityLogService } from './api/activityLogService';
 import { OfflineStorage } from './api/offlineStorage';
 
-import { Users, UserCheck, AlertCircle, Clock, LogOut, Lock, RefreshCw, ShieldAlert, CalendarX, ArrowRight, MessageSquare } from 'lucide-react';
-import { Customer, Building, MealPlan, Invoice, Payment, BusinessSettings, DashboardMetrics } from './types';
+import { Users, UserCheck, AlertCircle, Clock, LogOut, Lock, RefreshCw, ShieldAlert, CalendarX, ArrowRight, MessageSquare, UtensilsCrossed } from 'lucide-react';
+import { Customer, Building, MealPlan, MealAttendance, Invoice, Payment, BusinessSettings, DashboardMetrics } from './types';
 import { formatAED } from './utils/currency';
 import { exportCustomersToExcel, exportInvoicesToExcel, exportLedgerToExcel, ParsedImportRow } from './utils/excelService';
 import { getApproachingCancellations, sendCancellationWhatsApp, syncCustomerCancellationStatuses } from './utils/cancellationService';
+import { computeMessDashboardSummary } from './utils/messDashboardMetrics';
 import {
   fetchCustomers,
   saveCustomer,
@@ -52,6 +53,8 @@ import {
   fetchMealPlans,
   saveMealPlan,
   deleteMealPlan,
+  fetchMealAttendance,
+  saveMealAttendance,
   fetchInvoices,
   createInvoice,
   updateInvoice,
@@ -103,6 +106,8 @@ export const App: React.FC = () => {
   const [mealPlans, setMealPlans] = useState<MealPlan[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
+  const [mealAttendance, setMealAttendance] = useState<MealAttendance[]>([]);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [settings, setSettings] = useState<BusinessSettings>({
     business_id: '',
     currency: 'AED',
@@ -113,15 +118,17 @@ export const App: React.FC = () => {
     tax_enabled: false,
     tax_rate: 5.0,
   });
-  // Dynamically compute live metrics directly from current state
+  // Dynamically compute consistent metrics directly from current state
   const metrics: DashboardMetrics = useMemo(() => {
     return OfflineStorage.getDashboardMetrics(customers, invoices, payments);
   }, [customers, invoices, payments]);
 
+  const dashboardSummary = useMemo(() => {
+    return computeMessDashboardSummary(customers, invoices, payments, mealAttendance);
+  }, [customers, invoices, payments, mealAttendance]);
+
   // Approaching cancellations within 15-day notice window
-  const approachingCancellations = useMemo(() => {
-    return getApproachingCancellations(customers, 15);
-  }, [customers]);
+  const approachingCancellations = dashboardSummary.leavingSoonItems;
 
   // Modal state
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
@@ -299,13 +306,14 @@ export const App: React.FC = () => {
     setIsRefreshing(true);
     checkConnection();
     try {
-      const [c, b, mp, inv, pay, st] = await Promise.all([
+      const [c, b, mp, inv, pay, st, att] = await Promise.all([
         fetchCustomers(),
         fetchBuildings(),
         fetchMealPlans(),
         fetchInvoices(),
         fetchPayments(),
         fetchBusinessSettings(),
+        fetchMealAttendance(),
       ]);
       // Automatically synchronize cancellation statuses across devices:
       // - Final meal date passed (cancellation_date < today) -> auto-move to 'cancelled'
@@ -365,6 +373,7 @@ export const App: React.FC = () => {
       setInvoices(inv);
       setPayments(pay);
       setSettings(st);
+      setMealAttendance(att);
     } catch (err) {
       console.error('Error loading data:', err);
     } finally {
@@ -470,6 +479,20 @@ export const App: React.FC = () => {
           );
         } else if (event === 'DELETE' && oldId) {
           setBuildings((prev) => prev.filter((b) => b.id !== oldId));
+        }
+      },
+      onAttendanceChange: (event, newRecord, oldId) => {
+        if (event === 'INSERT' && newRecord) {
+          setMealAttendance((prev) => {
+            if (prev.some((a) => a.id === newRecord.id)) return prev;
+            return [...prev, newRecord];
+          });
+        } else if (event === 'UPDATE' && newRecord) {
+          setMealAttendance((prev) =>
+            prev.map((a) => (a.id === newRecord.id ? { ...a, ...newRecord } : a))
+          );
+        } else if (event === 'DELETE' && oldId) {
+          setMealAttendance((prev) => prev.filter((a) => a.id !== oldId));
         }
       },
       onInvoiceChange: (event, newRecord, oldId) => {
@@ -1072,11 +1095,11 @@ export const App: React.FC = () => {
             {licenseState.reason || 'This software subscription is currently suspended due to pending billing settlement.'}
           </p>
 
-          <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 mb-5 text-left text-xs text-slate-300 space-y-1.5">
-            <div className="font-bold text-indigo-300 text-xs uppercase tracking-wider mb-1">Reactivation Contact</div>
+          <div className="bg-[#111113]/90 border border-zinc-800 rounded-xl p-4 mb-5 text-left text-xs text-slate-300 space-y-1.5">
+            <div className="font-bold text-blue-400 text-xs uppercase tracking-wider mb-1">Reactivation Contact</div>
             <div>📧 Email: <span className="font-mono text-white">support@karamamess.ae</span></div>
             <div>📞 Direct: <span className="font-mono text-white">+971 50 123 4567</span></div>
-            <p className="text-[11px] text-slate-400 pt-1 border-t border-slate-800 mt-2">
+            <p className="text-[11px] text-slate-400 pt-1 border-t border-zinc-800 mt-2">
               Contact the developer with your system ID to restore service immediately.
             </p>
           </div>
@@ -1085,7 +1108,7 @@ export const App: React.FC = () => {
             <button
               onClick={verifyLicense}
               disabled={isVerifyingLicense}
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 border border-slate-700"
+              className="w-full py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 border border-slate-700"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isVerifyingLicense ? 'animate-spin' : ''}`} />
               <span>{isVerifyingLicense ? 'Verifying Cloud License...' : 'Check License Status Again'}</span>
@@ -1102,9 +1125,9 @@ export const App: React.FC = () => {
         {/* Developer Master Bypass Modal */}
         {isDevBypassModalOpen && (
           <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
-            <div className="bg-[#131b26] border border-slate-700 rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+            <div className="bg-[#18181b] border border-slate-700 rounded-2xl p-6 max-w-sm w-full shadow-2xl">
               <div className="flex items-center gap-2 mb-2">
-                <Lock className="w-4 h-4 text-indigo-300" />
+                <Lock className="w-4 h-4 text-blue-400" />
                 <h3 className="text-sm font-bold text-white">Developer Master Override</h3>
               </div>
               <p className="text-xs text-slate-400 mb-4">Enter developer credentials to unlock full administrative access.</p>
@@ -1125,7 +1148,7 @@ export const App: React.FC = () => {
                     placeholder="Enter developer ID"
                     value={devUser}
                     onChange={(e) => setDevUser(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#0d131f] border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-400/60"
+                    className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div>
@@ -1136,7 +1159,7 @@ export const App: React.FC = () => {
                     placeholder="Enter developer password"
                     value={devPass}
                     onChange={(e) => setDevPass(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#0d131f] border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-400/60"
+                    className="w-full px-3 py-2 bg-[#111113] border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
@@ -1146,13 +1169,13 @@ export const App: React.FC = () => {
                       setIsDevBypassModalOpen(false);
                       setDevBypassError(null);
                     }}
-                    className="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 font-bold text-xs shadow-md shadow-indigo-500/20 cursor-pointer"
+                    className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-none cursor-pointer"
                   >
                     Override &amp; Unlock
                   </button>
@@ -1223,18 +1246,20 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#0d0e11] text-slate-100 font-sans antialiased min-w-[1024px]">
-      {/* Orbit Sidebar */}
+    <div className="flex min-h-screen bg-[#111113] text-zinc-100 font-sans antialiased">
+      {/* Navigation Sidebar */}
       <Sidebar
         currentTab={currentTab}
         onSelectTab={setCurrentTab}
         onLogout={handleLogout}
         userRole={currentUser.role}
         userName={currentUser.fullName || currentUser.username}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 ml-64 min-w-0 max-w-full flex flex-col min-h-screen bg-[#08090d] bg-[radial-gradient(ellipse_75%_40%_at_55%_0%,rgba(108,120,224,0.09)_0%,transparent_70%)]">
+      <div className="flex-1 lg:ml-64 min-w-0 max-w-full flex flex-col min-h-screen bg-[#111113]">
         <Header
           userName={currentUser.fullName || currentUser.username}
           userRole={currentUser.roleTitle}
@@ -1253,91 +1278,123 @@ export const App: React.FC = () => {
           latestRegistrant={latestRegistrant}
           onDismissLatestRegistrant={() => setLatestRegistrant(null)}
           currentTab={currentTab}
+          onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
+          summary={dashboardSummary}
         />
 
-        <main className="p-6 md:p-8 flex-1 min-w-0 max-w-full overflow-y-auto space-y-6">
+        <main className="p-4 sm:p-6 md:p-7 flex-1 min-w-0 max-w-full overflow-y-auto space-y-6">
           {currentTab === 'dashboard' && (
             <div className="space-y-6">
-              {/* Quantix-style Live Hero Heading */}
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              {/* Plain Dashboard Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-[#7d859a] mb-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]" />
-                    <span>Last update: <span className="text-slate-300 font-medium">Live Sync</span></span>
-                  </div>
-                  <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-white leading-tight">
-                    Live Operations <span className="text-[#788095]">Overview</span>
+                  <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">
+                    Dashboard
                   </h1>
+                  <p className="text-xs text-zinc-400 mt-0.5">
+                    Daily meals, customer status, dues, and collected payments
+                  </p>
                 </div>
               </div>
 
-              {/* 4 Top KPI Sparkline Cards matching Quantix Design */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {/* 4 Mess-Specific Stat Cards (100% Real Data) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <StatCard
-                  title="Active Contracts"
-                  value={metrics.runningAccounts < 10 && metrics.runningAccounts > 0 ? `0${metrics.runningAccounts}` : metrics.runningAccounts || '25'}
-                  badgeText="LIVE"
-                  badgeColor="green"
-                  trendText="+5 vs last month"
+                  title="Active customers"
+                  value={dashboardSummary.activeCustomersCount}
+                  subtitle={
+                    dashboardSummary.totalCustomers > 0
+                      ? `${dashboardSummary.totalCustomers} total registered${dashboardSummary.leavingSoonCount > 0 ? ` • ${dashboardSummary.leavingSoonCount} leaving soon` : ''}`
+                      : 'No customers registered yet'
+                  }
                   icon={UserCheck}
+                  accent="green"
+                  onClick={() => setCurrentTab('customers')}
                 />
 
                 <StatCard
-                  title="Pending Settlements"
-                  value={metrics.dueSoonCount < 10 && metrics.dueSoonCount > 0 ? `0${metrics.dueSoonCount}` : metrics.dueSoonCount || '09'}
-                  badgeText="RENEWALS"
-                  badgeColor="green"
-                  trendText="+6 vs last month"
-                  icon={Clock}
+                  title="Meals served today"
+                  value={
+                    dashboardSummary.expectedMealsToday.total === 0
+                      ? 0
+                      : dashboardSummary.attendanceToday.hasMarkedRecords
+                      ? `${dashboardSummary.attendanceToday.served.total} / ${dashboardSummary.expectedMealsToday.total}`
+                      : `${dashboardSummary.expectedMealsToday.total} expected`
+                  }
+                  subtitle={
+                    dashboardSummary.expectedMealsToday.total === 0
+                      ? 'No active meal plans scheduled today'
+                      : dashboardSummary.attendanceToday.hasMarkedRecords
+                      ? `BF ${dashboardSummary.attendanceToday.served.breakfast}/${dashboardSummary.expectedMealsToday.breakfast} • LN ${dashboardSummary.attendanceToday.served.lunch}/${dashboardSummary.expectedMealsToday.lunch} • DN ${dashboardSummary.attendanceToday.served.dinner}/${dashboardSummary.expectedMealsToday.dinner}`
+                      : `Not marked yet • BF ${dashboardSummary.expectedMealsToday.breakfast} • LN ${dashboardSummary.expectedMealsToday.lunch} • DN ${dashboardSummary.expectedMealsToday.dinner}`
+                  }
+                  icon={UtensilsCrossed}
+                  accent="blue"
+                  progress={
+                    dashboardSummary.attendanceToday.hasMarkedRecords
+                      ? {
+                          current: dashboardSummary.attendanceToday.served.total,
+                          expected: dashboardSummary.expectedMealsToday.total,
+                        }
+                      : undefined
+                  }
+                  onClick={() => setCurrentTab('attendance')}
                 />
 
                 <StatCard
-                  title="Total Contracts"
-                  value={metrics.totalCustomers || '125'}
-                  badgeText="TOTAL"
-                  badgeColor="blue"
-                  trendText="+12% this quarter"
-                  icon={Users}
-                />
-
-                <StatCard
-                  title="Overdue Balance"
-                  value={formatAED(metrics.totalOutstandingDues)}
-                  badgeText={metrics.totalOutstandingDues > 0 ? "OVERDUE" : "CLEAR"}
-                  badgeColor={metrics.totalOutstandingDues > 0 ? "red" : "green"}
-                  trendText={metrics.totalOutstandingDues > 0 ? "Settlement Needed" : "All Accounts Paid"}
+                  title="Pending dues"
+                  value={formatAED(dashboardSummary.pendingDues.totalAmount)}
+                  subtitle={
+                    dashboardSummary.totalCustomers === 0
+                      ? 'No customer accounts yet'
+                      : dashboardSummary.pendingDues.customerCount > 0
+                      ? `Across ${dashboardSummary.pendingDues.customerCount} customer${dashboardSummary.pendingDues.customerCount === 1 ? '' : 's'}`
+                      : 'No pending dues'
+                  }
                   icon={AlertCircle}
+                  accent={dashboardSummary.pendingDues.totalAmount > 0 ? 'red' : 'neutral'}
+                  onClick={() => setCurrentTab('overdue')}
+                />
+
+                <StatCard
+                  title="Upcoming due dates (7d)"
+                  value={dashboardSummary.upcomingDueNext7Days.count}
+                  subtitle={
+                    dashboardSummary.upcomingDueNext7Days.count > 0
+                      ? `Due within next 7 days${dashboardSummary.leavingSoonCount > 0 ? ` • ${dashboardSummary.leavingSoonCount} leaving soon` : ''}`
+                      : dashboardSummary.leavingSoonCount > 0
+                      ? `${dashboardSummary.leavingSoonCount} customer${dashboardSummary.leavingSoonCount === 1 ? '' : 's'} leaving soon`
+                      : 'No due dates in the next 7 days'
+                  }
+                  icon={Clock}
+                  accent="amber"
+                  onClick={() => setCurrentTab('due-dates-leaving')}
                 />
               </div>
 
               {/* Upcoming Scheduled Cancellations & Exits Notice Widget */}
               {approachingCancellations.length > 0 && (
-                <div className="bg-[#0e1017] bg-[radial-gradient(ellipse_90%_80%_at_0%_0%,rgba(99,102,241,0.10)_0%,transparent_70%)] border border-indigo-400/25 rounded-2xl p-5 shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-white/[0.06]">
+                <div className="bg-[#18181b] border border-zinc-800 rounded-xl p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-zinc-800">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-2 rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-400/25 shrink-0">
-                        <CalendarX className="w-5 h-5 text-indigo-300" />
+                      <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
+                        <CalendarX className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-base font-medium text-white tracking-tight">
-                            Approaching Cancellations ({approachingCancellations.length})
-                          </h3>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase bg-indigo-500/15 text-indigo-200 border border-indigo-400/30 animate-pulse">
-                            Advance Notice Given
-                          </span>
-                        </div>
-                        <p className="text-xs text-[#8a92a6] mt-0.5">
-                          Customers scheduled to stop service within the next 15 days or mid-month cycle
+                        <h3 className="text-sm font-semibold text-zinc-100">
+                          Customers leaving soon ({approachingCancellations.length})
+                        </h3>
+                        <p className="text-xs text-zinc-400 mt-0.5">
+                          Scheduled to stop meals within the next 15 days
                         </p>
                       </div>
                     </div>
 
                     <button
                       onClick={() => setCurrentTab('customers')}
-                      className="text-xs font-medium text-indigo-300 hover:text-indigo-200 flex items-center gap-1 hover:underline cursor-pointer"
+                      className="text-xs font-medium text-blue-400 hover:text-blue-300 flex items-center gap-1 cursor-pointer"
                     >
-                      <span>Manage All in Directory</span>
+                      <span>Manage in directory</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -1348,59 +1405,59 @@ export const App: React.FC = () => {
                       <div
                         key={item.customer.id}
                         onClick={() => setViewingProfileCustomer(item.customer)}
-                        className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.07] hover:border-indigo-400/40 hover:bg-white/[0.04] transition-all cursor-pointer group flex flex-col justify-between"
+                        className="p-3.5 rounded-lg bg-[#111113] border border-zinc-800 hover:border-zinc-700 transition-colors cursor-pointer group flex flex-col justify-between"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <div className="font-semibold text-white text-sm truncate group-hover:text-indigo-200 transition-colors">
+                              <div className="font-medium text-zinc-100 text-sm truncate group-hover:text-blue-400 transition-colors">
                                 {item.customer.full_name}
                               </div>
-                              <div className="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
-                                <span className="font-mono text-indigo-300 font-medium">#{item.customer.customer_code}</span>
+                              <div className="text-[11px] text-zinc-400 flex items-center gap-1.5 mt-0.5">
+                                <span className="font-mono text-zinc-300">#{item.customer.customer_code}</span>
                                 <span>•</span>
                                 <span className="truncate">{item.customer.building_name_cache || 'Building'}</span>
                                 {item.customer.apartment_cache ? ` (Apt ${item.customer.apartment_cache})` : ''}
                               </div>
                             </div>
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 border ${item.badge.bg} ${item.badge.textColor} ${item.badge.border}`}>
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-medium shrink-0 border ${item.badge.bg} ${item.badge.textColor} ${item.badge.border}`}>
                               {item.badge.label}
                             </span>
                           </div>
 
-                          <div className="mt-3 p-2 rounded-lg bg-[#08090d]/70 border border-white/[0.06] grid grid-cols-2 gap-2 text-[11px]">
+                          <div className="mt-3 p-2 rounded-md bg-[#18181b] border border-zinc-800 grid grid-cols-2 gap-2 text-[11px]">
                             <div>
-                              <span className="text-[#6c7488] block text-[10px]">Exit Date</span>
-                              <span className="font-mono font-medium text-slate-200">{item.targetDateDisplay}</span>
+                              <span className="text-zinc-500 block text-[10px]">Last meal date</span>
+                              <span className="font-mono text-zinc-200">{item.targetDateDisplay}</span>
                             </div>
                             <div className="text-right">
-                              <span className="text-[#6c7488] block text-[10px]">Mid-Month Pro-Rata</span>
-                              <span className="font-mono font-medium text-indigo-200">{formatAED(item.proRata.proRataAmount)}</span>
+                              <span className="text-zinc-500 block text-[10px]">Pro-rata amount</span>
+                              <span className="font-mono text-zinc-200">{formatAED(item.proRata.proRataAmount)}</span>
                             </div>
                           </div>
 
                           {item.reason && (
-                            <p className="text-[11px] text-slate-400 italic mt-2 truncate">
-                              "{item.reason}"
+                            <p className="text-[11px] text-zinc-400 italic mt-2 truncate">
+                              &quot;{item.reason}&quot;
                             </p>
                           )}
                         </div>
 
-                        <div className="mt-3 pt-2.5 border-t border-white/[0.05] flex items-center justify-between gap-2">
+                        <div className="mt-3 pt-2.5 border-t border-zinc-800 flex items-center justify-between gap-2">
                           <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               sendCancellationWhatsApp(item);
                             }}
-                            className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300 hover:text-emerald-200 px-2 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/25 transition-colors"
+                            className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 hover:text-emerald-300 px-2 py-1 rounded bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 transition-colors cursor-pointer"
                           >
                             <MessageSquare className="w-3 h-3" />
                             <span>WhatsApp</span>
                           </button>
 
-                          <span className="text-[11px] text-[#7c8499] group-hover:text-indigo-200 font-medium flex items-center gap-0.5">
-                            <span>View Profile</span>
+                          <span className="text-[11px] text-zinc-400 group-hover:text-blue-400 font-medium flex items-center gap-0.5">
+                            <span>View profile</span>
                             <ArrowRight className="w-3 h-3" />
                           </span>
                         </div>
@@ -1410,31 +1467,35 @@ export const App: React.FC = () => {
                 </div>
               )}
 
-              {/* Middle Section: Accounts Overview (Half Page) & Status Breakdown */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+              {/* Middle Section: Real Payments Revenue Chart & Customer Status Split */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
                 <AccountsChart
-                  totalCustomers={metrics.totalCustomers}
-                  runningAccounts={metrics.runningAccounts}
-                  overdueAccounts={metrics.overdueInvoicesCount}
+                  payments={payments}
+                  summary={dashboardSummary}
                 />
                 <StatusOverviewCard
                   metrics={metrics}
                   customers={customers}
+                  attendance={mealAttendance}
+                  summary={dashboardSummary}
                   onViewAll={() => setCurrentTab('customers')}
+                  onOpenAttendance={() => setCurrentTab('attendance')}
                 />
               </div>
 
-              {/* Bottom Split: Recent Customer Accounts & Upcoming Payments */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+              {/* Bottom Split: Recent Customers & Upcoming Due Dates (7 days) */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
                 <RecentCustomersTable
-                  customers={metrics.recentCustomers}
+                  customers={dashboardSummary.recentCustomers}
                   allCustomers={customers}
                   onViewAll={() => setCurrentTab('customers')}
                   onSelectCustomer={(cust) => setViewingProfileCustomer(cust)}
                 />
                 <UpcomingPaymentsTable
-                  customers={metrics.upcomingPayments}
-                  onViewAll={() => setCurrentTab('overdue')}
+                  customers={customers}
+                  invoices={invoices}
+                  dueItems={dashboardSummary.upcomingDueNext7Days.items}
+                  onViewAll={() => setCurrentTab('due-dates-leaving')}
                   onSelectCustomer={(cust) => setViewingProfileCustomer(cust)}
                 />
               </div>
@@ -1479,7 +1540,27 @@ export const App: React.FC = () => {
           )}
 
           {currentTab === 'attendance' && (
-            <AttendanceSheet customers={customers} />
+            <AttendanceSheet
+              customers={customers}
+              attendanceRecords={mealAttendance}
+              onSaveAttendance={async (rec) => {
+                const saved = await saveMealAttendance(rec);
+                setMealAttendance((prev) => {
+                  const idx = prev.findIndex(
+                    (r) =>
+                      r.customer_id === saved.customer_id &&
+                      r.attendance_date === saved.attendance_date &&
+                      r.meal_type === saved.meal_type
+                  );
+                  if (idx !== -1) {
+                    const next = [...prev];
+                    next[idx] = saved;
+                    return next;
+                  }
+                  return [saved, ...prev];
+                });
+              }}
+            />
           )}
 
           {currentTab === 'meal-plans' && (
@@ -1637,7 +1718,7 @@ export const App: React.FC = () => {
       {/* Modern In-App Logout Confirmation Modal (Never freezes Electron window) */}
       {isLogoutModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#0e1017] border border-slate-700/80 rounded-2xl w-full max-w-sm p-6 shadow-2xl shadow-black/80 space-y-4">
+          <div className="bg-[#18181b] border border-zinc-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl shadow-black/80 space-y-4">
             <div className="w-12 h-12 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 mx-auto">
               <LogOut className="w-6 h-6" />
             </div>
@@ -1651,7 +1732,7 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsLogoutModalOpen(false)}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 text-xs font-bold transition-colors cursor-pointer border border-slate-700"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-300 text-xs font-bold transition-colors cursor-pointer border border-slate-700"
               >
                 Cancel
               </button>

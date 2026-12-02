@@ -1,7 +1,7 @@
 // Offline and Local Fallback Storage for Karama Mess Management
 // Contains the authenticated multi-tenant data structures pre-seeded from Karama Mess records.
 
-import { Customer, CustomerStatus, Building, Room, MealPlan, Invoice, Payment, Business, BusinessSettings, DashboardMetrics, Vendor, VendorTransaction, VendorPayment, VendorAuditLog, VendorDashboardMetrics, VendorStatement, VendorStatementItem } from '../types';
+import { Customer, CustomerStatus, Building, Room, MealPlan, MealAttendance, Invoice, Payment, Business, BusinessSettings, DashboardMetrics, Vendor, VendorTransaction, VendorPayment, VendorAuditLog, VendorDashboardMetrics, VendorStatement, VendorStatementItem } from '../types';
 import { roundCurrency, addCurrency, subtractCurrency, roundVendorCurrency, formatVendorAED } from '../utils/currency';
 import { getApproachingReminders, getReminderDaysSetting } from '../utils/reminderService';
 import { getMonthlySubscriptionRate } from '../utils/billingCycleService';
@@ -1019,7 +1019,7 @@ export class OfflineStorage {
 
     const billedThisMonth = invoices
       .filter(i => i.issue_date && i.issue_date.startsWith(currentMonth))
-      .reduce((acc, i) => addCurrency(acc, i.total_amount), active.length * 380);
+      .reduce((acc, i) => addCurrency(acc, i.total_amount), 0);
 
     return {
       totalCustomers: customers.length,
@@ -1045,8 +1045,57 @@ export class OfflineStorage {
           return dateB - dateA;
         })
         .slice(0, 10),
-      upcomingPayments: upcomingPayments.length > 0 ? upcomingPayments : customers.filter(c => (c.total_overdue || 0) >= 0).slice(0, 5)
+      upcomingPayments
     };
+  }
+
+  // Meal Attendance persistence
+  static getMealAttendance(date?: string): MealAttendance[] {
+    this.init();
+    const all = this.getItem<MealAttendance[]>(STORAGE_KEYS.ATTENDANCE, []);
+    if (!date) return all;
+    return all.filter((r) => r.attendance_date === date);
+  }
+
+  static setMealAttendance(records: MealAttendance[]): void {
+    this.setItem(STORAGE_KEYS.ATTENDANCE, records);
+  }
+
+  static saveMealAttendanceRecord(record: Partial<MealAttendance>): MealAttendance {
+    const all = this.getItem<MealAttendance[]>(STORAGE_KEYS.ATTENDANCE, []);
+    const now = new Date().toISOString();
+    const existingIdx = all.findIndex(
+      (r) =>
+        (record.id && r.id === record.id) ||
+        (r.customer_id === record.customer_id &&
+          r.attendance_date === record.attendance_date &&
+          r.meal_type === record.meal_type)
+    );
+
+    if (existingIdx !== -1) {
+      all[existingIdx] = {
+        ...all[existingIdx],
+        ...record,
+      };
+      this.setMealAttendance(all);
+      return all[existingIdx];
+    }
+
+    const created: MealAttendance = {
+      id: record.id || generateUUID(),
+      business_id: record.business_id || DEFAULT_BUSINESS.id,
+      customer_id: record.customer_id || '',
+      attendance_date: record.attendance_date || new Date().toISOString().split('T')[0],
+      meal_type: record.meal_type || 'lunch',
+      status: record.status || 'present',
+      marked_by: record.marked_by,
+      notes: record.notes,
+      created_at: now,
+    };
+
+    all.unshift(created);
+    this.setMealAttendance(all);
+    return created;
   }
 
   // Supabase connection config

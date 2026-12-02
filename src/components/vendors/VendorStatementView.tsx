@@ -78,7 +78,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
   return (
     <div className="space-y-5">
       {/* Top Filter & Action Bar */}
-      <div className="bg-[#0e1017] border border-slate-800 p-4 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-[#18181b] border border-zinc-800 p-4 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
           {/* Vendor Selector */}
           <div>
@@ -86,7 +86,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
             <select
               value={selectedVendorId}
               onChange={(e) => onSelectVendor(e.target.value)}
-              className="px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-bold text-xs focus:outline-none focus:border-indigo-400/60"
+              className="px-3.5 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white font-bold text-xs focus:outline-none focus:border-blue-500"
             >
               {vendors.map(v => (
                 <option key={v.id} value={v.id}>
@@ -102,7 +102,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
             <select
               value={monthPreset}
               onChange={(e) => handlePresetChange(e.target.value)}
-              className="px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-indigo-400/60"
+              className="px-3.5 py-2 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:border-blue-500"
             >
               <option value="all">All Dates (Full Ledger)</option>
               <option value="1">January 2026</option>
@@ -127,7 +127,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs"
+              className="px-3 py-1.5 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs"
             />
           </div>
 
@@ -137,7 +137,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-xs"
+              className="px-3 py-1.5 bg-[#111113] border border-slate-700 rounded-xl text-white text-xs"
             />
           </div>
         </div>
@@ -146,7 +146,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             onClick={() => statement && exportVendorStatementToExcel(statement, 'xlsx')}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 transition-colors"
           >
             <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
             <span>Excel (.xlsx)</span>
@@ -154,7 +154,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
 
           <button
             onClick={() => statement && exportVendorStatementToExcel(statement, 'csv')}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-sky-400" />
             <span>CSV</span>
@@ -162,7 +162,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
 
           <button
             onClick={handlePrint}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#4f46e5] hover:from-[#818cf8] hover:to-[#6366f1] text-white border border-indigo-400/25 text-xs font-black transition-colors shadow-md shadow-amber-500/10"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black transition-colors shadow-md shadow-amber-500/10"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Statement</span>
@@ -171,13 +171,13 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
       </div>
 
       {/* Printable Statement Document Wrapper */}
-      <div className="bg-[#0e1017] border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 printable-area">
+      <div className="bg-[#18181b] border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 printable-area">
         {/* Statement Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start gap-4 pb-6 border-b border-slate-800">
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-4 pb-6 border-b border-zinc-800">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xl sm:text-2xl font-black text-white">VENDOR ACCOUNT STATEMENT</span>
-              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-indigo-200 border border-indigo-400/30">
+              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-blue-300 border border-blue-500/30">
                 KARAMA MESS
               </span>
             </div>
@@ -187,9 +187,9 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
             </div>
           </div>
 
-          <div className="text-left sm:text-right bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+          <div className="text-left sm:text-right bg-[#111113] p-4 rounded-xl border border-zinc-800">
             <div className="font-bold text-base text-white">{selectedVendor?.name}</div>
-            <div className="text-xs text-slate-400 mt-0.5">Code: <span className="font-mono text-indigo-300">{selectedVendor?.vendor_code}</span></div>
+            <div className="text-xs text-slate-400 mt-0.5">Code: <span className="font-mono text-blue-400">{selectedVendor?.vendor_code}</span></div>
             <div className="text-xs text-slate-400">Category: {selectedVendor?.category}</div>
             <div className="text-xs text-slate-400">Phone: {selectedVendor?.phone || '-'}</div>
             <div className="text-xs text-slate-400">Payment Terms: <span className="font-semibold text-slate-200">{selectedVendor?.payment_terms || 'Weekly'}</span></div>
@@ -199,7 +199,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
         {/* 4 Financial Accounting Summary Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {/* 1. Opening Balance */}
-          <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div className="p-4 rounded-xl bg-[#111113]/90 border border-zinc-800">
             <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">1. Opening Balance</span>
             <span className={`text-lg sm:text-xl font-black font-mono mt-1 block ${
               (statement?.openingBalance || 0) > 0 ? 'text-rose-400' : (statement?.openingBalance || 0) < 0 ? 'text-sky-400' : 'text-slate-300'
@@ -212,16 +212,16 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
           </div>
 
           {/* 2. Total Charges */}
-          <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div className="p-4 rounded-xl bg-[#111113]/90 border border-zinc-800">
             <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">2. (+) Total Charges</span>
-            <span className="text-lg sm:text-xl font-black font-mono text-indigo-300 mt-1 block">
+            <span className="text-lg sm:text-xl font-black font-mono text-blue-400 mt-1 block">
               {formatVendorAED(filteredCharges)}
             </span>
             <span className="text-[10px] text-slate-500 mt-0.5 block">Meals + Additional</span>
           </div>
 
           {/* 3. Total Payments */}
-          <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div className="p-4 rounded-xl bg-[#111113]/90 border border-zinc-800">
             <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">3. (-) Total Payments</span>
             <span className="text-lg sm:text-xl font-black font-mono text-emerald-400 mt-1 block">
               {formatVendorAED(filteredPayments)}
@@ -230,7 +230,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
           </div>
 
           {/* 4. Closing Balance */}
-          <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div className="p-4 rounded-xl bg-[#111113]/90 border border-zinc-800">
             <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">4. (=) Closing Balance</span>
             <span className={`text-lg sm:text-xl font-black font-mono mt-1 block ${
               closingBalance > 0 ? 'text-rose-400' : closingBalance < 0 ? 'text-sky-400' : 'text-emerald-400'
@@ -246,11 +246,11 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
         </div>
 
         {/* Ledger Table */}
-        <div className="border border-slate-800 rounded-xl overflow-hidden shadow-inner">
+        <div className="border border-zinc-800 rounded-xl overflow-hidden shadow-inner">
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-[#0a0c12] text-slate-300 border-b border-slate-800 font-bold uppercase text-[10px] tracking-wider">
+                <tr className="bg-[#111113] text-slate-300 border-b border-zinc-800 font-bold uppercase text-[10px] tracking-wider">
                   <th className="py-3 px-3">Date</th>
                   <th className="py-3 px-2">Day</th>
                   <th className="py-3 px-3 min-w-[140px]">Description</th>
@@ -265,7 +265,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
               </thead>
               <tbody className="divide-y divide-slate-800/80 font-medium">
                 {/* Initial Opening Balance Row */}
-                <tr className="bg-slate-900/60 font-semibold text-slate-400 italic">
+                <tr className="bg-[#111113]/60 font-semibold text-slate-400 italic">
                   <td className="py-2.5 px-3 font-mono text-[11px]">{startDate || 'Genesis'}</td>
                   <td className="py-2.5 px-2">-</td>
                   <td className="py-2.5 px-3">Opening Balance Brought Forward</td>
@@ -274,7 +274,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
                   <td className="py-2.5 px-2.5 text-right font-mono text-[10px]">-</td>
                   <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-400">-</td>
                   <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-400">-</td>
-                  <td className="py-2.5 px-3 text-right font-mono font-black text-indigo-200">
+                  <td className="py-2.5 px-3 text-right font-mono font-black text-blue-300">
                     {formatVendorAED(statement?.openingBalance || 0)}
                   </td>
                   <td className="py-2.5 px-3 text-[11px] text-slate-500">Initial balance</td>
@@ -288,7 +288,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
                   </tr>
                 ) : (
                   items.map((item) => (
-                    <tr key={item.id} className="hover:bg-slate-800/40 transition-colors">
+                    <tr key={item.id} className="hover:bg-zinc-800/40 transition-colors">
                       <td className="py-2.5 px-3 font-mono text-[11px] text-slate-200 whitespace-nowrap">
                         {formatDateDDMMMYYYY(item.date)}
                       </td>
@@ -320,7 +320,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
                           <span className="text-slate-600">-</span>
                         )}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-indigo-300 whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-right font-mono font-bold text-blue-400 whitespace-nowrap">
                         {formatVendorAED(item.total_charges)}
                       </td>
                       <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-400 whitespace-nowrap">
@@ -339,12 +339,12 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
                 )}
               </tbody>
               {/* Footer Total Row */}
-              <tfoot className="bg-[#0a0c12] border-t-2 border-slate-700 font-bold text-xs">
+              <tfoot className="bg-[#111113] border-t-2 border-slate-700 font-bold text-xs">
                 <tr>
                   <td colSpan={6} className="py-3 px-3 text-right text-slate-300 uppercase tracking-wider">
                     Total Period Activity / Final Closing:
                   </td>
-                  <td className="py-3 px-3 text-right font-mono font-black text-indigo-300">
+                  <td className="py-3 px-3 text-right font-mono font-black text-blue-400">
                     {formatVendorAED(filteredCharges)}
                   </td>
                   <td className="py-3 px-3 text-right font-mono font-black text-emerald-400">
@@ -370,7 +370,7 @@ export const VendorStatementView: React.FC<VendorStatementViewProps> = ({
         </div>
 
         {/* Footer Notes & Signatures */}
-        <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-slate-400 gap-4">
+        <div className="pt-6 border-t border-zinc-800 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-slate-400 gap-4">
           <div>
             <div className="font-semibold text-slate-300">Accounting Formula:</div>
             <div>Closing Balance = Opening Balance + Total Charges - Total Payments</div>
