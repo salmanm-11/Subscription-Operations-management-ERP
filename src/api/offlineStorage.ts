@@ -21,7 +21,6 @@ const STORAGE_KEYS = {
   PAYMENTS: 'karama_payments',
   SETTINGS: 'karama_settings',
   ATTENDANCE: 'karama_attendance',
-  MEAL_ATTENDANCE: 'karama_meal_attendance',
   SUPABASE_CONFIG: 'karama_supabase_config',
   VENDORS: 'karama_vendors',
   VENDOR_TRANSACTIONS: 'karama_vendor_transactions',
@@ -196,8 +195,7 @@ export class OfflineStorage {
     this.setItem(STORAGE_KEYS.VENDOR_TRANSACTIONS, []);
     this.setItem(STORAGE_KEYS.VENDOR_PAYMENTS, []);
     this.setItem(STORAGE_KEYS.VENDOR_AUDIT_LOGS, []);
-    this.setItem(STORAGE_KEYS.ATTENDANCE, []);
-    this.setItem(STORAGE_KEYS.MEAL_ATTENDANCE, []);
+    this.setItem(STORAGE_KEYS.ATTENDANCE, {});
     ActivityLogService.clearLogs();
   }
 
@@ -1054,19 +1052,17 @@ export class OfflineStorage {
   // Meal Attendance persistence
   static getMealAttendance(date?: string): MealAttendance[] {
     this.init();
-    const raw = this.getItem<unknown>(STORAGE_KEYS.MEAL_ATTENDANCE, []);
-    const all = Array.isArray(raw) ? (raw as MealAttendance[]) : [];
+    const all = this.getItem<MealAttendance[]>(STORAGE_KEYS.ATTENDANCE, []);
     if (!date) return all;
-    return all.filter((r) => r && r.attendance_date === date);
+    return all.filter((r) => r.attendance_date === date);
   }
 
   static setMealAttendance(records: MealAttendance[]): void {
-    this.setItem(STORAGE_KEYS.MEAL_ATTENDANCE, Array.isArray(records) ? records : []);
+    this.setItem(STORAGE_KEYS.ATTENDANCE, records);
   }
 
   static saveMealAttendanceRecord(record: Partial<MealAttendance>): MealAttendance {
-    const raw = this.getItem<unknown>(STORAGE_KEYS.MEAL_ATTENDANCE, []);
-    const all = Array.isArray(raw) ? (raw as MealAttendance[]) : [];
+    const all = this.getItem<MealAttendance[]>(STORAGE_KEYS.ATTENDANCE, []);
     const now = new Date().toISOString();
     const existingIdx = all.findIndex(
       (r) =>

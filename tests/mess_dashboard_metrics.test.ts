@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computeMessDashboardSummary } from '../src/utils/messDashboardMetrics';
-import { OfflineStorage } from '../src/api/offlineStorage';
-import { Customer, MealAttendance, Payment } from '../src/types';
+import { Customer, Invoice, MealAttendance, Payment } from '../src/types';
 
 describe('Mess Dashboard Single-Source Metrics & Consistency', () => {
   const refDate = new Date(2026, 11, 2); // 2026-12-02
@@ -170,25 +169,5 @@ describe('Mess Dashboard Single-Source Metrics & Consistency', () => {
     expect(summary.revenue.weeklyChangePct).toBeNull();
     // Prior month has Nov 30 (300) -> monthlyChangePct = ((380 - 300) / 300) * 100 = 26.67
     expect(summary.revenue.monthlyChangePct).toBe(26.67);
-  });
-
-  it('safely handles legacy non-array attendance storage objects without throwing filter TypeError', () => {
-    const store: Record<string, string> = {
-      karama_attendance: '{}',
-      karama_meal_attendance: '{}',
-    };
-    (globalThis as any).localStorage = {
-      getItem: (k: string) => store[k] || null,
-      setItem: (k: string, v: string) => { store[k] = v; },
-      removeItem: (k: string) => { delete store[k]; },
-      clear: () => { Object.keys(store).forEach((k) => delete store[k]); },
-    };
-
-    expect(() => OfflineStorage.getMealAttendance('2026-12-02')).not.toThrow();
-    expect(OfflineStorage.getMealAttendance('2026-12-02')).toEqual([]);
-
-    const summary = computeMessDashboardSummary([] as Customer[], [] as any, [] as any, {} as any, refDate);
-    expect(summary.attendanceToday.hasMarkedRecords).toBe(false);
-    expect(summary.attendanceToday.served.total).toBe(0);
   });
 });

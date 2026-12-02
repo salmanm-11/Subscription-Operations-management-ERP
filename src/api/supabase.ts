@@ -904,7 +904,7 @@ export async function fetchMealAttendance(date?: string): Promise<MealAttendance
       query = query.eq('attendance_date', date);
     }
     const { data, error } = await query;
-    if (error || !Array.isArray(data)) return OfflineStorage.getMealAttendance(date);
+    if (error || !data) return OfflineStorage.getMealAttendance(date);
     if (!date) {
       OfflineStorage.setMealAttendance(data as MealAttendance[]);
     } else {

@@ -373,7 +373,7 @@ export const App: React.FC = () => {
       setInvoices(inv);
       setPayments(pay);
       setSettings(st);
-      setMealAttendance(Array.isArray(att) ? att : []);
+      setMealAttendance(att);
     } catch (err) {
       console.error('Error loading data:', err);
     } finally {

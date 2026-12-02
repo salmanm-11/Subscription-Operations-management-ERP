@@ -80,17 +80,12 @@ const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function computeMessDashboardSummary(
-  customersInput: Customer[],
-  invoicesInput: Invoice[],
-  paymentsInput: Payment[],
-  attendanceInput: MealAttendance[] = [],
+  customers: Customer[],
+  invoices: Invoice[],
+  payments: Payment[],
+  attendance: MealAttendance[] = [],
   referenceDate: Date = new Date()
 ): MessDashboardSummary {
-  const customers = Array.isArray(customersInput) ? customersInput : [];
-  const invoices = Array.isArray(invoicesInput) ? invoicesInput : [];
-  const payments = Array.isArray(paymentsInput) ? paymentsInput : [];
-  const attendance = Array.isArray(attendanceInput) ? attendanceInput : [];
-
   const today = new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate());
   const todayStr = toISODateLocal(today);
 
